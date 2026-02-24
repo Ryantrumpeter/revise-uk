@@ -29,12 +29,16 @@ function TopicRow({
   color,
   index,
   isDark,
+  subjectId,
+  topicId,
 }: {
   title: string;
   questionCount: number;
   color: string;
   index: number;
   isDark: boolean;
+  subjectId: string;
+  topicId: string;
 }) {
   const opacity = useSharedValue(0);
   const translateX = useSharedValue(-16);
@@ -59,6 +63,7 @@ function TopicRow({
 
   const handlePress = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    router.push(`/practice/${subjectId}/${topicId}`);
   };
 
   return (
@@ -161,7 +166,7 @@ export default function SubjectScreen() {
         style={{ flex: 1 }}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingTop: topPad + 12, paddingBottom: bottomPad + 100 },
+          { paddingTop: topPad + 12, paddingBottom: bottomPad + 110 },
         ]}
         showsVerticalScrollIndicator={false}
       >
@@ -292,6 +297,8 @@ export default function SubjectScreen() {
                 color={subject.color}
                 index={index}
                 isDark={isDark}
+                subjectId={subject.id}
+                topicId={topic.id}
               />
             ))}
           </View>
@@ -300,35 +307,30 @@ export default function SubjectScreen() {
 
       <View
         style={[
-          styles.ctaWrapper,
+          styles.adWrapper,
           {
-            paddingBottom: bottomPad + 16,
+            paddingBottom: bottomPad + 8,
             backgroundColor: isDark
-              ? `${colors.background}F0`
-              : `${colors.background}F0`,
+              ? `${colors.background}F8`
+              : `${colors.background}F8`,
+            borderTopColor: isDark ? colors.border : "#E8EDF5",
           },
         ]}
       >
-        <TouchableOpacity
-          style={styles.ctaButton}
-          onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)}
-          activeOpacity={0.92}
+        <View
+          style={[
+            styles.adBanner,
+            {
+              backgroundColor: isDark ? colors.card : "#F0F4FA",
+              borderColor: isDark ? colors.border : "#E0E8F0",
+            },
+          ]}
         >
-          <LinearGradient
-            colors={[subject.color, `${subject.color}CC`]}
-            style={styles.ctaGradient}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-          >
-            <Ionicons name="flash" size={20} color="#FFFFFF" />
-            <Text
-              style={[styles.ctaText, { fontFamily: "Outfit_700Bold" }]}
-            >
-              Start Practice
-            </Text>
-            <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
-          </LinearGradient>
-        </TouchableOpacity>
+          <Ionicons name="megaphone-outline" size={16} color={colors.textSecondary} />
+          <Text style={[styles.adText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+            Advertisement
+          </Text>
+        </View>
       </View>
     </View>
   );
@@ -410,30 +412,24 @@ const styles = StyleSheet.create({
   topicText: { flex: 1 },
   topicTitle: { fontSize: 15, marginBottom: 2 },
   topicCount: { fontSize: 12 },
-  ctaWrapper: {
+  adWrapper: {
     position: "absolute",
     bottom: 0,
     left: 0,
     right: 0,
     paddingHorizontal: 20,
-    paddingTop: 12,
+    paddingTop: 10,
+    borderTopWidth: 1,
   },
-  ctaButton: {
-    borderRadius: 16,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 6,
-  },
-  ctaGradient: {
+  adBanner: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
-    paddingVertical: 18,
-    paddingHorizontal: 24,
+    gap: 8,
+    height: 60,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderStyle: "dashed",
   },
-  ctaText: { fontSize: 16, color: "#FFFFFF", letterSpacing: 0.2 },
+  adText: { fontSize: 13 },
 });
