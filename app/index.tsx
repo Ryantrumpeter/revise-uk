@@ -39,76 +39,13 @@ type Subject = {
 
 const SUBJECTS: Subject[] = [
   {
-    id: "maths",
-    name: "Mathematics",
-    icon: "calculator",
-    iconSet: "ion",
-    color: "#2A6FDB",
-    lightColor: "#EBF2FF",
-    topics: 48,
-  },
-  {
-    id: "english",
-    name: "English",
-    icon: "book-open-outline",
+    id: "construction",
+    name: "Construction",
+    icon: "hard-hat",
     iconSet: "mci",
-    color: "#2CB67D",
-    lightColor: "#E6FAF4",
-    topics: 36,
-  },
-  {
-    id: "science",
-    name: "Science",
-    icon: "flask-outline",
-    iconSet: "mci",
-    color: "#8B5CF6",
-    lightColor: "#F0EBFF",
-    topics: 64,
-  },
-  {
-    id: "history",
-    name: "History",
-    icon: "hourglass-outline",
-    iconSet: "ion",
-    color: "#E05252",
-    lightColor: "#FFEAEA",
-    topics: 42,
-  },
-  {
-    id: "geography",
-    name: "Geography",
-    icon: "earth-outline",
-    iconSet: "ion",
-    color: "#059669",
-    lightColor: "#E6FAF4",
-    topics: 38,
-  },
-  {
-    id: "french",
-    name: "French",
-    icon: "language-outline",
-    iconSet: "ion",
-    color: "#D4A843",
-    lightColor: "#FEF5DC",
-    topics: 30,
-  },
-  {
-    id: "physics",
-    name: "Physics",
-    icon: "planet-outline",
-    iconSet: "ion",
-    color: "#0891B2",
-    lightColor: "#E0F5FA",
-    topics: 52,
-  },
-  {
-    id: "business",
-    name: "Business",
-    icon: "briefcase-outline",
-    iconSet: "ion",
-    color: "#EA580C",
-    lightColor: "#FFF0E8",
-    topics: 40,
+    color: "#E87B2C",
+    lightColor: "#FFF0E0",
+    topics: 0,
   },
 ];
 
@@ -156,7 +93,7 @@ function SubjectCard({
   const cardBg = isDark ? colors.card : colors.card;
 
   return (
-    <Animated.View style={[animatedStyle, { width: CARD_WIDTH }]}>
+    <Animated.View style={[animatedStyle, { width: SUBJECTS.length === 1 ? "100%" : CARD_WIDTH }]}>
       <TouchableOpacity
         style={[styles.subjectCard, { backgroundColor: cardBg, borderColor: isDark ? colors.border : "#E8EDF5" }]}
         onPress={handlePress}
@@ -184,11 +121,13 @@ function SubjectCard({
         >
           {subject.name}
         </Text>
-        <Text
-          style={[styles.subjectTopics, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
-        >
-          {subject.topics} topics
-        </Text>
+        {subject.topics > 0 && (
+          <Text
+            style={[styles.subjectTopics, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
+          >
+            {subject.topics} topics
+          </Text>
+        )}
         <View style={[styles.cardChevron, { backgroundColor: isDark ? `${subject.color}22` : subject.lightColor }]}>
           <Ionicons name="chevron-forward" size={12} color={iconColor} />
         </View>
@@ -274,7 +213,7 @@ export default function HomeScreen() {
                 Revise UK
               </Text>
               <Text style={[styles.appTagline, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
-                GCSE & A-Level Revision
+                Exam Practice for your Chosen Career
               </Text>
             </View>
           </View>
