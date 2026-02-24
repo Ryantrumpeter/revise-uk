@@ -47,6 +47,15 @@ const SUBJECTS: Subject[] = [
     lightColor: "#FFF0E0",
     topics: 0,
   },
+  {
+    id: "first-aid",
+    name: "First Aid",
+    icon: "medkit-outline",
+    iconSet: "ion",
+    color: "#E53E3E",
+    lightColor: "#FFF0F0",
+    topics: 0,
+  },
 ];
 
 function SubjectCard({
@@ -93,7 +102,7 @@ function SubjectCard({
   const cardBg = isDark ? colors.card : colors.card;
 
   return (
-    <Animated.View style={[animatedStyle, { width: SUBJECTS.length === 1 ? "100%" : CARD_WIDTH }]}>
+    <Animated.View style={[animatedStyle, { width: CARD_WIDTH }]}>
       <TouchableOpacity
         style={[styles.subjectCard, { backgroundColor: cardBg, borderColor: isDark ? colors.border : "#E8EDF5" }]}
         onPress={handlePress}
