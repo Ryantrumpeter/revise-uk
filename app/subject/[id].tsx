@@ -31,6 +31,7 @@ function TopicRow({
   isDark,
   subjectId,
   topicId,
+  icon,
 }: {
   title: string;
   questionCount: number;
@@ -39,6 +40,7 @@ function TopicRow({
   isDark: boolean;
   subjectId: string;
   topicId: string;
+  icon: string;
 }) {
   const opacity = useSharedValue(0);
   const translateX = useSharedValue(-16);
@@ -79,8 +81,8 @@ function TopicRow({
         onPress={handlePress}
         activeOpacity={0.8}
       >
-        <View style={[styles.topicDot, { backgroundColor: `${color}33` }]}>
-          <View style={[styles.topicDotInner, { backgroundColor: color }]} />
+        <View style={[styles.topicIcon, { backgroundColor: `${color}22` }]}>
+          <Ionicons name={icon as any} size={18} color={color} />
         </View>
         <View style={styles.topicText}>
           <Text
@@ -299,6 +301,7 @@ export default function SubjectScreen() {
                 isDark={isDark}
                 subjectId={subject.id}
                 topicId={topic.id}
+                icon={topic.icon}
               />
             ))}
           </View>
@@ -397,17 +400,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     gap: 14,
   },
-  topicDot: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+  topicIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 11,
     alignItems: "center",
     justifyContent: "center",
-  },
-  topicDotInner: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
   },
   topicText: { flex: 1 },
   topicTitle: { fontSize: 15, marginBottom: 2 },
