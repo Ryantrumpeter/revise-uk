@@ -223,7 +223,7 @@ export default function SubjectScreen() {
                 },
               ]}
             >
-              {subject.description}
+              Essential practice for {subject.name} exams. Simply choose the qualification you are taking and start revising.
             </Text>
 
             <View style={styles.statsRow}>
