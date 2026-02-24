@@ -1,11 +1,116 @@
-import type { Express } from "express";
+import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "node:http";
+import {
+  createUser,
+  getUserByEmail,
+  getUserById,
+  verifyPassword,
+} from "./storage";
+
+declare module "express-session" {
+  interface SessionData {
+    userId: number;
+  }
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  app.post("/api/auth/register", async (req: Request, res: Response) => {
+    try {
+      const { name, email, password } = req.body;
+
+      if (!name || !email || !password) {
+        return res.status(400).json({ message: "All fields are required" });
+      }
+
+      if (password.length < 6) {
+        return res
+          .status(400)
+          .json({ message: "Password must be at least 6 characters" });
+      }
+
+      const existing = await getUserByEmail(email);
+      if (existing) {
+        return res
+          .status(409)
+          .json({ message: "An account with this email already exists" });
+      }
+
+      const user = await createUser({ name, email, password });
+      req.session.userId = user.id;
+
+      return res.status(201).json({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      });
+    } catch (err) {
+      console.error("Register error:", err);
+      return res.status(500).json({ message: "Registration failed" });
+    }
+  });
+
+  app.post("/api/auth/login", async (req: Request, res: Response) => {
+    try {
+      const { email, password } = req.body;
+
+      if (!email || !password) {
+        return res
+          .status(400)
+          .json({ message: "Email and password are required" });
+      }
+
+      const user = await getUserByEmail(email);
+      if (!user) {
+        return res.status(401).json({ message: "Invalid email or password" });
+      }
+
+      const valid = await verifyPassword(password, user.password_hash);
+      if (!valid) {
+        return res.status(401).json({ message: "Invalid email or password" });
+      }
+
+      req.session.userId = user.id;
+
+      return res.json({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      });
+    } catch (err) {
+      console.error("Login error:", err);
+      return res.status(500).json({ message: "Login failed" });
+    }
+  });
+
+  app.post("/api/auth/logout", (req: Request, res: Response) => {
+    req.session.destroy(() => {
+      res.json({ message: "Logged out" });
+    });
+  });
+
+  app.get("/api/auth/me", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const user = await getUserById(req.session.userId);
+      if (!user) {
+        req.session.destroy(() => {});
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      return res.json({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      });
+    } catch (err) {
+      console.error("Me error:", err);
+      return res.status(500).json({ message: "Server error" });
+    }
+  });
 
   const httpServer = createServer(app);
-
   return httpServer;
 }
