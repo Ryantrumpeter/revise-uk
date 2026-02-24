@@ -244,7 +244,7 @@ export default function SubjectScreen() {
                     { color: colors.text, fontFamily: "Outfit_500Medium" },
                   ]}
                 >
-                  {subject.topics.length} topics
+                  {subject.topics.length} qualifications
                 </Text>
               </View>
               <View
@@ -281,7 +281,7 @@ export default function SubjectScreen() {
               { color: colors.text, fontFamily: "Outfit_700Bold" },
             ]}
           >
-            Topics
+            Qualifications
           </Text>
           <View style={styles.topicsList}>
             {subject.topics.map((topic, index) => (
