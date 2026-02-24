@@ -151,17 +151,11 @@ export default function HomeScreen() {
   const headerTranslateY = useSharedValue(-16);
   const streakOpacity = useSharedValue(0);
   const streakTranslateY = useSharedValue(16);
-  const ctaOpacity = useSharedValue(0);
-  const ctaTranslateY = useSharedValue(20);
-  const ctaScale = useSharedValue(1);
-
   useEffect(() => {
     headerOpacity.value = withTiming(1, { duration: 500, easing: Easing.out(Easing.quad) });
     headerTranslateY.value = withTiming(0, { duration: 500, easing: Easing.out(Easing.quad) });
     streakOpacity.value = withDelay(150, withTiming(1, { duration: 400 }));
     streakTranslateY.value = withDelay(150, withTiming(0, { duration: 400, easing: Easing.out(Easing.quad) }));
-    ctaOpacity.value = withDelay(600 + SUBJECTS.length * 60, withTiming(1, { duration: 400 }));
-    ctaTranslateY.value = withDelay(600 + SUBJECTS.length * 60, withTiming(0, { duration: 400, easing: Easing.out(Easing.quad) }));
   }, []);
 
   const headerStyle = useAnimatedStyle(() => ({
@@ -173,18 +167,6 @@ export default function HomeScreen() {
     opacity: streakOpacity.value,
     transform: [{ translateY: streakTranslateY.value }],
   }));
-
-  const ctaStyle = useAnimatedStyle(() => ({
-    opacity: ctaOpacity.value,
-    transform: [{ translateY: ctaTranslateY.value }, { scale: ctaScale.value }],
-  }));
-
-  const handleCTAPress = () => {
-    ctaScale.value = withSpring(0.97, { damping: 15, stiffness: 300 }, () => {
-      ctaScale.value = withSpring(1, { damping: 15, stiffness: 300 });
-    });
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-  };
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
@@ -353,39 +335,33 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      <Animated.View
+      <View
         style={[
-          styles.ctaWrapper,
+          styles.adWrapper,
           {
-            paddingBottom: bottomPad + 16,
+            paddingBottom: bottomPad + 8,
             backgroundColor: isDark
-              ? `${colors.background}F0`
-              : `${colors.background}F0`,
+              ? `${colors.background}F8`
+              : `${colors.background}F8`,
+            borderTopColor: isDark ? colors.border : "#E8EDF5",
           },
-          ctaStyle,
         ]}
       >
-        <TouchableOpacity
-          style={styles.ctaButton}
-          onPress={handleCTAPress}
-          activeOpacity={0.92}
+        <View
+          style={[
+            styles.adBanner,
+            {
+              backgroundColor: isDark ? colors.card : "#F0F4FA",
+              borderColor: isDark ? colors.border : "#E0E8F0",
+            },
+          ]}
         >
-          <LinearGradient
-            colors={
-              isDark ? [colors.accent, "#B8912C"] : ["#1A3A6B", "#2A5FA8"]
-            }
-            style={styles.ctaGradient}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-          >
-            <Ionicons name="flash" size={20} color="#FFFFFF" />
-            <Text style={[styles.ctaText, { fontFamily: "Outfit_700Bold" }]}>
-              Start Revising
-            </Text>
-            <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
-          </LinearGradient>
-        </TouchableOpacity>
-      </Animated.View>
+          <Ionicons name="megaphone-outline" size={16} color={colors.textSecondary} />
+          <Text style={[styles.adText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+            Advertisement
+          </Text>
+        </View>
+      </View>
     </View>
   );
 }
@@ -465,30 +441,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  ctaWrapper: {
+  adWrapper: {
     position: "absolute",
     bottom: 0,
     left: 0,
     right: 0,
     paddingHorizontal: 20,
-    paddingTop: 12,
+    paddingTop: 10,
+    borderTopWidth: 1,
   },
-  ctaButton: {
-    borderRadius: 16,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 6,
-  },
-  ctaGradient: {
+  adBanner: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
-    paddingVertical: 18,
-    paddingHorizontal: 24,
+    gap: 8,
+    height: 60,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderStyle: "dashed",
   },
-  ctaText: { fontSize: 16, color: "#FFFFFF", letterSpacing: 0.2 },
+  adText: { fontSize: 13 },
 });
