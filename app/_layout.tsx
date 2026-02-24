@@ -24,9 +24,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isLoading) return;
-
     const inAuthGroup = segments[0] === "(auth)";
-
     if (!user && !inAuthGroup) {
       router.replace("/(auth)/welcome");
     } else if (user && inAuthGroup) {
@@ -42,6 +40,7 @@ function RootLayoutNav() {
     <AuthGate>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="subject/[id]" options={{ headerShown: false }} />
         <Stack.Screen
           name="(auth)"
           options={{ headerShown: false, presentation: "modal" }}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import {
   View,
   Text,
@@ -9,6 +9,7 @@ import {
   Platform,
   Dimensions,
 } from "react-native";
+import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, {
   useSharedValue,
@@ -17,46 +18,15 @@ import Animated, {
   withDelay,
   withSpring,
   Easing,
-  interpolate,
 } from "react-native-reanimated";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
+import { SUBJECTS, type Subject } from "@/constants/subjects";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 
 const { width } = Dimensions.get("window");
 const CARD_WIDTH = (width - 48 - 12) / 2;
-
-type Subject = {
-  id: string;
-  name: string;
-  icon: string;
-  iconSet: "ion" | "mci";
-  color: string;
-  lightColor: string;
-  topics: number;
-};
-
-const SUBJECTS: Subject[] = [
-  {
-    id: "construction",
-    name: "Construction",
-    icon: "hard-hat",
-    iconSet: "mci",
-    color: "#2A6FDB",
-    lightColor: "#EBF2FF",
-    topics: 0,
-  },
-  {
-    id: "first-aid",
-    name: "First Aid",
-    icon: "medkit-outline",
-    iconSet: "ion",
-    color: "#2CB67D",
-    lightColor: "#E6FAF4",
-    topics: 0,
-  },
-];
 
 function SubjectCard({
   subject,
@@ -84,61 +54,87 @@ function SubjectCard({
 
   const animatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,
-    transform: [
-      { translateY: translateY.value },
-      { scale: scale.value },
-    ],
+    transform: [{ translateY: translateY.value }, { scale: scale.value }],
   }));
+
+  const colors = Colors[isDark ? "dark" : "light"];
 
   const handlePress = () => {
     scale.value = withSpring(0.96, { damping: 15, stiffness: 300 }, () => {
       scale.value = withSpring(1, { damping: 15, stiffness: 300 });
     });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    router.push(`/subject/${subject.id}`);
   };
 
-  const colors = Colors[isDark ? "dark" : "light"];
-  const iconColor = isDark ? subject.color : subject.color;
-  const cardBg = isDark ? colors.card : colors.card;
+  const totalQuestions = subject.topics.reduce(
+    (sum, t) => sum + t.questionCount,
+    0
+  );
 
   return (
     <Animated.View style={[animatedStyle, { width: CARD_WIDTH }]}>
       <TouchableOpacity
-        style={[styles.subjectCard, { backgroundColor: cardBg, borderColor: isDark ? colors.border : "#E8EDF5" }]}
+        style={[
+          styles.subjectCard,
+          {
+            backgroundColor: isDark ? colors.card : colors.card,
+            borderColor: isDark ? colors.border : "#E8EDF5",
+          },
+        ]}
         onPress={handlePress}
         activeOpacity={0.85}
       >
         <View
           style={[
             styles.iconContainer,
-            { backgroundColor: isDark ? `${subject.color}22` : subject.lightColor },
+            {
+              backgroundColor: isDark
+                ? `${subject.color}22`
+                : subject.lightColor,
+            },
           ]}
         >
           {subject.iconSet === "ion" ? (
-            <Ionicons name={subject.icon as any} size={24} color={iconColor} />
+            <Ionicons name={subject.icon as any} size={24} color={subject.color} />
           ) : (
             <MaterialCommunityIcons
               name={subject.icon as any}
               size={24}
-              color={iconColor}
+              color={subject.color}
             />
           )}
         </View>
         <Text
-          style={[styles.subjectName, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}
+          style={[
+            styles.subjectName,
+            { color: colors.text, fontFamily: "Outfit_600SemiBold" },
+          ]}
           numberOfLines={1}
         >
           {subject.name}
         </Text>
-        {subject.topics > 0 && (
+        {totalQuestions > 0 && (
           <Text
-            style={[styles.subjectTopics, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
+            style={[
+              styles.subjectTopics,
+              { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+            ]}
           >
-            {subject.topics} topics
+            {subject.topics.length} topics · {totalQuestions} questions
           </Text>
         )}
-        <View style={[styles.cardChevron, { backgroundColor: isDark ? `${subject.color}22` : subject.lightColor }]}>
-          <Ionicons name="chevron-forward" size={12} color={iconColor} />
+        <View
+          style={[
+            styles.cardChevron,
+            {
+              backgroundColor: isDark
+                ? `${subject.color}22`
+                : subject.lightColor,
+            },
+          ]}
+        >
+          <Ionicons name="chevron-forward" size={12} color={subject.color} />
         </View>
       </TouchableOpacity>
     </Animated.View>
@@ -208,7 +204,7 @@ export default function HomeScreen() {
         style={{ flex: 1 }}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingTop: topPad + 16, paddingBottom: bottomPad + 24 },
+          { paddingTop: topPad + 16, paddingBottom: bottomPad + 100 },
         ]}
         showsVerticalScrollIndicator={false}
       >
@@ -218,58 +214,131 @@ export default function HomeScreen() {
               <Ionicons name="book" size={16} color="#FFFFFF" />
             </View>
             <View>
-              <Text style={[styles.appName, { color: colors.text, fontFamily: "Outfit_800ExtraBold" }]}>
+              <Text
+                style={[
+                  styles.appName,
+                  { color: colors.text, fontFamily: "Outfit_800ExtraBold" },
+                ]}
+              >
                 Revise UK
               </Text>
-              <Text style={[styles.appTagline, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+              <Text
+                style={[
+                  styles.appTagline,
+                  { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+                ]}
+              >
                 Exam Practice for your Chosen Career
               </Text>
             </View>
           </View>
         </Animated.View>
 
-        <Animated.View style={[styles.streakCard, { backgroundColor: isDark ? colors.card : colors.card, borderColor: isDark ? colors.border : "#E8EDF5" }, streakStyle]}>
+        <Animated.View
+          style={[
+            styles.streakCard,
+            {
+              backgroundColor: isDark ? colors.card : colors.card,
+              borderColor: isDark ? colors.border : "#E8EDF5",
+            },
+            streakStyle,
+          ]}
+        >
           <LinearGradient
-            colors={isDark ? ["#1A3A6B22", "#D4A84311"] : ["#EBF2FF", "#FEF5DC"]}
+            colors={
+              isDark
+                ? ["#1A3A6B22", "#D4A84311"]
+                : ["#EBF2FF", "#FEF5DC"]
+            }
             style={[StyleSheet.absoluteFill, { borderRadius: 16 }]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
           />
           <View style={styles.streakLeft}>
-            <View style={[styles.streakIconWrap, { backgroundColor: isDark ? "#D4A84333" : "#FEF5DC" }]}>
+            <View
+              style={[
+                styles.streakIconWrap,
+                {
+                  backgroundColor: isDark ? "#D4A84333" : "#FEF5DC",
+                },
+              ]}
+            >
               <Ionicons name="flame" size={22} color={colors.accent} />
             </View>
             <View>
-              <Text style={[styles.streakLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+              <Text
+                style={[
+                  styles.streakLabel,
+                  { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+                ]}
+              >
                 Current Streak
               </Text>
-              <Text style={[styles.streakValue, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>
+              <Text
+                style={[
+                  styles.streakValue,
+                  { color: colors.text, fontFamily: "Outfit_700Bold" },
+                ]}
+              >
                 7 days
               </Text>
             </View>
           </View>
           <View style={styles.streakRight}>
             <View style={styles.streakStat}>
-              <Text style={[styles.streakStatNum, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>124</Text>
-              <Text style={[styles.streakStatLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>Questions</Text>
+              <Text
+                style={[
+                  styles.streakStatNum,
+                  { color: colors.text, fontFamily: "Outfit_700Bold" },
+                ]}
+              >
+                124
+              </Text>
+              <Text
+                style={[
+                  styles.streakStatLabel,
+                  { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+                ]}
+              >
+                Questions
+              </Text>
             </View>
-            <View style={[styles.streakDivider, { backgroundColor: isDark ? colors.border : "#E8EDF5" }]} />
+            <View
+              style={[
+                styles.streakDivider,
+                { backgroundColor: isDark ? colors.border : "#E8EDF5" },
+              ]}
+            />
             <View style={styles.streakStat}>
-              <Text style={[styles.streakStatNum, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>82%</Text>
-              <Text style={[styles.streakStatLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>Accuracy</Text>
+              <Text
+                style={[
+                  styles.streakStatNum,
+                  { color: colors.text, fontFamily: "Outfit_700Bold" },
+                ]}
+              >
+                82%
+              </Text>
+              <Text
+                style={[
+                  styles.streakStatLabel,
+                  { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+                ]}
+              >
+                Accuracy
+              </Text>
             </View>
           </View>
         </Animated.View>
 
         <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: colors.text, fontFamily: "Outfit_700Bold" },
+            ]}
+          >
             Choose a Subject
           </Text>
-          <TouchableOpacity>
-            <Text style={[styles.sectionLink, { color: colors.accent, fontFamily: "Outfit_500Medium" }]}>
-              View all
-            </Text>
-          </TouchableOpacity>
         </View>
 
         <View style={styles.subjectsGrid}>
@@ -289,7 +358,9 @@ export default function HomeScreen() {
           styles.ctaWrapper,
           {
             paddingBottom: bottomPad + 16,
-            backgroundColor: isDark ? `${colors.background}F0` : `${colors.background}F0`,
+            backgroundColor: isDark
+              ? `${colors.background}F0`
+              : `${colors.background}F0`,
           },
           ctaStyle,
         ]}
@@ -300,7 +371,9 @@ export default function HomeScreen() {
           activeOpacity={0.92}
         >
           <LinearGradient
-            colors={isDark ? [colors.accent, "#B8912C"] : ["#1A3A6B", "#2A5FA8"]}
+            colors={
+              isDark ? [colors.accent, "#B8912C"] : ["#1A3A6B", "#2A5FA8"]
+            }
             style={styles.ctaGradient}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
@@ -318,21 +391,10 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingBottom: 120,
-  },
-  header: {
-    marginBottom: 20,
-  },
-  brandRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-  },
+  container: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20 },
+  header: { marginBottom: 20 },
+  brandRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   logoMark: {
     width: 40,
     height: 40,
@@ -340,16 +402,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  appName: {
-    fontSize: 26,
-    lineHeight: 30,
-    letterSpacing: -0.5,
-  },
-  appTagline: {
-    fontSize: 12,
-    letterSpacing: 0.3,
-    marginTop: 1,
-  },
+  appName: { fontSize: 26, lineHeight: 30, letterSpacing: -0.5 },
+  appTagline: { fontSize: 12, letterSpacing: 0.3, marginTop: 1 },
   streakCard: {
     flexDirection: "row",
     alignItems: "center",
@@ -360,11 +414,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     overflow: "hidden",
   },
-  streakLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-  },
+  streakLeft: { flexDirection: "row", alignItems: "center", gap: 12 },
   streakIconWrap: {
     width: 44,
     height: 44,
@@ -372,50 +422,21 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  streakLabel: {
-    fontSize: 11,
-    letterSpacing: 0.3,
-    marginBottom: 2,
-  },
-  streakValue: {
-    fontSize: 18,
-  },
-  streakRight: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 16,
-  },
-  streakStat: {
-    alignItems: "center",
-  },
-  streakStatNum: {
-    fontSize: 18,
-  },
-  streakStatLabel: {
-    fontSize: 11,
-    marginTop: 1,
-  },
-  streakDivider: {
-    width: 1,
-    height: 28,
-  },
+  streakLabel: { fontSize: 11, letterSpacing: 0.3, marginBottom: 2 },
+  streakValue: { fontSize: 18 },
+  streakRight: { flexDirection: "row", alignItems: "center", gap: 16 },
+  streakStat: { alignItems: "center" },
+  streakStatNum: { fontSize: 18 },
+  streakStatLabel: { fontSize: 11, marginTop: 1 },
+  streakDivider: { width: 1, height: 28 },
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: 14,
   },
-  sectionTitle: {
-    fontSize: 18,
-  },
-  sectionLink: {
-    fontSize: 14,
-  },
-  subjectsGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
-  },
+  sectionTitle: { fontSize: 18 },
+  subjectsGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   subjectCard: {
     borderRadius: 16,
     padding: 16,
@@ -432,13 +453,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: 10,
   },
-  subjectName: {
-    fontSize: 14,
-    marginBottom: 3,
-  },
-  subjectTopics: {
-    fontSize: 11,
-  },
+  subjectName: { fontSize: 14, marginBottom: 3 },
+  subjectTopics: { fontSize: 11 },
   cardChevron: {
     position: "absolute",
     top: 12,
@@ -474,9 +490,5 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     paddingHorizontal: 24,
   },
-  ctaText: {
-    fontSize: 16,
-    color: "#FFFFFF",
-    letterSpacing: 0.2,
-  },
+  ctaText: { fontSize: 16, color: "#FFFFFF", letterSpacing: 0.2 },
 });
