@@ -43,8 +43,8 @@ const SUBJECTS: Subject[] = [
     name: "Construction",
     icon: "hard-hat",
     iconSet: "mci",
-    color: "#E87B2C",
-    lightColor: "#FFF0E0",
+    color: "#2A6FDB",
+    lightColor: "#EBF2FF",
     topics: 0,
   },
   {
@@ -52,8 +52,8 @@ const SUBJECTS: Subject[] = [
     name: "First Aid",
     icon: "medkit-outline",
     iconSet: "ion",
-    color: "#E53E3E",
-    lightColor: "#FFF0F0",
+    color: "#2CB67D",
+    lightColor: "#E6FAF4",
     topics: 0,
   },
 ];
