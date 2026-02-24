@@ -83,7 +83,7 @@ export default function LoginScreen() {
         >
           <TouchableOpacity
             style={[styles.backBtn, { backgroundColor: isDark ? colors.card : "#F0F4FA" }]}
-            onPress={() => router.back()}
+            onPress={() => router.replace("/(auth)/welcome")}
           >
             <Ionicons name="chevron-back" size={22} color={colors.text} />
           </TouchableOpacity>
