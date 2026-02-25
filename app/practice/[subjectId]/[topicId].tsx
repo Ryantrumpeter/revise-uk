@@ -17,6 +17,7 @@ import { SUBJECTS } from "@/constants/subjects";
 import { getShuffledQuestions, getQuestionBankCount, getQuestionsPerBank } from "@/constants/questions";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
+import * as Speech from "expo-speech";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/query-client";
 import { useQuery } from "@tanstack/react-query";
 
@@ -85,6 +86,7 @@ export default function PracticeScreen() {
   const [showInterstitial, setShowInterstitial] = useState(false);
   const [adCountdown, setAdCountdown] = useState(5);
   const [hasShownIntro, setHasShownIntro] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
@@ -231,11 +233,13 @@ export default function PracticeScreen() {
   }, [allAnswered, answeredCount, questions.length, flaggedCount, flaggedQuestions]);
 
   const handleExit = useCallback(() => {
+    Speech.stop();
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     router.back();
   }, []);
 
   const handleRetry = useCallback(() => {
+    Speech.stop();
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     setCurrentIndex(0);
     setSelectedAnswers({});
@@ -247,6 +251,37 @@ export default function PracticeScreen() {
     resultSaved.current = false;
     if (hasBanks) setSelectedBank(null);
   }, [hasBanks]);
+
+  useEffect(() => {
+    Speech.stop();
+    setIsSpeaking(false);
+  }, [currentIndex]);
+
+  useEffect(() => {
+    return () => { Speech.stop(); };
+  }, []);
+
+  const handleSpeak = useCallback(() => {
+    if (isSpeaking) {
+      Speech.stop();
+      setIsSpeaking(false);
+      return;
+    }
+    if (!currentQuestion) return;
+    const labels = ["A", "B", "C", "D"];
+    const optionsText = currentQuestion.options
+      .map((opt, i) => `Option ${labels[i]}: ${opt}`)
+      .join(". ");
+    const fullText = `Question ${currentIndex + 1}. ${currentQuestion.question}. ${optionsText}`;
+    setIsSpeaking(true);
+    Speech.speak(fullText, {
+      language: "en-GB",
+      rate: 0.9,
+      onDone: () => setIsSpeaking(false),
+      onStopped: () => setIsSpeaking(false),
+      onError: () => setIsSpeaking(false),
+    });
+  }, [isSpeaking, currentQuestion, currentIndex]);
 
   const handleSelectBank = useCallback((bankIdx: number) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -745,11 +780,44 @@ export default function PracticeScreen() {
         </View>
 
         <View style={styles.questionSection}>
-          <Text
-            style={[styles.questionLabel, { color: subjectColor, fontFamily: "Outfit_600SemiBold" }]}
-          >
-            Question {currentIndex + 1}
-          </Text>
+          <View style={styles.questionLabelRow}>
+            <Text
+              style={[styles.questionLabel, { color: subjectColor, fontFamily: "Outfit_600SemiBold" }]}
+            >
+              Question {currentIndex + 1}
+            </Text>
+            <TouchableOpacity
+              style={[
+                styles.audioBtn,
+                {
+                  backgroundColor: isSpeaking
+                    ? isDark ? `${subjectColor}22` : `${subjectColor}12`
+                    : isDark ? colors.card : "#F0F4FA",
+                  borderColor: isSpeaking ? subjectColor : isDark ? colors.border : "#E0E8F0",
+                },
+              ]}
+              onPress={handleSpeak}
+              activeOpacity={0.7}
+              testID="audio-button"
+            >
+              <Ionicons
+                name={isSpeaking ? "stop-circle" : "volume-high"}
+                size={18}
+                color={isSpeaking ? subjectColor : colors.textSecondary}
+              />
+              <Text
+                style={[
+                  styles.audioBtnText,
+                  {
+                    color: isSpeaking ? subjectColor : colors.textSecondary,
+                    fontFamily: "Outfit_500Medium",
+                  },
+                ]}
+              >
+                {isSpeaking ? "Stop" : "Listen"}
+              </Text>
+            </TouchableOpacity>
+          </View>
           <Text
             style={[styles.questionText, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}
           >
@@ -993,7 +1061,25 @@ const styles = StyleSheet.create({
   },
   statusText: { fontSize: 12 },
   questionSection: { marginBottom: 28 },
-  questionLabel: { fontSize: 13, textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 },
+  questionLabelRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 8,
+  },
+  questionLabel: { fontSize: 13, textTransform: "uppercase", letterSpacing: 1 },
+  audioBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+  },
+  audioBtnText: {
+    fontSize: 13,
+  },
   flagRow: {
     flexDirection: "row",
     alignItems: "center",
