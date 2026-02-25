@@ -82,6 +82,8 @@ export default function PracticeScreen() {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [flaggedQuestions, setFlaggedQuestions] = useState<Set<number>>(new Set());
   const [showSummary, setShowSummary] = useState(false);
+  const [showInterstitial, setShowInterstitial] = useState(false);
+  const [adCountdown, setAdCountdown] = useState(5);
   const [hasShownIntro, setHasShownIntro] = useState(false);
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
@@ -122,6 +124,23 @@ export default function PracticeScreen() {
       isCorrect: selectedAnswers[idx] === q.correctAnswer,
     }));
   }, [showSummary, selectedAnswers, questions]);
+
+  useEffect(() => {
+    if (showInterstitial && !showSummary) {
+      setAdCountdown(5);
+      const timer = setInterval(() => {
+        setAdCountdown((prev) => {
+          if (prev <= 1) {
+            clearInterval(timer);
+            setShowSummary(true);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+      return () => clearInterval(timer);
+    }
+  }, [showInterstitial, showSummary]);
 
   const resultSaved = useRef(false);
   useEffect(() => {
@@ -202,13 +221,13 @@ export default function PracticeScreen() {
             const firstFlagged = [...flaggedQuestions].sort((a, b) => a - b)[0];
             setCurrentIndex(firstFlagged);
           }},
-          { text: "Submit Anyway", style: "destructive", onPress: () => setShowSummary(true) },
+          { text: "Submit Anyway", style: "destructive", onPress: () => setShowInterstitial(true) },
         ]
       );
       return;
     }
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    setShowSummary(true);
+    setShowInterstitial(true);
   }, [allAnswered, answeredCount, questions.length, flaggedCount, flaggedQuestions]);
 
   const handleExit = useCallback(() => {
@@ -222,6 +241,8 @@ export default function PracticeScreen() {
     setSelectedAnswers({});
     setFlaggedQuestions(new Set());
     setShowSummary(false);
+    setShowInterstitial(false);
+    setAdCountdown(5);
     setHasShownIntro(false);
     resultSaved.current = false;
     if (hasBanks) setSelectedBank(null);
@@ -387,6 +408,47 @@ export default function PracticeScreen() {
           <Text style={[styles.emptyDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
             Questions for this qualification are coming soon.
           </Text>
+        </View>
+      </View>
+    );
+  }
+
+  if (showInterstitial && !showSummary) {
+    return (
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        {isDark && (
+          <LinearGradient
+            colors={["#132040", "#0A1628"]}
+            style={StyleSheet.absoluteFill}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+          />
+        )}
+        <View style={[styles.interstitialContent, { paddingTop: topPad + 40 }]}>
+          <View style={styles.interstitialTop}>
+            <View style={[styles.interstitialBadge, { backgroundColor: isDark ? colors.card : "#F0F4FA", borderColor: isDark ? colors.border : "#E0E8F0" }]}>
+              <Text style={[styles.interstitialBadgeText, { color: colors.textSecondary, fontFamily: "Outfit_500Medium" }]}>
+                AD
+              </Text>
+            </View>
+            <Text style={[styles.interstitialTimer, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+              Results in {adCountdown}s
+            </Text>
+          </View>
+          <View style={styles.interstitialCenter}>
+            <View style={[styles.interstitialAdBox, { backgroundColor: isDark ? colors.card : "#F0F4FA", borderColor: isDark ? colors.border : "#E0E8F0" }]}>
+              <Ionicons name="megaphone-outline" size={40} color={colors.textSecondary} />
+              <Text style={[styles.interstitialAdTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                Advertisement
+              </Text>
+              <Text style={[styles.interstitialAdSub, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                Your results are being prepared...
+              </Text>
+            </View>
+          </View>
+          <View style={[styles.interstitialProgress, { backgroundColor: isDark ? colors.border : "#E0E8F0" }]}>
+            <View style={[styles.interstitialProgressFill, { backgroundColor: colors.accent, width: `${((5 - adCountdown) / 5) * 100}%` }]} />
+          </View>
         </View>
       </View>
     );
@@ -1078,6 +1140,62 @@ const styles = StyleSheet.create({
     borderStyle: "dashed",
   },
   adText: { fontSize: 13 },
+  interstitialContent: {
+    flex: 1,
+    paddingHorizontal: 20,
+    justifyContent: "space-between",
+    paddingBottom: 60,
+  },
+  interstitialTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  interstitialBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+  },
+  interstitialBadgeText: {
+    fontSize: 12,
+    letterSpacing: 1,
+  },
+  interstitialTimer: {
+    fontSize: 14,
+  },
+  interstitialCenter: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  interstitialAdBox: {
+    width: "100%",
+    aspectRatio: 1,
+    maxHeight: 320,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderStyle: "dashed",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 12,
+  },
+  interstitialAdTitle: {
+    fontSize: 18,
+    marginTop: 4,
+  },
+  interstitialAdSub: {
+    fontSize: 14,
+  },
+  interstitialProgress: {
+    height: 4,
+    borderRadius: 2,
+    overflow: "hidden",
+  },
+  interstitialProgressFill: {
+    height: "100%",
+    borderRadius: 2,
+  },
   bankHeader: {
     marginTop: 20,
     marginBottom: 28,
