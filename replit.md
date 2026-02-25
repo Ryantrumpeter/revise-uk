@@ -72,6 +72,8 @@ context/
 - Incorrect answers show the correct answer alongside
 - Score shown as percentage with pass (70%) / fail indication
 - Flag button placed below question text for visibility
+- Question dot indicators: red (#E54D4D) = unanswered, green (#2CB67D) = answered, amber (#F5A623) = flagged, subject color = current question
+- Score badges on qualification/bank selection: green (#2CB67D) for up to 99%, gold (#D4A843) for 100%
 
 ## Subjects
 
