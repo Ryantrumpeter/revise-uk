@@ -1,11 +1,12 @@
 # Revise UK
 
-A professional exam revision mobile app for iOS and Android built with Expo Router.
+A professional exam revision mobile app for iOS and Android built with Expo Router. Tagline: "Exam Practice for your Chosen Career."
 
 ## Stack
 
 - **Frontend**: Expo Router (React Native), TypeScript
 - **Backend**: Express.js (TypeScript)
+- **Database**: PostgreSQL with express-session
 - **State**: AsyncStorage + React Query
 - **Fonts**: Outfit (Google Fonts via @expo-google-fonts/outfit)
 - **Animations**: react-native-reanimated
@@ -19,23 +20,83 @@ Dark navy (`#0A1628`) primary background with gold (`#D4A843`) accent. Light mod
 
 ```
 app/
-  _layout.tsx          # Root layout - loads Outfit font, QueryClient, GestureHandler
-  index.tsx            # Home screen - subject grid, streak card, CTA
+  _layout.tsx                          # Root layout - fonts, QueryClient, AuthProvider
+  index.tsx                            # Home screen - subject grid, streak card
+  (auth)/
+    welcome.tsx                        # Welcome screen
+    login.tsx                          # Login screen
+    register.tsx                       # Register screen
+  subject/
+    [id].tsx                           # Subject detail - qualifications list
+  practice/
+    [subjectId]/[topicId].tsx          # Exam practice screen
 server/
-  index.ts             # Express server (port 5000)
-  routes.ts            # API routes
+  index.ts                            # Express server (port 5000)
+  routes.ts                           # API routes
+  storage.ts                          # Database storage
 constants/
-  colors.ts            # Dark/light color tokens
+  colors.ts                           # Dark/light color tokens
+  subjects.ts                         # Subject/topic definitions with question counts
+  questions.ts                        # Question banks for all topics
+context/
+  AuthContext.tsx                      # Auth state management
 ```
 
 ## Features
 
-- Opening home screen with subject grid (GCSE/A-Level subjects)
-- Streak & stats card
-- Animated entrance with react-native-reanimated
-- Dark & light mode support
-- Professional Outfit font family
-- "Start Revising" CTA button
+- Auth flow (welcome, login, register) with PostgreSQL, bcrypt, express-session
+- Home screen with 2-column subject grid (Construction, First Aid)
+- Subject detail screens with qualification lists sorted by level then A-Z
+- Practice exam screen with:
+  - Multiple choice (1 correct, 3 incorrect answers)
+  - Randomized question order per attempt
+  - Flag questions for review
+  - Free navigation (Previous/Next buttons + dot indicators)
+  - All questions mandatory before submission
+  - "Before You Begin" alert on exam start
+  - Summary/review page showing all answers (correct in green, incorrect in red with corrections)
+  - Try Again and Back to Qualifications buttons
+- Ad banner placeholder on every screen
+
+## Exam Rules (apply to all topics)
+
+- 20 questions per topic, multiple choice format
+- 1 correct answer, 3 incorrect answers per question
+- Questions randomized each attempt
+- Learners can flag questions and return to them
+- Free back/forward navigation between questions
+- All questions must be answered before submitting
+- Summary page shows ALL answers (correct and incorrect) for revision
+- Incorrect answers show the correct answer alongside
+- Score shown as percentage with pass (70%) / fail indication
+- Flag button placed below question text for visibility
+
+## Subjects
+
+### Construction (blue #2A6FDB)
+- Building Regulations (20 questions)
+- Environmental Awareness (20 questions)
+- Fire Safety (20 questions)
+- Health & Safety on Site (20 questions)
+- Manual Handling (20 questions)
+- Personal Protective Equipment (20 questions)
+- Tools & Equipment (20 questions)
+- Working at Heights (20 questions)
+
+### First Aid (green #2CB67D)
+- Level 3 Award in Emergency First Aid at Work - EFAW (20 questions)
+- Level 3 Award in Emergency Paediatric First Aid - EPFA (20 questions)
+- Level 3 Award in First Aid at Work - FAW (20 questions)
+- Level 3 Award in Paediatric First Aid - PFA (20 questions)
+
+## Design Rules
+
+- Subject screens use standard description: "Essential practice for [Subject] exams. Simply choose the qualification you are taking and start revising."
+- Qualifications ordered by level first, then alphabetically within level
+- Terminology: "qualifications" not "topics" on subject screens
+- Auth back buttons use router.replace("/(auth)/welcome")
+- Session cookies: secure: false for Replit proxy compatibility
+- Ad banner placeholder at bottom of every screen
 
 ## Workflows
 
