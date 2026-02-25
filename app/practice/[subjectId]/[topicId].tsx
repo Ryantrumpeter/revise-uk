@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
 import {
   View,
   Text,
@@ -40,9 +40,21 @@ export default function PracticeScreen() {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [flaggedQuestions, setFlaggedQuestions] = useState<Set<number>>(new Set());
   const [showSummary, setShowSummary] = useState(false);
+  const [hasShownIntro, setHasShownIntro] = useState(false);
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
+
+  useEffect(() => {
+    if (questions.length > 0 && !hasShownIntro) {
+      setHasShownIntro(true);
+      Alert.alert(
+        "Before You Begin",
+        "You must answer all questions before submitting your exam.",
+        [{ text: "OK" }]
+      );
+    }
+  }, [questions.length, hasShownIntro]);
 
   const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(selectedAnswers).length;
