@@ -41,6 +41,15 @@ export function getQuestionBankCount(subjectId: string, topicId: string): number
   return 1;
 }
 
+export function getQuestionsPerBank(subjectId: string, topicId: string): number {
+  const data = QUESTION_BANK[subjectId]?.[topicId];
+  if (!data || data.length === 0) return 0;
+  if (isACGrouped(data)) {
+    return data.length;
+  }
+  return (data as Question[]).length;
+}
+
 export function getShuffledQuestions(subjectId: string, topicId: string, bankIndex?: number): Question[] {
   const data = QUESTION_BANK[subjectId]?.[topicId];
   if (!data || data.length === 0) return [];
@@ -3051,224 +3060,1964 @@ export const QUESTION_BANK: QuestionBank = {
     ],
     faw: [
       {
-        id: "faw-1",
-        question: "What are the signs and symptoms of a heart attack?",
-        options: [
-          "Sudden sharp pain in the leg and dizziness",
-          "Central crushing chest pain, possibly radiating to the jaw and left arm, with shortness of breath",
-          "Severe headache with blurred vision",
-          "Pain in the lower back and nausea",
+        ac: "0.0",
+        questions: [
+          {
+            id: "faw-0.0-1",
+            question: "When using an AED during CPR, what should the first aider do after attaching the pads?",
+            options: [
+              "Continue CPR without listening to the AED",
+              "Follow the AED's spoken and visual prompts",
+              "Remove the pads if the casualty moves",
+              "Turn the AED off until emergency services arrive",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-0.0-2",
+            question: "Which of the following is the best description of implied consent in first aid?",
+            options: [
+              "Consent given in writing only",
+              "Consent from a manager on behalf of the casualty",
+              "Consent assumed when an unresponsive casualty needs urgent first aid",
+              "Consent given by any bystander",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-0.0-3",
+            question: "Which sign is most likely to indicate severe choking rather than mild choking?",
+            options: [
+              "The casualty can cough and speak",
+              "The casualty can breathe and answer questions",
+              "The casualty is unable to speak and struggling to breathe",
+              "The casualty has a sore throat after eating",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-0.0-4",
+            question: "For a minor burn or scald, what is the recommended initial first aid treatment?",
+            options: [
+              "Apply ice directly to the burn",
+              "Cool the burn under cool running water for 20 minutes",
+              "Cover the burn immediately before cooling",
+              "Apply butter to soothe the skin",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-2",
-        question: "What does the acronym FAST stand for in relation to stroke recognition?",
-        options: [
-          "First Aid Stroke Treatment",
-          "Face, Arms, Speech, Time",
-          "Find, Assess, Support, Treat",
-          "Fast Action Saves Time",
+        ac: "1.1",
+        questions: [
+          {
+            id: "faw-a-1.1-1",
+            question: "Which of the following is a key responsibility of a first aider?",
+            options: [
+              "Prescribing medication",
+              "Assessing an incident and prioritising treatment",
+              "Diagnosing medical conditions",
+              "Discharging casualties from hospital",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-1.1-2",
+            question: "Which task is part of a first aider’s role after first aid has been given?",
+            options: [
+              "Sharing incident details with colleagues for discussion",
+              "Recording incidents and actions taken",
+              "Destroying all notes to protect privacy",
+              "Waiting for a manager to complete all records",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-1.1-3",
+            question: "A first aider’s responsibilities may include which of the following?",
+            options: [
+              "Preventing cross-infection and using available equipment safely",
+              "Carrying out X-rays",
+              "Issuing fit notes",
+              "Giving prescription-only medicines",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-1.1-4",
+            question: "Which is an appropriate responsibility of a first aider following a serious incident?",
+            options: [
+              "Ignoring their own reaction and returning to work immediately",
+              "Dealing with post-incident stress appropriately",
+              "Making public statements about the casualty",
+              "Deciding on disciplinary action",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-3",
-        question: "A worker is having a severe asthma attack. What is the correct first aid?",
-        options: [
-          "Lay them down and elevate their legs",
-          "Help them sit upright, assist with their reliever inhaler, and call 999 if no improvement",
-          "Give them a paper bag to breathe into",
-          "Encourage them to take deep breaths and walk around",
+        ac: "1.2",
+        questions: [
+          {
+            id: "faw-a-1.2-1",
+            question: "What is the most appropriate way to reduce infection risk when giving first aid?",
+            options: [
+              "Use PPE and practise good hand hygiene",
+              "Reuse gloves if they look clean",
+              "Avoid dressings to reduce waste",
+              "Wash hands only if blood is visible",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-1.2-2",
+            question: "Which item may be used to reduce infection risk during rescue breaths?",
+            options: [
+              "Cotton wool pad",
+              "Barrier device",
+              "Crepe bandage",
+              "Ice pack",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-1.2-3",
+            question: "How should contaminated first aid waste be managed?",
+            options: [
+              "Put it in a normal bin pocket and dispose later",
+              "Dispose of it safely and appropriately",
+              "Leave it beside the casualty",
+              "Rinse and reuse it",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-1.2-4",
+            question: "To minimise infection risk to self and others, a first aider should:",
+            options: [
+              "Leave their own cuts uncovered",
+              "Cover their own cuts and use appropriate dressings",
+              "Avoid cleaning hands after glove removal",
+              "Share PPE with colleagues during treatment",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-4",
-        question: "A diabetic colleague becomes confused, pale, and sweaty. What condition do you suspect and what should you do?",
-        options: [
-          "Hyperglycaemia – give them insulin immediately",
-          "Hypoglycaemia – give them a sugary drink or glucose tablets if conscious",
-          "A stroke – call 999 immediately without giving anything",
-          "Food poisoning – make them vomit",
+        ac: "1.3",
+        questions: [
+          {
+            id: "faw-a-1.3-1",
+            question: "Before giving first aid to a conscious casualty, the first aider should, where possible:",
+            options: [
+              "Ask for consent",
+              "Begin treatment without speaking",
+              "Wait for written permission only",
+              "Ask a bystander to decide",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-1.3-2",
+            question: "Why is consent important in first aid?",
+            options: [
+              "It replaces the need for risk assessment",
+              "It respects the casualty’s choice and autonomy",
+              "It guarantees treatment success",
+              "It is only needed in hospitals",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-1.3-3",
+            question: "If a casualty is unresponsive and urgent first aid is needed, consent is usually:",
+            options: [
+              "Refused automatically",
+              "Implied consent",
+              "Not relevant because help cannot be given",
+              "Only given by a colleague",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-1.3-4",
+            question: "A casualty is conscious and refuses first aid. What should the first aider do?",
+            options: [
+              "Treat anyway if the injury looks serious",
+              "Respect the refusal and seek further help if required",
+              "Ask witnesses to persuade them physically",
+              "Leave without reporting",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-5",
-        question: "What is the minimum first aid provision required in a low-risk workplace with fewer than 25 employees?",
-        options: [
-          "A fully trained first aider and a first aid room",
-          "An appointed person and a suitably stocked first aid kit",
-          "Two qualified first aiders on every shift",
-          "Only a telephone to call emergency services",
+        ac: "2.1",
+        questions: [
+          {
+            id: "faw-a-2.1-1",
+            question: "What is the main purpose of a scene survey?",
+            options: [
+              "To identify hazards and make the area as safe as possible",
+              "To diagnose the casualty’s illness",
+              "To clean the scene before treatment",
+              "To question witnesses in detail first",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-2.1-2",
+            question: "Which action is part of conducting a scene survey?",
+            options: [
+              "Checking for further danger",
+              "Giving medication immediately",
+              "Moving all casualties straight away",
+              "Starting CPR on every casualty",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-2.1-3",
+            question: "A scene survey may include identifying:",
+            options: [
+              "The number of casualties and what happened",
+              "The casualty’s bank details",
+              "The cause of the accident for legal reporting only",
+              "The casualty’s GP surgery opening times",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-2.1-4",
+            question: "During a scene survey, a first aider may need to:",
+            options: [
+              "Delegate tasks and prioritise treatment",
+              "Wait for emergency services before doing anything",
+              "Ask everyone to leave and lock the area",
+              "Treat the loudest casualty first regardless of severity",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-6",
-        question: "Which legislation governs first aid provision in the workplace in the UK?",
-        options: [
-          "The First Aid at Work Act 1998",
-          "The Health and Safety at Work etc. Act 1974 and the Health and Safety (First Aid) Regulations 1981",
-          "The Workplace Safety Directive 2005",
-          "The Employment Rights Act 1996",
+        ac: "2.2",
+        questions: [
+          {
+            id: "faw-a-2.2-1",
+            question: "What is the correct primary survey sequence listed in the indicative content?",
+            options: [
+              "Response, Airway, Breathing, Circulation, Danger",
+              "Danger, Response, Airway, Breathing, Circulation",
+              "Airway, Danger, Response, Breathing, Circulation",
+              "Danger, Airway, Response, Breathing, Circulation",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-2.2-2",
+            question: "In the primary survey, what should be checked immediately after Danger?",
+            options: [
+              "Breathing",
+              "Circulation",
+              "Response",
+              "Temperature",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-a-2.2-3",
+            question: "In the DRABC sequence, what comes after checking Response?",
+            options: [
+              "Airway",
+              "Circulation",
+              "Pulse",
+              "Skin colour",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-2.2-4",
+            question: "Why is a primary survey used in first aid?",
+            options: [
+              "To identify life-threatening problems in a structured order",
+              "To complete paperwork before treatment",
+              "To diagnose all injuries fully",
+              "To decide whether to transport the casualty",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-7",
-        question: "What should you do if a chemical splashes into a worker's eye?",
-        options: [
-          "Rub the eye to remove the chemical",
-          "Cover the eye with a dry pad and seek medical help",
-          "Flush the eye with clean water for at least 20 minutes, ensuring runoff flows away from the unaffected eye",
-          "Apply an eye ointment from the first aid kit",
+        ac: "2.3",
+        questions: [
+          {
+            id: "faw-a-2.3-1",
+            question: "Which is an appropriate way to summon assistance in an emergency?",
+            options: [
+              "Shout for help",
+              "Wait silently for someone to notice",
+              "Send a text message only",
+              "Leave without telling anyone",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-2.3-2",
+            question: "What is an appropriate method for contacting emergency services when help is needed urgently?",
+            options: [
+              "Call 999/112 via speakerphone or ask a bystander to call",
+              "Call only 111 for all emergencies",
+              "Wait until treatment is finished before calling",
+              "Only call if a manager gives permission",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-2.3-3",
+            question: "If alone, a first aider may need to leave the casualty in order to:",
+            options: [
+              "Get a drink and return later",
+              "Call 999/112 when no other option is available",
+              "Avoid dealing with the incident",
+              "Find someone to complete paperwork",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-2.3-4",
+            question: "Which service may be appropriate for urgent medical advice when it is not a 999/112 emergency?",
+            options: [
+              "NHS 111",
+              "DVLA",
+              "Citizens Advice",
+              "HMRC",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 2,
       },
       {
-        id: "faw-8",
-        question: "A colleague has an embedded object in a wound. What is the correct treatment?",
-        options: [
-          "Remove the object and apply direct pressure",
-          "Leave the object in place, apply pressure around it, and build up padding either side",
-          "Push the object in further to stop the bleeding",
-          "Pull the object out and apply a tourniquet above the wound",
+        ac: "3.1",
+        questions: [
+          {
+            id: "faw-a-3.1-1",
+            question: "CPR should be started when a casualty is unresponsive and:",
+            options: [
+              "Breathing normally",
+              "Not breathing or not breathing normally",
+              "Complaining of pain",
+              "Feeling dizzy",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.1-2",
+            question: "Which breathing pattern is specifically included as a reason to start CPR?",
+            options: [
+              "Fast breathing after exercise",
+              "Agonal breathing (not breathing normally)",
+              "Quiet sleep breathing",
+              "Yawning",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.1-3",
+            question: "An unresponsive casualty is making occasional gasping sounds. What should the first aider recognise?",
+            options: [
+              "Normal breathing has returned",
+              "CPR is not needed",
+              "This may be agonal breathing and CPR may be required",
+              "The casualty is choking only",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-a-3.1-4",
+            question: "Which statement best matches the indicative content for starting CPR?",
+            options: [
+              "Start CPR only if there is no pulse",
+              "Start CPR when unresponsive and not breathing or not breathing normally",
+              "Start CPR for any unconscious casualty",
+              "Start CPR only after 10 minutes of monitoring",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-9",
-        question: "What is the primary danger of a head injury?",
-        options: [
-          "Bruising to the face",
-          "Compression of the brain due to swelling or bleeding inside the skull",
-          "Temporary loss of hearing",
-          "Skin infection at the wound site",
+        ac: "3.2",
+        questions: [
+          {
+            id: "faw-a-3.2-1",
+            question: "What is the correct compression to ventilation ratio for adult CPR?",
+            options: [
+              "15:2",
+              "20:2",
+              "30:2",
+              "10:1",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-a-3.2-2",
+            question: "What is the recommended adult chest compression depth during CPR?",
+            options: [
+              "2 to 3 cm",
+              "4 cm",
+              "5 to 6 cm",
+              "More than 7 cm",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-a-3.2-3",
+            question: "What is the recommended chest compression rate for adult CPR?",
+            options: [
+              "60 to 80 per minute",
+              "80 to 100 per minute",
+              "100 to 120 per minute",
+              "120 to 140 per minute",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-a-3.2-4",
+            question: "Which statement about rescue breaths is correct?",
+            options: [
+              "Blow steadily for about 1 second to make the chest rise",
+              "Deliver each breath as fast as possible",
+              "Give 5 breaths before any compressions",
+              "Chest rise is not important",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-10",
-        question: "A worker has been electrocuted. What should you do first?",
-        options: [
-          "Pull them away from the electrical source with your bare hands",
-          "Ensure the power source is isolated before approaching the casualty",
-          "Pour water on them to disperse the electricity",
-          "Begin CPR immediately without checking the scene",
+        ac: "3.3",
+        questions: [
+          {
+            id: "faw-a-3.3-1",
+            question: "When is the recovery position usually appropriate?",
+            options: [
+              "When the casualty is unresponsive, breathing normally and does not need CPR",
+              "When the casualty is not breathing normally",
+              "When the casualty is choking and conscious",
+              "When the casualty is fully alert and walking",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-3.3-2",
+            question: "A casualty has a lowered level of response but is breathing normally and is uninjured. What is the most appropriate action?",
+            options: [
+              "Start CPR",
+              "Place in the recovery position",
+              "Sit them upright unsupported",
+              "Give food and drink",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.3-3",
+            question: "Which casualty may still need to be placed in the recovery position despite injury?",
+            options: [
+              "A casualty whose airway is at risk from fluids",
+              "A casualty who is fully conscious and talking normally",
+              "A casualty with a bruise only",
+              "A casualty who is walking around",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-3.3-4",
+            question: "Why might an injured casualty be placed in the recovery position?",
+            options: [
+              "To improve comfort only",
+              "If the airway is at risk or the first aider must leave briefly to get help",
+              "To stop all bleeding",
+              "To avoid calling emergency services",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-11",
-        question: "What is the purpose of a workplace accident book?",
-        options: [
-          "To record all staff working hours",
-          "To document workplace accidents and incidents as required by law",
-          "To record first aid kit stock levels only",
-          "To log staff complaints about working conditions",
+        ac: "3.4",
+        questions: [
+          {
+            id: "faw-a-3.4-1",
+            question: "What is the main aim of placing a casualty in the recovery position?",
+            options: [
+              "To make them sleep",
+              "To maintain a stable, open, draining airway",
+              "To reduce all pain immediately",
+              "To avoid monitoring breathing",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.4-2",
+            question: "Which statement about recovery position monitoring is correct?",
+            options: [
+              "Once positioned, no further checks are needed",
+              "Airway and breathing should be continually monitored",
+              "Breathing should be checked only every 30 minutes",
+              "Monitoring is only needed if the casualty is elderly",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.4-3",
+            question: "If a casualty remains in the recovery position for a prolonged period, they should generally be turned:",
+            options: [
+              "Onto the opposite side every 30 minutes",
+              "Every 5 minutes",
+              "Only if they wake up",
+              "Only when emergency services arrive",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-3.4-4",
+            question: "A heavily pregnant casualty requiring the recovery position should be placed on:",
+            options: [
+              "Their right side",
+              "Their back",
+              "Their left side",
+              "Their front",
+            ],
+            correctAnswer: 2,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-12",
-        question: "Under RIDDOR, which of the following must be reported to the HSE?",
-        options: [
-          "Any minor cut treated with a plaster",
-          "A workplace fatality, specified injury, or an injury causing more than 7 days' incapacitation",
-          "Any first aid treatment given in the workplace",
-          "Only injuries that result in hospitalisation for more than 48 hours",
+        ac: "3.5",
+        questions: [
+          {
+            id: "faw-a-3.5-1",
+            question: "Why must breathing be monitored continually in the recovery position?",
+            options: [
+              "To ensure cardiac arrest can be identified immediately",
+              "To reduce bruising",
+              "To help the casualty sleep",
+              "To avoid calling emergency services",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-3.5-2",
+            question: "What should the first aider keep checking in a casualty in the recovery position?",
+            options: [
+              "Normal breathing",
+              "Shoe size",
+              "Appetite",
+              "Blood group",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-3.5-3",
+            question: "If a casualty in the recovery position stops breathing normally, the first aider should:",
+            options: [
+              "Continue to monitor and wait",
+              "Reassess and begin CPR as appropriate",
+              "Give a drink",
+              "Turn them onto their front",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.5-4",
+            question: "The purpose of continual airway and breathing monitoring is to:",
+            options: [
+              "Complete records accurately",
+              "Detect deterioration quickly",
+              "Reduce anxiety in bystanders only",
+              "Avoid moving the casualty again",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-13",
-        question: "What are the signs of internal bleeding?",
-        options: [
-          "Visible bright red bleeding from a wound",
-          "Pale, cold, clammy skin; rapid weak pulse; tenderness or rigidity of the abdomen",
-          "High fever and rash",
-          "Swollen joints and bruised fingernails only",
+        ac: "3.6",
+        questions: [
+          {
+            id: "faw-a-3.6-1",
+            question: "During a generalised seizure, the first aider should:",
+            options: [
+              "Restrain the casualty firmly",
+              "Keep the casualty safe by removing nearby dangers",
+              "Put something in the casualty’s mouth",
+              "Force them into the recovery position immediately",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.6-2",
+            question: "What important information should a first aider note during a seizure?",
+            options: [
+              "The casualty’s eye colour",
+              "The time the seizure started and its duration",
+              "The casualty’s address history",
+              "What the casualty ate last week",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.6-3",
+            question: "After a seizure has stopped, the first aider should:",
+            options: [
+              "Offer food immediately",
+              "Open the airway and check breathing",
+              "Sit the casualty upright straight away",
+              "Leave them alone to recover",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-3.6-4",
+            question: "Which is an appropriate consideration in seizure first aid?",
+            options: [
+              "Determining when to call 999/112",
+              "Preventing all movement by holding the casualty down",
+              "Giving a drink during the seizure",
+              "Placing fingers in the mouth",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-14",
-        question: "How should you treat a casualty who has inhaled toxic fumes?",
-        options: [
-          "Move them into the contaminated area so they can acclimatise",
-          "Remove them to fresh air if safe to do so, monitor breathing, and call 999",
-          "Give them a drink of water and tell them to rest",
-          "Make them breathe into a paper bag",
+        ac: "4.1",
+        questions: [
+          {
+            id: "faw-a-4.1-1",
+            question: "Which sign suggests mild choking?",
+            options: [
+              "The casualty can cough, speak and breathe",
+              "The casualty is unconscious",
+              "The casualty cannot speak at all",
+              "The casualty is unable to breathe",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-4.1-2",
+            question: "Which sign suggests severe choking?",
+            options: [
+              "Effective coughing and clear speech",
+              "Inability to cough effectively and inability to speak",
+              "Normal breathing and conversation",
+              "Mild throat discomfort only",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-4.1-3",
+            question: "A casualty is in visible distress and struggling to breathe. Which condition should be suspected?",
+            options: [
+              "Mild bruising",
+              "Severe choking",
+              "Minor burn",
+              "Nosebleed",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-4.1-4",
+            question: "Which of the following may indicate severe choking?",
+            options: [
+              "Able to breathe and talk normally",
+              "Unconsciousness",
+              "Sneezing repeatedly",
+              "Small cough after eating",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-15",
-        question: "What is crush injury syndrome?",
-        options: [
-          "A bruise caused by a minor impact",
-          "A life-threatening condition where toxins released from crushed muscle tissue can cause kidney failure and cardiac arrest upon release of compression",
-          "A type of fracture caused by heavy lifting",
-          "Swelling caused by repetitive strain injury",
+        ac: "4.2",
+        questions: [
+          {
+            id: "faw-a-4.2-1",
+            question: "What is the first action for a casualty with mild choking who can cough effectively?",
+            options: [
+              "Give abdominal thrusts immediately",
+              "Encourage them to cough",
+              "Start CPR",
+              "Give water",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-4.2-2",
+            question: "If severe choking is present and coughing is ineffective, the first aider should give:",
+            options: [
+              "Up to 5 back blows",
+              "Rescue breaths first",
+              "A cold compress",
+              "A drink of water",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-4.2-3",
+            question: "If back blows do not clear the obstruction in a conscious adult, what is the next step?",
+            options: [
+              "Up to 5 abdominal thrusts",
+              "Blind finger sweep",
+              "Lie the casualty flat and wait",
+              "Ask them to eat bread",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-4.2-4",
+            question: "If required during choking first aid, the first aider should:",
+            options: [
+              "Call 999/112 and provide CPR if the casualty becomes unconscious",
+              "Avoid calling emergency services until 20 minutes have passed",
+              "Continue abdominal thrusts only after unconsciousness",
+              "Give a drink to wash the obstruction down",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-16",
-        question: "A worker is having a seizure. What should you do?",
-        options: [
-          "Restrain them to stop the convulsions",
-          "Place something in their mouth to prevent them biting their tongue",
-          "Protect them from injury, do not restrain, and time the seizure; call 999 if it lasts more than 5 minutes",
-          "Pour cold water on their face to bring them round",
+        ac: "5.1",
+        questions: [
+          {
+            id: "faw-a-5.1-1",
+            question: "Which description best matches arterial bleeding?",
+            options: [
+              "Blood trickles slowly from the wound",
+              "Blood spurts in time with the heartbeat and may be under pressure",
+              "Blood is dry around the wound edges",
+              "Blood appears only after dressing removal",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-5.1-2",
+            question: "Why is severe arterial bleeding considered life-threatening?",
+            options: [
+              "Because it always stops on its own",
+              "Because rapid blood loss can occur",
+              "Because it causes bruising only",
+              "Because it is always painless",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-5.1-3",
+            question: "Which description best matches severe venous bleeding?",
+            options: [
+              "Blood flows profusely from the wound",
+              "Blood spurts in short bursts with the heartbeat only",
+              "Blood trickles lightly from a graze",
+              "No visible bleeding occurs",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-5.1-4",
+            question: "Which statement about capillary bleeding is correct?",
+            options: [
+              "It is usually life-threatening",
+              "Blood usually trickles and is not normally life-threatening",
+              "It always requires a tourniquet",
+              "It causes blood to spurt under pressure",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 2,
       },
       {
-        id: "faw-17",
-        question: "Which of the following is a sign of hypothermia?",
-        options: [
-          "Hot, flushed skin and excessive sweating",
-          "Shivering, confusion, slurred speech, and slow breathing",
-          "Rapid pulse and high blood pressure",
-          "Localised pain in the fingers only",
+        ac: "5.2",
+        questions: [
+          {
+            id: "faw-a-5.2-1",
+            question: "When giving first aid for external bleeding, which approach helps reduce infection risk?",
+            options: [
+              "Aseptic technique where possible",
+              "Touching the wound directly with bare hands",
+              "Reusing soiled dressings",
+              "Cleaning the wound with unclean cloths",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-5.2-2",
+            question: "Which action is appropriate when managing a casualty with external bleeding?",
+            options: [
+              "Sit or lay the casualty and examine the wound",
+              "Make them stand and walk around",
+              "Delay looking at the wound until paperwork is complete",
+              "Give food and drink immediately",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-5.2-3",
+            question: "What is a standard first aid measure for external bleeding?",
+            options: [
+              "Apply direct pressure onto (or into) the wound and dress it",
+              "Massage around the wound",
+              "Apply heat before pressure",
+              "Leave the wound uncovered to air dry",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-5.2-4",
+            question: "Which may be included in treatment for catastrophic bleeding?",
+            options: [
+              "Cold compress only",
+              "Wound packing or tourniquet application",
+              "Adhesive plaster only",
+              "Elevation only",
+            ],
+            correctAnswer: 1,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-18",
-        question: "What is the correct treatment for a suspected spinal injury in the workplace?",
-        options: [
-          "Help the casualty stand up and walk to the first aid room",
-          "Keep the casualty still, support the head and neck in line with the body, and call 999",
-          "Roll them onto their front immediately",
-          "Give them pain relief medication from the first aid kit",
+        ac: "6.1",
+        questions: [
+          {
+            id: "faw-a-6.1-1",
+            question: "Which is a common sign of hypovolaemic shock?",
+            options: [
+              "Pale, clammy skin",
+              "Warm, dry flushed skin",
+              "Slow deep breathing",
+              "Reduced pulse rate",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-6.1-2",
+            question: "Which breathing pattern may suggest hypovolaemic shock?",
+            options: [
+              "Fast, shallow breathing",
+              "Slow, regular breathing after exercise",
+              "Snoring while asleep",
+              "Breath-holding on command",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-6.1-3",
+            question: "Which pulse change may be seen in hypovolaemic shock?",
+            options: [
+              "Rise in pulse rate",
+              "Pulse stops immediately in all cases",
+              "Pulse becomes permanently irregular only",
+              "Pulse rate always drops",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-6.1-4",
+            question: "Which symptom may indicate shock when a casualty is upright?",
+            options: [
+              "Dizziness or passing out when sitting or standing",
+              "Increased appetite",
+              "Itchy skin only",
+              "Earache",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-19",
-        question: "What is anaphylaxis and how should it be treated?",
-        options: [
-          "A mild allergic reaction treated with antihistamines only",
-          "A severe life-threatening allergic reaction treated with an adrenaline auto-injector and calling 999",
-          "A type of asthma attack treated with a blue inhaler",
-          "A panic attack treated by breathing into a paper bag",
+        ac: "6.2",
+        questions: [
+          {
+            id: "faw-a-6.2-1",
+            question: "What is a key first aid priority for hypovolaemic shock?",
+            options: [
+              "Treat the cause, such as bleeding",
+              "Give food and drink",
+              "Encourage the casualty to walk",
+              "Apply heat directly to the skin",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-6.2-2",
+            question: "Which may be part of first aid for shock?",
+            options: [
+              "Casualty positioning and keeping them warm",
+              "Sitting them upright for all cases",
+              "Asking them to continue working",
+              "Giving alcohol to relax them",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-6.2-3",
+            question: "What emergency action may be required for a casualty in shock?",
+            options: [
+              "Call 999/112",
+              "Call only the workplace receptionist",
+              "Wait and review after one hour",
+              "Call 111 instead of 999/112 in all cases",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-6.2-4",
+            question: "Which combination best matches first aid for hypovolaemic shock?",
+            options: [
+              "Treat cause, position casualty, keep warm, call 999/112",
+              "Give water, sit upright, monitor only",
+              "Encourage movement, cool the casualty, delay help",
+              "Ignore bleeding and treat pain first",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 1,
       },
       {
-        id: "faw-20",
-        question: "When should a first aider consider using a tourniquet?",
-        options: [
-          "For any minor wound that is bleeding",
-          "Only in cases of catastrophic limb bleeding that cannot be controlled by direct pressure",
-          "Whenever a fracture is suspected",
-          "For all arterial bleeds regardless of severity",
+        ac: "7.1",
+        questions: [
+          {
+            id: "faw-a-7.1-1",
+            question: "What is appropriate first aid for a small cut or graze?",
+            options: [
+              "Irrigation (cleaning) and dressing",
+              "Tourniquet application",
+              "Abdominal thrusts",
+              "Hot compress for 20 minutes",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-7.1-2",
+            question: "What is appropriate first aid for a bruise?",
+            options: [
+              "Warm bath immediately",
+              "Cold compress for 10 minutes",
+              "Firm dressing and elevation only",
+              "Break the skin to release pressure",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-7.1-3",
+            question: "Which sequence best matches first aid for a small splinter (visible and easy to remove)?",
+            options: [
+              "Cover, ignore, review next week",
+              "Clean the area, remove with tweezers, dress",
+              "Squeeze the skin hard until it comes out",
+              "Cut the skin open with scissors",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-7.1-4",
+            question: "Which advice is appropriate for a nosebleed?",
+            options: [
+              "Sit down, head tipped forwards, pinch soft part of nose, breathe through mouth",
+              "Lie flat, head back, swallow blood",
+              "Blow the nose repeatedly while pinching",
+              "Put tissue high into the nose and tilt head back",
+            ],
+            correctAnswer: 0,
+          },
         ],
-        correctAnswer: 1,
+      },
+      {
+        ac: "7.2",
+        questions: [
+          {
+            id: "faw-a-7.2-1",
+            question: "What is the recommended cooling time for a minor burn or scald?",
+            options: [
+              "5 minutes",
+              "10 minutes",
+              "20 minutes",
+              "30 seconds",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-a-7.2-2",
+            question: "During first aid for a minor burn/scald, what should be removed if possible?",
+            options: [
+              "Stuck clothing only",
+              "Jewellery and loose clothing",
+              "Blisters",
+              "Dressings already applied",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-a-7.2-3",
+            question: "After cooling a minor burn/scald, what is an appropriate next step?",
+            options: [
+              "Cover the burn appropriately",
+              "Apply butter",
+              "Burst any blisters",
+              "Rub the area dry with cotton wool",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-a-7.2-4",
+            question: "Which is an important part of minor burn/scald first aid?",
+            options: [
+              "Determining when to seek advice",
+              "Applying ice directly",
+              "Delaying cooling until pain increases",
+              "Covering before cooling",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "1.1",
+        questions: [
+          {
+            id: "faw-b-1.1-1",
+            question: "Which acronym-based casualty history information includes allergies, medication and past medical history?",
+            options: [
+              "DRABC",
+              "SAMPLE",
+              "FAST",
+              "AVPU",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-1.1-2",
+            question: "When gathering a casualty history, which of the following should be collected?",
+            options: [
+              "Signs and symptoms, event history, last meal",
+              "Payroll number, job title, salary",
+              "National Insurance number, address history",
+              "Holiday plans, next of kin preference",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-1.1-3",
+            question: "Why is it useful to ask about a casualty’s last meal?",
+            options: [
+              "To decide their food preferences",
+              "It may be relevant to treatment decisions and hospital handover",
+              "To assess hydration only",
+              "It is only needed for minor cuts",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-1.1-4",
+            question: "Which item is part of a casualty history rather than a scene survey?",
+            options: [
+              "Number of casualties",
+              "Hazards at the scene",
+              "Medication being taken",
+              "Traffic control",
+            ],
+            correctAnswer: 2,
+          },
+        ],
+      },
+      {
+        ac: "1.2",
+        questions: [
+          {
+            id: "faw-b-1.2-1",
+            question: "A head to toe survey should be carried out:",
+            options: [
+              "Before checking airway and breathing",
+              "Only after a full diagnosis is made",
+              "As a systematic check once airway is protected/continually monitored",
+              "Only on unconscious casualties",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-b-1.2-2",
+            question: "Which order best reflects a systematic head to toe survey?",
+            options: [
+              "Feet, legs, abdomen, chest, head",
+              "Head and neck, shoulders and chest, abdomen, legs and arms",
+              "Chest, head, arms, neck, legs",
+              "Arms, legs, chest, abdomen, head",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-1.2-3",
+            question: "A head to toe survey may be conducted on a casualty who is:",
+            options: [
+              "Unresponsive with an unprotected airway",
+              "Conscious, with airway continually monitored",
+              "Not breathing normally and requiring CPR",
+              "Choking and unable to cough",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-1.2-4",
+            question: "What is the purpose of a head to toe survey?",
+            options: [
+              "To replace the primary survey",
+              "To systematically check for injuries after immediate life-threatening issues are addressed",
+              "To confirm a medical diagnosis",
+              "To avoid asking questions",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "2.1",
+        questions: [
+          {
+            id: "faw-b-2.1-1",
+            question: "Which sign may indicate a suspected fracture or dislocation?",
+            options: [
+              "Pain and deformity",
+              "Itching and sneezing",
+              "Warm hands only",
+              "Hiccups",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-2.1-2",
+            question: "Which finding may be associated with a suspected sprain or strain?",
+            options: [
+              "Swelling or bruising",
+              "Crushing chest pain",
+              "Unequal pupils",
+              "Wheezing",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-2.1-3",
+            question: "Which term describes a grating sensation/sound that may be present with bone injury?",
+            options: [
+              "Cyanosis",
+              "Crepitus",
+              "Anaphylaxis",
+              "Pallor",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-2.1-4",
+            question: "Which combination best supports suspicion of a fracture/dislocation?",
+            options: [
+              "Tenderness, irregularity, loss of power",
+              "Rash, flushing, itching",
+              "Nausea, diarrhoea, cramps only",
+              "Sneezing, cough, sore throat",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "2.2",
+        questions: [
+          {
+            id: "faw-b-2.2-1",
+            question: "What is an appropriate first aid action for a suspected fracture or dislocation?",
+            options: [
+              "Encourage movement to test the joint",
+              "Immobilise/keep the injury still",
+              "Massage the area firmly",
+              "Apply heat immediately",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-2.2-2",
+            question: "Which may be appropriate for a suspected fracture or dislocation depending on severity?",
+            options: [
+              "Call 999/112 or arrange transport to hospital",
+              "Return to work after 10 minutes",
+              "Give food and monitor only",
+              "Ignore if swelling is minor",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-2.2-3",
+            question: "Which acronym reflects first aid for sprains and strains in the indicative content?",
+            options: [
+              "FAST",
+              "RICE (Rest, Ice, Compression/comfortable support, Elevation)",
+              "SAMPLE",
+              "AVPU",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-2.2-4",
+            question: "Which is appropriate for a suspected sprain or strain?",
+            options: [
+              "Rest and ice, with comfortable support and elevation",
+              "Force stretching through pain",
+              "Heat and vigorous exercise immediately",
+              "Ignore swelling if pain reduces briefly",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "2.3",
+        questions: [
+          {
+            id: "faw-b-2.3-1",
+            question: "Which sling is commonly used to support an injured forearm or wrist?",
+            options: [
+              "Elevated sling",
+              "Support sling",
+              "Collar and cuff only",
+              "Pelvic binder",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-2.3-2",
+            question: "Which sling is commonly used to help support an upper limb injury and raise the hand?",
+            options: [
+              "Support sling",
+              "Elevated sling",
+              "Figure-of-eight bandage",
+              "Compression wrap only",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-2.3-3",
+            question: "When applying any sling, the first aider should check:",
+            options: [
+              "The casualty can still feel and move fingers and circulation is not compromised",
+              "The sling is tied as tightly as possible",
+              "The hand is hanging lower than the elbow in all cases",
+              "The casualty cannot move any fingers",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-2.3-4",
+            question: "What must be demonstrated for this assessment criterion?",
+            options: [
+              "A support sling only",
+              "An elevated sling only",
+              "Both a support sling and an elevated sling",
+              "A tourniquet and a sling",
+            ],
+            correctAnswer: 2,
+          },
+        ],
+      },
+      {
+        ac: "3.1",
+        questions: [
+          {
+            id: "faw-b-3.1-1",
+            question: "What is an important factor in recognising a suspected head injury?",
+            options: [
+              "Mechanism of injury",
+              "Shoe size",
+              "Eye colour",
+              "Occupation",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-3.1-2",
+            question: "The learner is not expected to differentiate between which head injury conditions?",
+            options: [
+              "Asthma and anaphylaxis",
+              "Concussion, compression and skull fracture",
+              "Strain and sprain",
+              "Stroke and seizure",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-3.1-3",
+            question: "Which may indicate a suspected spinal injury?",
+            options: [
+              "Pain or tenderness in the neck or back",
+              "Mild itching on the arm",
+              "Bruise on the shin only",
+              "Nosebleed after sneezing",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-3.1-4",
+            question: "Recognition of a head injury may include checking:",
+            options: [
+              "Conscious levels and signs/symptoms",
+              "Food intake only",
+              "Blood group only",
+              "Dental records",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "3.2",
+        questions: [
+          {
+            id: "faw-b-3.2-1",
+            question: "What is an important first aid priority for a suspected head injury?",
+            options: [
+              "Determining when to call 999/112",
+              "Giving food and drink",
+              "Asking the casualty to stand and walk",
+              "Applying heat to the head",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-3.2-2",
+            question: "Which action may be included in first aid for a suspected head injury?",
+            options: [
+              "Maintaining airway and breathing",
+              "Massaging the scalp firmly",
+              "Ignoring response levels if breathing is normal",
+              "Tilting the head back repeatedly",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-3.2-3",
+            question: "Why should response levels be monitored in a casualty with suspected head injury?",
+            options: [
+              "To identify deterioration",
+              "To check their memory only",
+              "To estimate pain tolerance",
+              "To avoid calling 999/112",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-3.2-4",
+            question: "First aid for a suspected head injury may include dealing with:",
+            options: [
+              "Fluid loss",
+              "Sprains only",
+              "Toothache",
+              "Minor bruising only",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "3.3",
+        questions: [
+          {
+            id: "faw-b-3.3-1",
+            question: "What is a key first aid action for suspected spinal injury?",
+            options: [
+              "Encourage the casualty to sit up",
+              "Keep the head and neck in-line",
+              "Rotate the head to check movement",
+              "Massage the neck",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-3.3-2",
+            question: "What emergency action may be required for a suspected spinal injury?",
+            options: [
+              "Call 999/112",
+              "Call 111 only in all cases",
+              "Wait for a manager",
+              "Arrange a taxi first",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-3.3-3",
+            question: "If the airway is at risk in a casualty with suspected spinal injury, first aid may include:",
+            options: [
+              "Safe methods of placing the casualty into a recovery position while protecting the spine",
+              "Leaving them flat without airway management",
+              "Forcing them to stand",
+              "Ignoring breathing",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-3.3-4",
+            question: "Which statement best matches spinal injury first aid?",
+            options: [
+              "Airway takes priority, while protecting the spine as far as possible",
+              "Spinal alignment is always more important than breathing",
+              "Movement is encouraged to test injury severity",
+              "Recovery position is never used in any circumstance",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "4.1",
+        questions: [
+          {
+            id: "faw-b-4.1-1",
+            question: "First aid for suspected fractured ribs may include:",
+            options: [
+              "Calling 999/112 and casualty positioning",
+              "Binding the chest tightly",
+              "Forcing deep breathing exercises",
+              "Lying the casualty flat if they are breathless",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-4.1-2",
+            question: "Which may be included in first aid for suspected rib fracture?",
+            options: [
+              "Supporting the injury",
+              "Massaging the ribs",
+              "Applying a tourniquet",
+              "Giving food and drink",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-4.1-3",
+            question: "For a penetrating chest injury, first aid may include:",
+            options: [
+              "Covering the wound completely with an airtight dressing from all sides",
+              "Controlling bleeding around the wound without covering the wound",
+              "Packing the wound deeply with dressings",
+              "Pressing directly over the hole to seal it completely",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-4.1-4",
+            question: "What is an important principle for a suspected sucking chest wound?",
+            options: [
+              "Leave the wound open to fresh air",
+              "Cover the wound tightly with thick padding",
+              "Apply ice directly over the wound",
+              "Elevate both legs immediately",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "5.1",
+        questions: [
+          {
+            id: "faw-b-5.1-1",
+            question: "Which factor helps determine the severity of a burn or scald?",
+            options: [
+              "Burn/scald size",
+              "Hair colour",
+              "Time of day",
+              "Handedness",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-5.1-2",
+            question: "Which combination is relevant when assessing burn/scald severity?",
+            options: [
+              "Cause, depth and location",
+              "Occupation, travel history and height",
+              "Appetite, blood group and postcode",
+              "Temperature outside and weather forecast",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-5.1-3",
+            question: "Why is the casualty’s age relevant when assessing burns/scalds?",
+            options: [
+              "Age can affect risk and severity assessment",
+              "It only matters for paperwork",
+              "It is unrelated to burn management",
+              "It is only relevant in electrical burns",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-5.1-4",
+            question: "Which of the following is part of recognising burn severity?",
+            options: [
+              "Assessing cause, age, size, depth and location",
+              "Checking whether the casualty has eaten",
+              "Measuring blood pressure only",
+              "Asking about medication first",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "5.2",
+        questions: [
+          {
+            id: "faw-b-5.2-1",
+            question: "For a dry/wet heat burn, which action is appropriate?",
+            options: [
+              "Cooling the burn and removing jewellery/loose clothing where possible",
+              "Applying butter",
+              "Bursting blisters",
+              "Covering before cooling",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-5.2-2",
+            question: "First aid for a chemical burn may include:",
+            options: [
+              "Brushing away dry/powder chemicals before irrigation",
+              "Neutralising with another chemical",
+              "Applying ointment immediately",
+              "Covering tightly before washing",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-5.2-3",
+            question: "When treating a chemical burn involving the face or eyes, priority should be given to:",
+            options: [
+              "Cooling with ice",
+              "Treating the face/eyes urgently and irrigating appropriately",
+              "Bandaging both eyes closed first",
+              "Waiting to identify the exact chemical before doing anything",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-5.2-4",
+            question: "For an electrical burn, the first aider should first:",
+            options: [
+              "Touch the casualty to check responsiveness",
+              "Ensure it is safe to approach/touch the casualty",
+              "Apply ice to the burn",
+              "Move metal objects nearby",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "6.1",
+        questions: [
+          {
+            id: "faw-b-6.1-1",
+            question: "First aid for dust in the eye may include:",
+            options: [
+              "Irrigation with clean water",
+              "Rubbing the eye vigorously",
+              "Covering both eyes immediately",
+              "Using tweezers to remove particles from the eyeball",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-6.1-2",
+            question: "When irrigating an eye, why should water run away from the good eye?",
+            options: [
+              "To avoid contaminating the unaffected eye",
+              "To make irrigation faster",
+              "To improve vision immediately",
+              "To reduce blinking",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-6.1-3",
+            question: "For a chemical in the eye, first aid may include:",
+            options: [
+              "Irrigation with large volumes of clean water (unless contraindicated) and calling 999/112",
+              "Covering the eye without irrigation",
+              "Rubbing the eye to remove chemical residue",
+              "Waiting for the pain to settle",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-6.1-4",
+            question: "For an embedded object in the eye, first aid may include:",
+            options: [
+              "Removing the object carefully with fingers",
+              "Covering the injured eye and arranging urgent medical help",
+              "Irrigating until the object falls out",
+              "Asking the casualty to blink rapidly",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "7.1",
+        questions: [
+          {
+            id: "faw-b-7.1-1",
+            question: "Which is a recognised route for poison to enter the body?",
+            options: [
+              "Ingested (swallowed)",
+              "Thinking about poison",
+              "Looking at poison",
+              "Hearing about poison",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-7.1-2",
+            question: "Which route describes poison entering through breathing in fumes?",
+            options: [
+              "Injected",
+              "Absorbed",
+              "Inhalation",
+              "Ingested",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "faw-b-7.1-3",
+            question: "A substance entering through the skin is described as:",
+            options: [
+              "Injected",
+              "Absorbed",
+              "Inhaled",
+              "Ingested",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-7.1-4",
+            question: "Which route describes poison entering directly into skin tissue, muscle or blood vessels?",
+            options: [
+              "Inhaled",
+              "Ingested",
+              "Injected",
+              "Absorbed",
+            ],
+            correctAnswer: 2,
+          },
+        ],
+      },
+      {
+        ac: "7.2",
+        questions: [
+          {
+            id: "faw-b-7.2-1",
+            question: "What is an important first action in suspected poisoning?",
+            options: [
+              "Ensure your own safety",
+              "Give food immediately",
+              "Induce vomiting",
+              "Leave the casualty alone",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-7.2-2",
+            question: "For a corrosive substance on the skin, first aid may include:",
+            options: [
+              "Diluting and washing away with water",
+              "Covering with a dry dressing only",
+              "Rubbing the skin to remove the chemical",
+              "Applying ointment first",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-7.2-3",
+            question: "For a swallowed corrosive substance, first aid may include (if sufficiently responsive):",
+            options: [
+              "Rinsing the mouth, then giving frequent sips of milk or water",
+              "Forcing vomiting",
+              "Giving alcohol",
+              "Lying flat and waiting",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-7.2-4",
+            question: "In suspected sudden poisoning, first aid may include:",
+            options: [
+              "Calling 999/112, protecting airway and breathing, and resuscitation if necessary using PPE/barrier devices",
+              "Giving unknown antidotes from a first aid kit",
+              "Delaying help until the substance is identified exactly",
+              "Encouraging vigorous exercise",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "8.1",
+        questions: [
+          {
+            id: "faw-b-8.1-1",
+            question: "Which feature may indicate anaphylaxis affecting the airway?",
+            options: [
+              "Swelling of the tongue, lips or throat",
+              "Bruise on the arm",
+              "Nosebleed",
+              "Ear pain",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-8.1-2",
+            question: "Which breathing problem may suggest anaphylaxis?",
+            options: [
+              "Difficult, wheezy breathing or tight chest",
+              "Slow breathing during sleep",
+              "Hiccups after eating",
+              "Mild cough only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-8.1-3",
+            question: "Which circulation signs may occur in anaphylaxis?",
+            options: [
+              "Pale, cold clammy skin and fast pulse",
+              "Warm dry skin and slow pulse",
+              "High temperature and rash only",
+              "Earache and toothache",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-8.1-4",
+            question: "Which statement best describes anaphylaxis onset?",
+            options: [
+              "Usually slow and mild over several weeks",
+              "Rapid onset and rapid progression of a life-threatening problem",
+              "Only affects the skin",
+              "Never affects breathing",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "8.2",
+        questions: [
+          {
+            id: "faw-b-8.2-1",
+            question: "What is a key first aid action for suspected anaphylaxis?",
+            options: [
+              "Call 999/112",
+              "Give food and drink",
+              "Lay flat in all cases regardless of breathing difficulty",
+              "Wait to see if symptoms settle completely",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-8.2-2",
+            question: "First aid for anaphylaxis may include:",
+            options: [
+              "Assisting the casualty to use their adrenaline auto-injector",
+              "Giving aspirin",
+              "Applying a cold compress to the chest only",
+              "Forcing them to walk around",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-8.2-3",
+            question: "Which is included in first aid for anaphylaxis?",
+            options: [
+              "Correct casualty positioning",
+              "Tight bandaging of both legs",
+              "Giving milk",
+              "Delaying emergency help until after the auto-injector works",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-8.2-4",
+            question: "If the casualty with suspected anaphylaxis becomes unresponsive and stops breathing normally, the first aider should:",
+            options: [
+              "Monitor only",
+              "Begin resuscitation as required",
+              "Give another drink",
+              "Sit them upright unsupported",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "8.3",
+        questions: [
+          {
+            id: "faw-b-8.3-1",
+            question: "For assessment, the adrenaline auto-injector demonstration must be completed using:",
+            options: [
+              "A live auto-injector",
+              "A training device",
+              "A pen torch",
+              "A syringe with water",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-8.3-2",
+            question: "Why should a live auto-injector not be used for demonstration in this assessment?",
+            options: [
+              "Because the assessment requires a training device only",
+              "Because live auto-injectors are larger",
+              "Because training devices are more expensive",
+              "Because live auto-injectors do not contain adrenaline",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-8.3-3",
+            question: "What is the purpose of demonstrating use of a training auto-injector?",
+            options: [
+              "To assess safe and correct technique without using a live device",
+              "To test blood glucose",
+              "To replace emergency services",
+              "To practise injections on another learner",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-8.3-4",
+            question: "Which statement is correct for this criterion?",
+            options: [
+              "The learner may demonstrate on another learner using a live device",
+              "The learner must demonstrate use of a training device, not a live auto-injector",
+              "The learner only needs to describe it verbally",
+              "The learner must inject themselves with a live device",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "9.1",
+        questions: [
+          {
+            id: "faw-b-9.1-1",
+            question: "Which set of signs may indicate a suspected heart attack?",
+            options: [
+              "Crushing chest pain, shortness of breath, pale/grey/sweaty skin",
+              "Rash, itching and swelling only",
+              "Sudden facial droop and slurred speech only",
+              "Localised wrist pain and bruising",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-9.1-2",
+            question: "Which tool is commonly used to recognise a suspected stroke?",
+            options: [
+              "SAMPLE",
+              "FAST",
+              "DRABC",
+              "RICE",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "faw-b-9.1-3",
+            question: "Which pattern may be seen in an epileptic seizure?",
+            options: [
+              "Aura, tonic phase, clonic phase, recovery phase",
+              "FAST, AVPU, SAMPLE, DRABC",
+              "Rest, ice, compression, elevation",
+              "Inhalation, ingestion, absorption, injection",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-9.1-4",
+            question: "Which signs may suggest a diabetic hypoglycaemic emergency?",
+            options: [
+              "Fast onset, lowered response, pale cold sweaty skin",
+              "Slow onset over weeks with rash",
+              "Crushing chest pain only",
+              "Severe back pain after lifting",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "9.2",
+        questions: [
+          {
+            id: "faw-b-9.2-1",
+            question: "First aid for a suspected heart attack may include:",
+            options: [
+              "Correct casualty positioning, calling 999/112, calming and reassurance",
+              "Forcing the casualty to walk",
+              "Giving food immediately",
+              "Lying the casualty flat without support in all cases",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-9.2-2",
+            question: "If indicated for a suspected heart attack, the first aider may assist the casualty to take:",
+            options: [
+              "Aspirin",
+              "Antibiotics",
+              "Insulin",
+              "Adrenaline auto-injector",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-9.2-3",
+            question: "First aid for a suspected stroke may include:",
+            options: [
+              "Maintaining airway and breathing, correct positioning, and calling 999/112",
+              "Giving sugary drinks immediately",
+              "Encouraging vigorous exercise",
+              "Waiting one hour to reassess",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "faw-b-9.2-4",
+            question: "Which option correctly matches one of the listed major illness first aid actions?",
+            options: [
+              "Asthma attack: assist with reliever inhaler and spacer, calm and reassure, determine when to call 999/112",
+              "Seizure: restrain the casualty and place objects in the mouth",
+              "Hypoglycaemia: give glucose to all casualties regardless of response level",
+              "Stroke: give aspirin as standard before calling 999/112",
+            ],
+            correctAnswer: 0,
+          },
+        ],
       },
     ],
     pfa: [

@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
 import { SUBJECTS } from "@/constants/subjects";
-import { getShuffledQuestions, getQuestionBankCount } from "@/constants/questions";
+import { getShuffledQuestions, getQuestionBankCount, getQuestionsPerBank } from "@/constants/questions";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 
@@ -37,6 +37,10 @@ export default function PracticeScreen() {
     [subjectId, topicId]
   );
   const hasBanks = bankCount > 1;
+  const questionsPerBank = useMemo(
+    () => getQuestionsPerBank(subjectId!, topicId!),
+    [subjectId, topicId]
+  );
 
   const [selectedBank, setSelectedBank] = useState<number | null>(hasBanks ? null : 0);
 
@@ -219,7 +223,7 @@ export default function PracticeScreen() {
             <Text
               style={[styles.bankSubtitle, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
             >
-              Each bank contains 20 unique questions. Complete all 4 banks to cover every question.
+              Each bank contains {questionsPerBank} unique questions. Complete all {bankCount} banks to cover every question.
             </Text>
           </View>
 
@@ -251,7 +255,7 @@ export default function PracticeScreen() {
                   <Text
                     style={[styles.bankCardDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
                   >
-                    20 questions
+                    {questionsPerBank} questions
                   </Text>
                 </View>
                 <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
