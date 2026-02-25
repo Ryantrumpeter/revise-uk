@@ -26,14 +26,7 @@ export const SUBJECTS: Subject[] = [
     lightColor: "#EBF2FF",
     description: "",
     topics: [
-      { id: "regulations", title: "Building Regulations", questionCount: 20, icon: "document-text-outline" },
-      { id: "environment", title: "Environmental Awareness", questionCount: 20, icon: "leaf-outline" },
-      { id: "fire-safety", title: "Fire Safety", questionCount: 20, icon: "flame-outline" },
-      { id: "health-safety", title: "Health & Safety on Site", questionCount: 20, icon: "shield-checkmark-outline" },
-      { id: "manual-handling", title: "Manual Handling", questionCount: 20, icon: "barbell-outline" },
-      { id: "ppe", title: "Personal Protective Equipment", questionCount: 20, icon: "glasses-outline" },
-      { id: "tools", title: "Tools & Equipment", questionCount: 20, icon: "construct-outline" },
-      { id: "working-heights", title: "Working at Heights", questionCount: 20, icon: "trending-up-outline" },
+      { id: "hscon", title: "Level 1 Award in Health and Safety within a Construction Environment", questionCount: 200, icon: "shield-checkmark-outline" },
     ],
   },
   {

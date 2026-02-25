@@ -1,0 +1,1371 @@
+LO1 Know the principles of risk assessment for maintaining and improving health and safety at work
+1.1 State the purpose of risk assessments and method statements (4)
+
+Q1
+What is the main purpose of a risk assessment?
+A. To allocate job roles
+B. To identify hazards and control risks
+C. To order equipment
+D. To record attendance
+Answer: B
+
+Q2
+What is the main purpose of a method statement?
+A. To outline how work will be carried out safely
+B. To advertise site rules
+C. To replace all training
+D. To record payroll details
+Answer: A
+
+Q3
+Which statement best describes the difference between a risk assessment and a method statement?
+A. Risk assessments list staff names; method statements list wages
+B. Risk assessments identify hazards; method statements explain safe working steps and controls
+C. Risk assessments are optional; method statements are legal permits
+D. They are exactly the same thing
+Answer: B
+
+Q4
+Why are risk assessments and method statements used together?
+A. To increase paperwork only
+B. To plan holidays and shifts
+C. To identify risks and explain safe controls for the task
+D. To avoid supervision on site
+Answer: C
+
+1.2 State the legal requirements of risk assessments and method statements (4)
+
+Q1
+Why must employers carry out suitable health and safety risk assessments?
+A. It is a legal requirement
+B. It is optional guidance only
+C. It is only for large companies
+D. It is only needed after an accident
+Answer: A
+
+Q2
+Who is generally responsible for ensuring risk assessments are in place at work?
+A. Visitors
+B. Employers
+C. Members of the public
+D. Delivery drivers
+Answer: B
+
+Q3
+Which statement is correct about method statements in construction safety?
+A. They help demonstrate planned safe systems of work
+B. They are only used for payroll
+C. They remove the need for competence
+D. They are only for office tasks
+Answer: A
+
+Q4
+What is a key legal expectation regarding workplace risk control?
+A. Hazards should be ignored if work is urgent
+B. Risks should be assessed and controlled appropriately
+C. Only workers decide controls individually
+D. Controls are only needed after enforcement action
+Answer: B
+
+1.3 State the common causes of work-related fatalities and injuries (4)
+
+Q1
+Which is a common cause of work-related fatalities in construction?
+A. Fall from height
+B. Paper cuts
+C. Mild sunburn
+D. Keyboard strain
+Answer: A
+
+Q2
+Which is a common cause of work-related fatality mentioned in guidance?
+A. Hit by vehicles
+B. Ear infection
+C. Hay fever
+D. Eyestrain
+Answer: A
+
+Q3
+Which is a common cause of work-related injury?
+A. Slips, trips and falls
+B. Eating lunch too quickly
+C. Wearing clean gloves
+D. Taking breaks
+Answer: A
+
+Q4
+Which activity is commonly linked to work-related injuries?
+A. Incorrect manual handling
+B. Reading site signs
+C. Signing in at reception
+D. Wearing PPE
+Answer: A
+
+1.4 State the implications of not preventing accidents and ill health at work (4)
+
+Q1
+What is a likely implication of failing to prevent workplace accidents?
+A. Improved morale
+B. Increased injuries and harm
+C. Faster promotions
+D. Lower training needs
+Answer: B
+
+Q2
+What can poor health and safety control lead to for a business?
+A. Fewer delays in all cases
+B. Lost time and disruption
+C. Guaranteed profit
+D. Reduced need for supervision
+Answer: B
+
+Q3
+What may happen if ill health at work is not prevented?
+A. Workers may suffer long-term health problems
+B. PPE becomes unnecessary
+C. Site rules become simpler
+D. Risk assessments are no longer needed
+Answer: A
+
+Q4
+Which is a possible consequence of poor accident prevention?
+A. Damage to people, property and reputation
+B. Better public confidence
+C. Reduced insurance requirements
+D. Less need to report incidents
+Answer: A
+
+1.5 State the meaning of accident, near miss, hazard, risk, competence (4)
+
+Q1
+In health and safety, what is an accident?
+A. A planned event
+B. An unplanned event causing injury or damage
+C. A hazard that has not happened yet
+D. A risk assessment error only
+Answer: B
+
+Q2
+What is a near miss?
+A. An event that caused serious injury
+B. An unplanned event that could have caused harm but did not
+C. A hazard warning sign
+D. A permit to work
+Answer: B
+
+Q3
+What is a hazard?
+A. The chance of harm happening
+B. Anything with the potential to cause harm
+C. A person supervising work
+D. A completed accident report
+Answer: B
+
+Q4
+What does competence mean in health and safety?
+A. Working quickly without supervision
+B. Experience, knowledge and ability to do a task safely
+C. Owning PPE
+D. Having worked on one site before
+Answer: B
+
+1.6 List typical hazards and potential risks associated with resources, equipment, obstructions, storage, services, wastes, work activities (4)
+
+Q1
+Which is a typical risk linked to poor storage of materials?
+A. Collapse of stacked materials
+B. Better access routes
+C. Lower fire risk
+D. Improved segregation
+Answer: A
+
+Q2
+Which is a typical risk linked to services on site?
+A. Fractured gas pipe
+B. Smoother vehicle movement
+C. Improved trench access
+D. Reduced flooding risk
+Answer: A
+
+Q3
+Which is a typical risk linked to wastes in construction?
+A. Oil leaking into soil
+B. Better water quality
+C. Reduced contamination
+D. Improved air quality
+Answer: A
+
+Q4
+Which is a typical risk linked to work activities?
+A. Exposure to noise/vibration causing ill health
+B. Improved welfare provision
+C. Reduced need for supervision
+D. Better housekeeping
+Answer: A
+
+1.7 State the importance of reporting accidents and near misses (4)
+
+Q1
+Why is it important to report near misses?
+A. To identify hazards before someone is harmed
+B. To increase blame
+C. To avoid training
+D. To replace inspections
+Answer: A
+
+Q2
+Why should accidents be reported?
+A. To support investigation and corrective action
+B. To delay work
+C. To reduce supervision
+D. To avoid records being kept
+Answer: A
+
+Q3
+What can reporting accidents and near misses help improve?
+A. Health and safety performance
+B. Staff uniforms
+C. Fuel costs only
+D. Pay rates
+Answer: A
+
+Q4
+What is a key reason for reporting incidents promptly?
+A. Details are more likely to be accurate
+B. It removes the need for witnesses
+C. It prevents all legal duties automatically
+D. It guarantees no repeat incidents
+Answer: A
+
+1.8 State typical accident reporting procedures (4)
+
+Q1
+What is a typical step in accident reporting?
+A. Report the incident to a supervisor/manager
+B. Wait until the end of the month
+C. Tell a friend only
+D. Post it on social media
+Answer: A
+
+Q2
+What should accident reporting usually include?
+A. Key facts about what happened and who was involved
+B. Personal opinions only
+C. Rumours from other workers
+D. Payroll information
+Answer: A
+
+Q3
+When should an accident normally be reported?
+A. Within the required workplace timescale
+B. Only if emergency services attend
+C. Only at annual review
+D. Whenever convenient weeks later
+Answer: A
+
+Q4
+Which record is commonly used in accident reporting procedures?
+A. Accident book/report form
+B. Delivery note only
+C. Method statement only
+D. Permit to work only
+Answer: A
+
+1.9 State who is responsible for making accident reports (4)
+
+Q1
+Who is typically responsible for completing or ensuring completion of an accident report?
+A. Supervisor or manager
+B. Any visitor
+C. The public
+D. Delivery driver
+Answer: A
+
+Q2
+If a worker is injured, who would usually ensure the accident is formally recorded?
+A. The line manager/supervisor
+B. The nearest subcontractor not involved
+C. The canteen staff
+D. Security guard only
+Answer: A
+
+Q3
+Which statement is most accurate?
+A. Accident reports are usually the responsibility of designated workplace management/supervision
+B. Only the injured person can report accidents
+C. Only emergency services can make reports
+D. No one is responsible unless serious injury occurs
+Answer: A
+
+Q4
+Why is having a responsible person for accident reporting important?
+A. It helps ensure incidents are recorded correctly and promptly
+B. It removes the need for witnesses
+C. It prevents all accidents
+D. It replaces risk assessments
+Answer: A
+
+1.10 State the purpose of dynamic risk assessments (4)
+
+Q1
+What is a dynamic risk assessment?
+A. A yearly site audit
+B. On-the-spot assessment of changing hazards
+C. A written method statement only
+D. A financial risk review
+Answer: B
+
+Q2
+Why are dynamic risk assessments important?
+A. They help workers respond safely to changing conditions
+B. They replace competence
+C. They remove the need for planning
+D. They are only for office work
+Answer: A
+
+Q3
+When is a dynamic risk assessment most useful?
+A. When hazards change during the task
+B. Only before work starts
+C. After the site closes
+D. During payroll checks
+Answer: A
+
+Q4
+What is the purpose of a dynamic risk assessment in simple terms?
+A. To make quick safety decisions based on current hazards
+B. To allocate tools
+C. To inspect welfare facilities
+D. To record attendance
+Answer: A
+
+LO2 Know the importance of safe manual handling in the workplace
+2.1 State the reasons for ensuring safe manual handling in the workplace (4)
+
+Q1
+Why is safe manual handling important?
+A. To reduce risk of injury to workers
+B. To increase load weights
+C. To avoid using PPE
+D. To remove need for supervision
+Answer: A
+
+Q2
+Manual handling refers to:
+A. Any transporting or supporting of a load by hand or bodily force
+B. Driving plant vehicles only
+C. Lifting with cranes only
+D. Storing materials only
+Answer: A
+
+Q3
+Why should safe manual handling be used when moving materials?
+A. To protect health and improve safety
+B. To speed up all tasks
+C. To avoid using equipment
+D. To reduce communication
+Answer: A
+
+Q4
+What is a key reason for following manual handling guidance?
+A. To reduce strains and musculoskeletal injuries
+B. To avoid risk assessments
+C. To increase manual lifting only
+D. To replace training
+Answer: A
+
+2.2 State the potential injuries and ill health from incorrect manual handling (4)
+
+Q1
+What injury can incorrect manual handling cause?
+A. Back injury
+B. Ear infection
+C. Tooth decay
+D. Hay fever
+Answer: A
+
+Q2
+Which health problem may result from poor lifting technique?
+A. Musculoskeletal disorders
+B. Improved posture
+C. Better stamina
+D. Improved flexibility
+Answer: A
+
+Q3
+Incorrect manual handling may cause injury to which body area?
+A. Back, shoulders or limbs
+B. Hair only
+C. Fingernails only
+D. Teeth only
+Answer: A
+
+Q4
+Which outcome is linked to repeated poor manual handling?
+A. Long-term strain or sprain injuries
+B. Lower exposure to risk
+C. Better balance automatically
+D. Reduced need for rest breaks
+Answer: A
+
+2.3 State employee responsibilities under legislation/guidance for moving and storing materials, manual handling, mechanical lifting (4)
+
+Q1
+What is an employee’s responsibility when manually handling loads?
+A. Follow training and safe systems of work
+B. Lift however they prefer
+C. Ignore unsafe conditions
+D. Remove warning signs
+Answer: A
+
+Q2
+When moving and storing materials, employees should:
+A. Store items safely and report hazards/problems
+B. Stack anything anywhere
+C. Block access routes if quicker
+D. Work without instruction
+Answer: A
+
+Q3
+What is an employee’s responsibility regarding mechanical lifting aids?
+A. Use them correctly in line with guidance and training
+B. Use them without checks
+C. Use them even if damaged
+D. Ignore exclusion zones
+Answer: A
+
+Q4
+If a manual handling task appears unsafe, the employee should:
+A. Follow procedure and report the issue
+B. Continue to save time
+C. Ask a friend only
+D. Leave it unreported
+Answer: A
+
+2.4 State procedures for safe lifting in accordance with official guidance (4)
+
+Q1
+Which is part of safe lifting procedure?
+A. Assess the load and route before lifting
+B. Lift first and check route later
+C. Twist while lifting
+D. Keep load away from body
+Answer: A
+
+Q2
+What is a safer lifting technique?
+A. Use legs and keep back in a safe position
+B. Bend the back and jerk upward
+C. Lift with arms outstretched
+D. Twist sharply while rising
+Answer: A
+
+Q3
+Why should the load be kept close to the body where possible?
+A. To reduce strain and improve control
+B. To make it look professional
+C. To increase speed only
+D. To avoid using hands properly
+Answer: A
+
+Q4
+What should be avoided during lifting?
+A. Sudden movements and twisting
+B. Planning the route
+C. Asking for help
+D. Using aids
+Answer: A
+
+2.5 State the importance of using site safety equipment when handling materials and equipment (4)
+
+Q1
+Why is site safety equipment important during material handling?
+A. It helps reduce injury risk
+B. It increases load weight
+C. It removes need for training
+D. It replaces supervision
+Answer: A
+
+Q2
+Which statement best explains the value of safety equipment on site?
+A. It supports safer handling and movement of materials
+B. It is mainly for appearance
+C. It is only for visitors
+D. It is used only after accidents
+Answer: A
+
+Q3
+Using appropriate site safety equipment can help prevent:
+A. Accidents and manual handling injuries
+B. Pay disputes
+C. Weather changes
+D. Shift changes
+Answer: A
+
+Q4
+What is a key reason to use equipment provided for handling tasks?
+A. It forms part of safe working practice
+B. It avoids the need for communication
+C. It allows unsafe lifting methods
+D. It replaces all risk assessments
+Answer: A
+
+2.6 List aids available to assist manual handling in the workplace (4)
+
+Q1
+Which is a manual handling aid?
+A. Sack truck/trolley
+B. Laptop
+C. Fire extinguisher
+D. Clipboard
+Answer: A
+
+Q2
+Which item can assist with lifting or moving loads?
+A. Hoist or mechanical lifting aid
+B. Warning sign
+C. High-vis vest only
+D. Hand sanitiser
+Answer: A
+
+Q3
+Which of the following may help reduce manual lifting effort?
+A. Pallet truck
+B. Ear defenders
+C. First aid box
+D. Permit form
+Answer: A
+
+Q4
+Which is an example of equipment used to support manual handling tasks?
+A. Slings/harnesses used with lifting operations
+B. Welfare unit
+C. Accident book
+D. Site map
+Answer: A
+
+2.7 State how to apply safe work practices, follow procedures and report problems during manual handling (4)
+
+Q1
+What should workers do when carrying out manual handling tasks?
+A. Follow site procedures and safe working practices
+B. Invent their own method each time
+C. Ignore training if in a hurry
+D. Work alone without telling anyone
+Answer: A
+
+Q2
+If a load is too heavy or awkward, the worker should:
+A. Stop and report the issue / request assistance or aid
+B. Lift it quickly anyway
+C. Drag it without control
+D. Leave it in a walkway
+Answer: A
+
+Q3
+Applying safe manual handling practice includes:
+A. Using provided aids and reporting defects/problems
+B. Hiding damaged equipment
+C. Twisting to save time
+D. Lifting beyond capability
+Answer: A
+
+Q4
+Why is reporting manual handling problems important?
+A. It helps prevent injury and unsafe conditions continuing
+B. It delays work unnecessarily
+C. It replaces supervision
+D. It removes legal duties
+Answer: A
+
+LO3 Know the importance of working safely at height in the workplace
+3.1 Define the term ‘working at height’ (4)
+
+Q1
+What does ‘working at height’ mean?
+A. Any work outdoors
+B. Any work where a fall could cause injury
+C. Any work above ground floor only
+D. Any lifting task
+Answer: B
+
+Q2
+A person is working where they could fall and be injured. This is:
+A. Manual handling only
+B. Working at height
+C. Dynamic risk assessment only
+D. Lone working only
+Answer: B
+
+Q3
+Which statement best defines working at height?
+A. Work done on ladders only
+B. Work done on roofs only
+C. Any work where a person could fall a distance causing injury
+D. Work done in bad weather only
+Answer: C
+
+Q4
+Which task could count as working at height?
+A. Working near an unprotected edge where a fall is possible
+B. Completing paperwork in a cabin
+C. Eating in the welfare area
+D. Driving on a public road
+Answer: A
+
+3.2 State employee responsibilities under legislation/guidance whilst working at height (4)
+
+Q1
+What is an employee’s responsibility when working at height?
+A. Follow training, instructions and safe systems
+B. Remove edge protection if it slows work
+C. Work at height without checks
+D. Ignore weather conditions
+Answer: A
+
+Q2
+Before working at height, employees should:
+A. Use suitable equipment correctly and report defects
+B. Use any available equipment regardless of condition
+C. Stand on materials to gain extra height
+D. Work without supervision in all cases
+Answer: A
+
+Q3
+If a ladder or platform appears unsafe, the employee should:
+A. Stop using it and report the problem
+B. Use it carefully anyway
+C. Ask a co-worker to test it first
+D. Hide the defect
+Answer: A
+
+Q4
+Working at height responsibilities include:
+A. Cooperating with safety measures and controls
+B. Ignoring exclusion zones
+C. Throwing debris to save time
+D. Overreaching to finish faster
+Answer: A
+
+3.3 List hazards and potential risks associated with working at height (4)
+
+Q1
+What is a risk associated with unstable ladders?
+A. Falls due to uneven ground or overreaching
+B. Better access to work area
+C. Reduced need for PPE
+D. Lower weather exposure
+Answer: A
+
+Q2
+What is the main risk from overhead cables when working at height?
+A. Electrocution from contact or arcing
+B. Noise only
+C. Heat rash
+D. Slips on wet ground only
+Answer: A
+
+Q3
+Which is a risk linked to scaffolds?
+A. Incomplete boarding or unauthorised changes
+B. Improved edge protection
+C. Reduced loading concerns
+D. Better housekeeping automatically
+Answer: A
+
+Q4
+Which hazard can be associated with other people in the working area?
+A. Horseplay or unsafe behaviour
+B. Correct training
+C. Proper supervision
+D. Safe segregation
+Answer: A
+
+3.4 State how hazards and risks associated with working at height can be controlled (4)
+
+Q1
+How can the risk of falling tools/debris be controlled?
+A. Use exclusion zones and secure materials/tools
+B. Throw materials carefully
+C. Work faster
+D. Remove barriers
+Answer: A
+
+Q2
+How can ladder risks be reduced?
+A. Ensure stable footing, correct angle and proper use
+B. Overreach to avoid moving ladder
+C. Use ladders in high winds without review
+D. Stand on top rung
+Answer: A
+
+Q3
+How can overhead cable risks be controlled?
+A. Keep safe distances and follow safe systems
+B. Use metal poles near cables
+C. Ignore arcing risk
+D. Touch cables to test if live
+Answer: A
+
+Q4
+What is a key control for working at height generally?
+A. Suitable equipment, planning and supervision
+B. Personal judgement only
+C. Fewer signs
+D. Less training
+Answer: A
+
+3.5 State the regulation that controls suitable equipment for working at height (4)
+
+Q1
+Which regulations control the use of suitable equipment for working at height?
+A. COSHH Regulations
+B. Work at Height Regulations
+C. RIDDOR only
+D. Food Safety Regulations
+Answer: B
+
+Q2
+The main regulation specifically linked to work at height equipment is:
+A. PPE at Work Regulations only
+B. Work at Height Regulations
+C. Manual Handling Operations Regulations only
+D. Electricity at Work Regulations only
+Answer: B
+
+Q3
+Which regulation is most relevant when selecting safe ladders/platforms for height work?
+A. Work at Height Regulations
+B. Environmental Protection Act only
+C. Data Protection legislation
+D. Equality Act
+Answer: A
+
+Q4
+What is the correct regulation for suitable equipment used during height work?
+A. Work at Height Regulations
+B. Control of Noise Regulations
+C. COSHH only
+D. PUWER only (as the only answer)
+Answer: A
+
+LO4 Know risks to health within a construction environment
+4.1 List the main groups of substances hazardous to health under current regulations (4)
+
+Q1
+Which of the following is a main group of substance hazardous to health?
+A. Dust (such as silica/cement)
+B. Clean drinking water
+C. Brickwork tools
+D. Site fencing
+Answer: A
+
+Q2
+Which group is included under substances hazardous to health?
+A. Micro-organisms such as bacteria and viruses
+B. Weather conditions only
+C. Plant movements
+D. Manual handling loads
+Answer: A
+
+Q3
+Which is listed as a hazardous substance group in construction?
+A. Chemicals such as paints, glues and thinners
+B. Timber offcuts only
+C. Welfare supplies
+D. Office stationery
+Answer: A
+
+Q4
+Which of the following is recognised as hazardous to health in construction guidance?
+A. Asbestos
+B. Cardboard packaging only
+C. Plastic cones
+D. Clean sandbags only
+Answer: A
+
+4.2 List common risks to health within a construction environment (4)
+
+Q1
+Which is a common health risk in construction?
+A. Exposure to dust affecting breathing
+B. Better hydration
+C. Lower noise levels
+D. Reduced strain risk
+Answer: A
+
+Q2
+Which common risk to health can occur on site?
+A. Noise and vibration exposure
+B. Improved posture from all tasks
+C. No risk from chemicals
+D. No risk from fumes
+Answer: A
+
+Q3
+Which is a likely health risk in construction work?
+A. Skin irritation from substances/materials
+B. Reduced chance of illness
+C. Guaranteed clean air
+D. No fatigue risk
+Answer: A
+
+Q4
+What can prolonged exposure to harmful dusts and fumes cause?
+A. Ill health, including respiratory problems
+B. Better lung function
+C. Improved fitness
+D. No effect if outdoors
+Answer: A
+
+4.3 State hazards and risks linked with drugs and alcohol (4)
+
+Q1
+How can drugs or alcohol increase risk at work?
+A. By reducing judgement and coordination
+B. By improving reaction times
+C. By increasing competence
+D. By reducing all hazards
+Answer: A
+
+Q2
+What is a safety risk linked to drug/alcohol use on site?
+A. Unsafe operation of tools or machinery
+B. Better concentration
+C. Improved communication
+D. Better balance
+Answer: A
+
+Q3
+Drugs and alcohol can lead to:
+A. Increased accidents due to poor decision-making
+B. Fewer incidents automatically
+C. Better compliance with rules
+D. Improved eyesight
+Answer: A
+
+Q4
+Why is working under the influence dangerous in construction?
+A. It can affect behaviour, awareness and response to hazards
+B. It reduces the need for PPE
+C. It improves hazard recognition
+D. It removes manual handling risk
+Answer: A
+
+4.4 State the importance of correct storage of combustibles and chemicals on site (4)
+
+Q1
+Why is correct storage of combustibles important?
+A. To reduce fire and explosion risk
+B. To improve appearance only
+C. To reduce paperwork
+D. To increase stock turnover only
+Answer: A
+
+Q2
+Why should chemicals be stored correctly on site?
+A. To prevent spills, contamination and dangerous reactions
+B. To avoid training requirements
+C. To make transport easier only
+D. To reduce signage
+Answer: A
+
+Q3
+Improper storage of flammable materials may lead to:
+A. Fire/explosion
+B. Improved ventilation
+C. Better segregation
+D. Lower risk
+Answer: A
+
+Q4
+Correct storage helps protect:
+A. Workers, site and environment
+B. Payroll records only
+C. Shift rota only
+D. Vehicle fuel economy only
+Answer: A
+
+4.5 State the importance of personal hygiene within a construction environment (4)
+
+Q1
+Why is personal hygiene important on a construction site?
+A. It helps prevent contamination and spread of infection
+B. It improves tool performance
+C. It replaces PPE
+D. It removes dust hazards
+Answer: A
+
+Q2
+Good personal hygiene can help reduce:
+A. Risk from hazardous substances being transferred to mouth/skin
+B. Need for supervision
+C. Weather-related hazards
+D. Vehicle movements
+Answer: A
+
+Q3
+Which is a reason for washing hands before eating on site?
+A. To reduce ingestion of harmful substances
+B. To improve manual handling strength
+C. To reduce noise exposure
+D. To improve sign visibility
+Answer: A
+
+Q4
+Personal hygiene is especially important after handling:
+A. Hazardous materials and wastes
+B. Clean paperwork
+C. Welfare notices
+D. Site maps
+Answer: A
+
+4.6 State the potential risks to health of workers exposed to asbestos (4)
+
+Q1
+What is a major health risk of asbestos exposure?
+A. Respiratory disease
+B. Bruising
+C. Sprained ankle
+D. Eye strain
+Answer: A
+
+Q2
+Asbestos fibres are dangerous mainly when they are:
+A. Inhaled
+B. Seen from a distance
+C. Stored correctly
+D. Labelled
+Answer: A
+
+Q3
+Exposure to asbestos can cause:
+A. Serious long-term lung disease
+B. Immediate improved breathing
+C. Better immunity
+D. Minor temporary headache only
+Answer: A
+
+Q4
+Why must asbestos disturbance be controlled?
+A. It can release hazardous fibres harmful to health
+B. It improves visibility
+C. It reduces waste needs
+D. It hardens concrete
+Answer: A
+
+4.7 State the types of asbestos waste (4)
+
+Q1
+Which is a type of asbestos listed in guidance?
+A. Chrysotile (white asbestos)
+B. Limestone
+C. Fibreglass
+D. Carbon fibre
+Answer: A
+
+Q2
+Which asbestos type is also known as amosite?
+A. Brown asbestos
+B. White asbestos
+C. Green asbestos
+D. Grey asbestos
+Answer: A
+
+Q3
+Which asbestos type is crocidolite?
+A. Blue asbestos
+B. Brown asbestos
+C. White asbestos
+D. Yellow asbestos
+Answer: A
+
+Q4
+Which option contains only listed asbestos types from the guidance?
+A. Amosite, crocidolite, chrysotile
+B. Silica, cement, lead
+C. Resin, coating, thinner
+D. Bitumen, tar, lime
+Answer: A
+
+4.8 State PPE that may be used when dealing with hazardous materials (4)
+
+Q1
+Which PPE may be used when dealing with hazardous materials?
+A. Respiratory protective equipment and coveralls
+B. Flip-flops and shorts
+C. Sunglasses only
+D. Office gloves only
+Answer: A
+
+Q2
+What type of PPE may help protect against chemical exposure?
+A. Chemical-resistant gloves/suits
+B. Cotton hat only
+C. High-vis only
+D. Tool belt only
+Answer: A
+
+Q3
+Which PPE combination is most suitable for some hazardous material tasks?
+A. Respirator, gloves, suitable coveralls
+B. Earplugs only
+C. Hard hat only
+D. Safety boots only
+Answer: A
+
+Q4
+Why is correct PPE selection important for hazardous materials?
+A. Different substances create different exposure risks
+B. PPE is only for appearance
+C. One type of PPE protects against all hazards equally
+D. PPE replaces safe systems of work
+Answer: A
+
+LO5 Know the importance of working around plant and equipment safely
+5.1 List ways moving plant, machinery or equipment can cause injuries (4)
+
+Q1
+How can moving plant cause injury?
+A. By striking or crushing a person
+B. By improving visibility
+C. By reducing noise
+D. By increasing welfare access
+Answer: A
+
+Q2
+Which is a way machinery can injure someone?
+A. Entanglement with moving parts
+B. Better grip on tools
+C. Lower fatigue
+D. Improved balance
+Answer: A
+
+Q3
+What injury risk is linked to moving equipment?
+A. Trapping/crushing injuries
+B. Reduced manual handling strain
+C. Better posture
+D. Better hearing
+Answer: A
+
+Q4
+Plant movement can cause injury by:
+A. Reversing into pedestrians or workers
+B. Improving site segregation
+C. Reducing obstruction risks
+D. Preventing slips automatically
+Answer: A
+
+5.2 State hazards/risks relating to the use of plant and equipment (4)
+
+Q1
+Which is a common hazard when using plant and equipment?
+A. Noise exposure
+B. Clean welfare area
+C. Accurate signage
+D. Hand hygiene
+Answer: A
+
+Q2
+Which risk may be linked to machinery use?
+A. Cutting/shearing/entanglement
+B. Better communication
+C. Reduced vibration
+D. Better housekeeping
+Answer: A
+
+Q3
+What is a hazard associated with some plant equipment?
+A. Electrocution risk
+B. Better access control
+C. Lower fuel use
+D. Improved storage
+Answer: A
+
+Q4
+Which statement is correct about plant and equipment risks?
+A. Risks can include mechanical, noise and contact hazards
+B. Risks are only from weather
+C. PPE removes all plant hazards
+D. Trained workers face no plant risk
+Answer: A
+
+5.3 State the importance of safeguards near plant, machinery and equipment (4)
+
+Q1
+Why are safeguards used near plant and machinery?
+A. To reduce access to dangerous moving parts/areas
+B. To improve decoration
+C. To increase speed only
+D. To replace training
+Answer: A
+
+Q2
+What is the importance of guards/barriers around equipment?
+A. They help prevent injury and accidental contact
+B. They reduce the need for supervision
+C. They are only for visitors
+D. They remove noise hazards completely
+Answer: A
+
+Q3
+Safeguards near plant are important because they:
+A. Form part of risk control measures
+B. Increase manual handling demands
+C. Replace method statements
+D. Allow closer access while operating
+Answer: A
+
+Q4
+Removing or bypassing safeguards can:
+A. Increase the likelihood of serious injury
+B. Improve safety
+C. Eliminate hazards
+D. Reduce need for reporting
+Answer: A
+
+5.4 State the importance of keeping a safe distance until clear contact is made with the operator (4)
+
+Q1
+Why should you keep a safe distance from plant until the operator knows you are there?
+A. To avoid injury from unexpected movement
+B. To reduce noise complaints only
+C. To improve fuel efficiency
+D. To avoid paperwork
+Answer: A
+
+Q2
+What is meant by clear contact with the operator?
+A. The operator has seen/acknowledged you and it is safe to approach
+B. Standing near the machine silently
+C. Touching the machine body
+D. Calling out from any distance and walking in
+Answer: A
+
+Q3
+Approaching plant without operator acknowledgement increases risk of:
+A. Being struck or crushed
+B. Better communication
+C. Faster work completion
+D. Reduced visibility
+Answer: A
+
+Q4
+What is the safest approach around moving plant?
+A. Stay clear until clear communication/acknowledgement is made
+B. Walk behind reversing vehicles quickly
+C. Assume the operator can see you
+D. Enter blind spots to get attention
+Answer: A
+
+5.5 Outline how method statements assist safety where moving plant/machinery/equipment is in use (4)
+
+Q1
+How do method statements improve safety around moving plant?
+A. They outline safe procedures and controls for the task
+B. They replace supervision
+C. They remove all hazards
+D. They are only for office use
+Answer: A
+
+Q2
+A method statement may help by defining:
+A. Safe sequence of work and control measures
+B. Staff holiday entitlement
+C. Payroll deductions
+D. Vehicle tax details
+Answer: A
+
+Q3
+Why are method statements important when plant is operating nearby?
+A. They help workers understand safe zones, roles and precautions
+B. They allow workers to improvise
+C. They reduce need for communication
+D. They remove need for competence
+Answer: A
+
+Q4
+Which statement best describes method statement value around machinery?
+A. It supports consistent safe working practice
+B. It only lists tools
+C. It is used only after an accident
+D. It is not linked to risk control
+Answer: A
+
+5.6 State ways to eliminate or control risks around plant/machinery/equipment (4)
+
+Q1
+Which is a way to control risks around plant and machinery?
+A. Segregate pedestrians and vehicles
+B. Remove warning signs
+C. Allow horseplay in work areas
+D. Ignore operator blind spots
+Answer: A
+
+Q2
+What is an effective risk control measure for machinery hazards?
+A. Use guards, barriers and safe systems of work
+B. Rely on personal judgement only
+C. Work faster near moving parts
+D. Reduce training
+Answer: A
+
+Q3
+How can risks be reduced when working near plant?
+A. Trained operators, clear communication and exclusion zones
+B. Unauthorised use by any worker
+C. Turning off alarms
+D. Standing in reversing areas
+Answer: A
+
+Q4
+Which action helps eliminate/control plant risks?
+A. Inspect and maintain equipment and report defects
+B. Use damaged equipment until it fails
+C. Remove safeguards to improve access
+D. Ignore noise and entanglement hazards
+Answer: A
+
+5.7 Identify hazard warning signs and symbols used near plant/machinery/equipment (4)
+
+Q1
+Which type of sign is used to warn of hazards near machinery?
+A. Warning sign
+B. Mandatory sign
+C. Information sign only
+D. Fire exit sign
+Answer: A
+
+Q2
+A warning sign is typically used to indicate:
+A. A hazard or danger ahead
+B. A required action only
+C. A prohibited action only
+D. First aid location only
+Answer: A
+
+Q3
+Why is it important to recognise hazard warning signs around plant?
+A. They alert workers to danger and help prevent accidents
+B. They replace all supervision
+C. They remove all risks
+D. They are for visitors only
+Answer: A
+
+Q4
+When operating near machinery, hazard symbols should be:
+A. Obeyed and understood before entering the area
+B. Ignored if experienced
+C. Covered if unclear
+D. Followed only after an incident
+Answer: A
+
+Additional 12 MCQs to reach 160 (mixed coverage)
+Extra Q1
+
+Which is a typical risk linked to poor housekeeping in a working area?
+A. Slips, trips and falls
+B. Improved segregation
+C. Lower injury risk
+D. Better access control
+Answer: A
+
+Extra Q2
+
+What risk may occur if stacked materials are stored badly?
+A. Collapse of stacked materials
+B. Reduced fire risk
+C. Better drainage
+D. Easier manual handling
+Answer: A
+
+Extra Q3
+
+Which is a risk associated with fragile roofs?
+A. Falling through the roof
+B. Better grip underfoot
+C. Reduced need for edge protection
+D. Lower weather exposure
+Answer: A
+
+Extra Q4
+
+Why is competence important in construction health and safety?
+A. It helps ensure tasks are done safely and correctly
+B. It removes need for risk assessments
+C. It replaces site supervision
+D. It is only about speed
+Answer: A
+
+Extra Q5
+
+Which is a typical risk from uncovered services in trenches?
+A. Flooding in trenches
+B. Better access
+C. Lower contamination risk
+D. Reduced support needs
+Answer: A
+
+Extra Q6
+
+What can happen if workers fail to follow safe systems of work?
+A. Increased risk of accidents and ill health
+B. Automatic legal compliance
+C. Elimination of hazards
+D. Less need for reporting
+Answer: A
+
+Extra Q7
+
+Which risk can result from driving at speed on site?
+A. Collision
+B. Improved fuel efficiency
+C. Lower braking distance
+D. Better visibility
+Answer: A
+
+Extra Q8
+
+What is a possible risk from contaminated waste such as asbestos?
+A. Harmful exposure and environmental contamination
+B. Improved air quality
+C. Reduced disposal controls
+D. Lower health risk than normal waste
+Answer: A
+
+Extra Q9
+
+Which of the following is a risk associated with incomplete scaffolding?
+A. Falls due to missing boards/edge protection
+B. Better access to workface
+C. Lower loading risk
+D. Reduced inspection needs
+Answer: A
+
+Extra Q10
+
+What is a likely consequence of overreaching on a ladder?
+A. Loss of balance and fall
+B. Improved stability
+C. Better reach with less risk
+D. Reduced need to reposition ladder
+Answer: A
+
+Extra Q11
+
+Which risk may arise from unauthorised changes to scaffolds?
+A. Structural instability and fall risk
+B. Improved performance
+C. Better load distribution
+D. Reduced inspection frequency
+Answer: A
+
+Extra Q12
+
+Why should near misses be treated seriously even when no one is hurt?
+A. They show that controls may be failing and harm could happen next time
+B. They save time on paperwork
+C. They are only relevant to managers
+D. They prove the system is safe
+Answer: A

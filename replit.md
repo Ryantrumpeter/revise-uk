@@ -78,14 +78,7 @@ context/
 ## Subjects
 
 ### Construction (blue #2A6FDB)
-- Building Regulations (20 questions)
-- Environmental Awareness (20 questions)
-- Fire Safety (20 questions)
-- Health & Safety on Site (20 questions)
-- Manual Handling (20 questions)
-- Personal Protective Equipment (20 questions)
-- Tools & Equipment (20 questions)
-- Working at Heights (20 questions)
+- Level 1 Award in Health and Safety within a Construction Environment (200 questions, 4 banks of 50, AC-grouped)
 
 ### First Aid (green #2CB67D)
 - Level 3 Award in Emergency First Aid at Work - EFAW (20 questions)

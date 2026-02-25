@@ -1,0 +1,364 @@
+Level 1 Health and Safety in a Construction Environment
+Rewritten Mock Questions (Original Wording) + Answers
+1
+
+Under current manual handling rules, what is an employee expected to do when moving or storing materials?
+A. Use safe manual handling methods
+B. Tell co-workers about every hazard before starting
+C. Buy their own PPE
+D. Ask permission before lifting anything
+Answer: A
+
+2
+
+Why should you stay clear of plant or machinery until the operator has acknowledged you?
+A. To avoid slowing the task down
+B. To stop tools being damaged
+C. To stop unauthorised use
+D. To reduce injury risk from unexpected movement
+Answer: D
+
+3
+
+Why is personal hygiene important on a construction site?
+A. It improves appearance standards
+B. It helps prevent the spread of infection
+C. It improves team morale
+D. It supports dress code rules
+Answer: B
+
+4
+
+What is one likely result of poor accident prevention and weak health controls at work?
+A. Better work-life balance
+B. Greater business growth
+C. Harm to workers’ wellbeing
+D. More promotion opportunities
+Answer: C
+
+5
+
+Who would usually be responsible for making an accident report?
+A. HR department
+B. Immediate supervisor/manager
+C. The injured person only
+D. Safety committee only
+Answer: B
+
+6
+
+When working at height, what is an employee’s responsibility under legislation/guidance?
+A. Follow safe systems and instructions provided
+B. Leave the area without informing anyone
+C. Ask colleagues for permission before each task
+D. Wear whatever feels most comfortable
+Answer: A
+
+7
+
+Which regulations specifically deal with suitable equipment for working at height?
+A. COSHH Regulations
+B. Health and Safety at Work etc. Act
+C. PPE at Work Regulations
+D. Work at Height Regulations
+Answer: D
+
+8
+
+Which is a common hazard linked to heavy machinery on site?
+A. Loud noise exposure
+B. Poor lighting only
+C. Food contamination
+D. Slips from rainwater only
+Answer: A
+
+9
+
+What is the main purpose of a risk assessment and method statement (RAMS)?
+A. Promote company accreditations
+B. Set project budgets
+C. Identify hazards and assess risk
+D. Allocate annual leave
+Answer: C
+
+10
+
+Why are method statements included when planning work involving plant/machinery/equipment?
+A. To choose insurance cover
+B. To ensure safe procedures are followed
+C. To plan staff appraisals
+D. To replace training
+Answer: B
+
+11
+
+What is the purpose of a dynamic risk assessment?
+A. To manage risk as conditions change during the task
+B. To replace all planned risk assessments
+C. To remove every risk completely
+D. To assign blame after an incident
+Answer: A
+
+12
+
+What is the main danger from overhead cables?
+A. Noise nuisance
+B. Heat exposure
+C. Electrical shock/electrocution
+D. Poor visibility
+Answer: C
+
+13
+
+Which health issue is commonly linked to exposure to hazardous substances in construction?
+A. Skin irritation/allergic reactions
+B. Poor handwriting
+C. Vision strain from screens
+D. Stress from meetings
+Answer: A
+
+14
+
+Why should guards/safeguards be positioned near plant and equipment in use?
+A. To improve appearance
+B. To reduce accident and injury risk
+C. To add storage space
+D. To restrict tool access only
+Answer: B
+
+15
+
+Which sign type is typically used to alert people to machinery dangers?
+A. General information sign
+B. Detailed notice sign
+C. Prohibition sign
+D. Warning sign
+Answer: D
+
+16
+
+Why is site safety equipment important when handling materials/equipment?
+A. It improves productivity
+B. It increases load capacity
+C. It helps reduce injury and accident risk
+D. It meets project branding
+Answer: C
+
+17
+
+How can hazards from working at height be controlled most effectively?
+A. Use inexperienced workers for simple height tasks
+B. Put in place fall prevention/protection measures
+C. Reduce PPE use
+D. Rely on personal judgement
+Answer: B
+
+18
+
+Who is generally responsible for carrying out risk assessments and producing method statements?
+A. Employer
+B. Local authority
+C. Any subcontractor
+D. Site visitors
+Answer: A
+
+19
+
+What is a common requirement in accident reporting procedures?
+A. Let the injured person investigate themselves
+B. Report the incident within the required timeframe
+C. Submit partial details only
+D. Report only serious injuries
+Answer: B
+
+20
+
+What does “working at height” mean?
+A. Any work done while standing
+B. Working above ground floor only
+C. Any physical task during work hours
+D. Working where a fall could cause injury
+Answer: D
+
+21
+
+Why is correct storage of combustibles and chemicals important on site?
+A. Better stock control
+B. Tidier work area
+C. Reduced fire/explosion risk
+D. Reduced theft
+Answer: C
+
+22
+
+A key risk from using plant/equipment is:
+A. Entanglement
+B. Food poisoning
+C. Sunburn
+D. Office fatigue
+Answer: A
+
+23
+
+Which option is a main group of hazardous substances found in construction?
+A. Air pollutants
+B. Food pathogens
+C. Office detergents
+D. Domestic waste only
+Answer: A
+(Note: the source mock marks “flammable materials” as correct in that paper; if you want strict fidelity to that mock’s keyed answer, use B. I can align to the exact awarding-body wording when you share the spec/AC content for this qualification.) 
+
+[10012025_1511]_m-hscon1002_ans
+
+24
+
+According to safe lifting guidance, which technique is correct?
+A. Bend the back and keep knees straight
+B. Lift quickly to reduce strain
+C. Use the legs and keep the back in a safe position
+D. Lift with arms stretched out
+Answer: C
+
+25
+
+In health and safety terms, what is a hazard?
+A. A minor inconvenience
+B. A situation with no harm potential
+C. An unlikely event only
+D. Anything with the potential to cause harm
+Answer: D
+
+26
+
+What injury could result from moving machine parts?
+A. Eye strain
+B. Amputation or fracture
+C. Dehydration
+D. Stress-related illness
+Answer: B
+
+27
+
+What is a common workplace risk linked to drugs or alcohol use?
+A. Chemical burns
+B. Better coordination
+C. Poor judgement leading to accidents
+D. Reduced fire risk
+Answer: C
+
+28
+
+What is the best way to control risks around plant and machinery?
+A. Engineering controls and safe working practices
+B. Discipline only
+C. Work faster
+D. Training only without controls
+Answer: A
+
+29
+
+What is the main risk if a ladder is unstable?
+A. Poor visibility
+B. Weather exposure
+C. Damage to property
+D. Falling if it tips/collapses
+Answer: D
+
+30
+
+Which of the following is a manual handling aid?
+A. Computer monitor
+B. First aid kit
+C. Hand sanitiser
+D. Slings and harnesses
+Answer: D
+
+31
+
+Which is a common health risk in construction?
+A. Air pollution/respiratory irritants
+B. Food handling contamination
+C. Electrical shock (primarily a safety risk)
+D. Stationery cuts
+Answer: A
+
+32
+
+Which PPE is commonly used for hazardous materials?
+A. Gloves, aprons and earplugs
+B. Hi-vis and fall arrest harnesses
+C. Respirators, coveralls and chemical-resistant suits
+D. Hard hats and boots only
+Answer: C
+
+33
+
+What is a common cause of workplace injury?
+A. Team-building activities
+B. Incorrect use of tools/equipment
+C. Regular ergonomics checks
+D. Taking breaks
+Answer: B
+
+34
+
+Why should accidents and near misses be reported?
+A. To allocate blame
+B. To avoid paperwork later
+C. To discourage minor reporting
+D. To identify hazards and support corrective action
+Answer: D
+
+35
+
+How can employees follow safe practice during manual handling?
+A. Follow procedures and use the equipment provided
+B. Ignore guidance to save time
+C. Keep manual handling concerns to themselves
+D. Only ask for training instead of following procedure
+Answer: A
+
+36
+
+Which is an example of a workplace hazard?
+A. Faulty electrical socket/outlet
+B. A tea break
+C. Suitable office seating
+D. Well-lit stairs
+Answer: A
+
+37
+
+What can incorrect manual handling lead to?
+A. Improved fitness
+B. Better agility
+C. Improved lung function
+D. Musculoskeletal injuries, including back injury
+Answer: D
+
+38
+
+What risk is commonly associated with obstructions in the workplace?
+A. Chemical exposure
+B. Poor signage only
+C. Inadequate emergency training
+D. Slips, trips and falls
+Answer: D
+
+39
+
+What health risk is associated with asbestos exposure?
+A. Allergic reaction only
+B. Strains
+C. Respiratory disease
+D. Vision problems
+Answer: C
+
+40
+
+Which of the following is a type of asbestos?
+A. Carbon
+B. Chrysotile
+C. Clay
+D. Creosote
+Answer: B
