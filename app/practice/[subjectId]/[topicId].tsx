@@ -603,7 +603,7 @@ export default function PracticeScreen() {
         <View style={styles.navRow}>
           <TouchableOpacity
             style={[
-              styles.navBtn,
+              styles.navTextBtn,
               {
                 backgroundColor: isDark ? colors.card : "#F0F4FA",
                 opacity: currentIndex === 0 ? 0.4 : 1,
@@ -613,7 +613,10 @@ export default function PracticeScreen() {
             disabled={currentIndex === 0}
             activeOpacity={0.7}
           >
-            <Ionicons name="chevron-back" size={20} color={colors.text} />
+            <Ionicons name="chevron-back" size={16} color={colors.text} />
+            <Text style={[styles.navTextBtnLabel, { color: colors.text, fontFamily: "Outfit_500Medium" }]}>
+              Previous
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -642,7 +645,7 @@ export default function PracticeScreen() {
 
           <TouchableOpacity
             style={[
-              styles.navBtn,
+              styles.navTextBtn,
               {
                 backgroundColor: isDark ? colors.card : "#F0F4FA",
                 opacity: currentIndex === questions.length - 1 ? 0.4 : 1,
@@ -652,7 +655,10 @@ export default function PracticeScreen() {
             disabled={currentIndex === questions.length - 1}
             activeOpacity={0.7}
           >
-            <Ionicons name="chevron-forward" size={20} color={colors.text} />
+            <Text style={[styles.navTextBtnLabel, { color: colors.text, fontFamily: "Outfit_500Medium" }]}>
+              Next
+            </Text>
+            <Ionicons name="chevron-forward" size={16} color={colors.text} />
           </TouchableOpacity>
         </View>
 
@@ -761,8 +767,17 @@ const styles = StyleSheet.create({
   navRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 8,
   },
+  navTextBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    borderRadius: 12,
+  },
+  navTextBtnLabel: { fontSize: 13 },
   submitBtn: {
     flexDirection: "row",
     alignItems: "center",
