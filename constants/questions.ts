@@ -31,15 +31,30 @@ function isACGrouped(data: TopicQuestions): data is ACGroup[] {
   return data.length > 0 && "ac" in data[0] && "questions" in data[0];
 }
 
-export function getShuffledQuestions(subjectId: string, topicId: string): Question[] {
+export function getQuestionBankCount(subjectId: string, topicId: string): number {
+  const data = QUESTION_BANK[subjectId]?.[topicId];
+  if (!data || data.length === 0) return 0;
+  if (isACGrouped(data)) {
+    const maxPerAC = Math.max(...data.map((g) => g.questions.length));
+    return maxPerAC;
+  }
+  return 1;
+}
+
+export function getShuffledQuestions(subjectId: string, topicId: string, bankIndex?: number): Question[] {
   const data = QUESTION_BANK[subjectId]?.[topicId];
   if (!data || data.length === 0) return [];
 
   if (isACGrouped(data)) {
     const selected: Question[] = [];
     for (const group of data) {
-      const randomIndex = Math.floor(Math.random() * group.questions.length);
-      selected.push({ ...group.questions[randomIndex], options: [...group.questions[randomIndex].options] });
+      if (bankIndex !== undefined && bankIndex < group.questions.length) {
+        const q = group.questions[bankIndex];
+        selected.push({ ...q, options: [...q.options] });
+      } else {
+        const randomIndex = Math.floor(Math.random() * group.questions.length);
+        selected.push({ ...group.questions[randomIndex], options: [...group.questions[randomIndex].options] });
+      }
     }
     return shuffleArray(selected);
   }

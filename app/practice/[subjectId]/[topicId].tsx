@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
 import { SUBJECTS } from "@/constants/subjects";
-import { getShuffledQuestions } from "@/constants/questions";
+import { getShuffledQuestions, getQuestionBankCount } from "@/constants/questions";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 
@@ -29,11 +29,20 @@ export default function PracticeScreen() {
   const insets = useSafeAreaInsets();
 
   const subject = SUBJECTS.find((s) => s.id === subjectId);
+  const topic = subject?.topics.find((t) => t.id === topicId);
   const subjectColor = subject?.color ?? "#2CB67D";
 
-  const questions = useMemo(
-    () => getShuffledQuestions(subjectId!, topicId!),
+  const bankCount = useMemo(
+    () => getQuestionBankCount(subjectId!, topicId!),
     [subjectId, topicId]
+  );
+  const hasBanks = bankCount > 1;
+
+  const [selectedBank, setSelectedBank] = useState<number | null>(hasBanks ? null : 0);
+
+  const questions = useMemo(
+    () => selectedBank !== null ? getShuffledQuestions(subjectId!, topicId!, hasBanks ? selectedBank : undefined) : [],
+    [subjectId, topicId, selectedBank, hasBanks]
   );
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -161,7 +170,124 @@ export default function PracticeScreen() {
     setSelectedAnswers({});
     setFlaggedQuestions(new Set());
     setShowSummary(false);
+    setHasShownIntro(false);
+    if (hasBanks) setSelectedBank(null);
+  }, [hasBanks]);
+
+  const handleSelectBank = useCallback((bankIdx: number) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    setSelectedBank(bankIdx);
+    setCurrentIndex(0);
+    setSelectedAnswers({});
+    setFlaggedQuestions(new Set());
+    setShowSummary(false);
+    setHasShownIntro(false);
   }, []);
+
+  if (hasBanks && selectedBank === null) {
+    return (
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        {isDark && (
+          <LinearGradient
+            colors={["#132040", "#0A1628"]}
+            style={StyleSheet.absoluteFill}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+          />
+        )}
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={[
+            styles.scrollContent,
+            { paddingTop: topPad + 12, paddingBottom: bottomPad + 110 },
+          ]}
+          showsVerticalScrollIndicator={false}
+        >
+          <TouchableOpacity
+            style={[styles.navBtn, { backgroundColor: isDark ? colors.card : "#F0F4FA" }]}
+            onPress={handleExit}
+          >
+            <Ionicons name="chevron-back" size={22} color={colors.text} />
+          </TouchableOpacity>
+
+          <View style={styles.bankHeader}>
+            <Text
+              style={[styles.bankTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}
+            >
+              Choose a Question Bank
+            </Text>
+            <Text
+              style={[styles.bankSubtitle, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
+            >
+              Each bank contains 20 unique questions. Complete all 4 banks to cover every question.
+            </Text>
+          </View>
+
+          <View style={styles.bankList}>
+            {Array.from({ length: bankCount }, (_, i) => (
+              <TouchableOpacity
+                key={i}
+                style={[
+                  styles.bankCard,
+                  {
+                    backgroundColor: isDark ? colors.card : "#FFFFFF",
+                    borderColor: isDark ? colors.border : "#E0E8F0",
+                  },
+                ]}
+                onPress={() => handleSelectBank(i)}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.bankIconWrap, { backgroundColor: `${subjectColor}22` }]}>
+                  <Text style={[styles.bankIconText, { color: subjectColor, fontFamily: "Outfit_700Bold" }]}>
+                    {i + 1}
+                  </Text>
+                </View>
+                <View style={styles.bankCardText}>
+                  <Text
+                    style={[styles.bankCardTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}
+                  >
+                    Question Bank {i + 1}
+                  </Text>
+                  <Text
+                    style={[styles.bankCardDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
+                  >
+                    20 questions
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
+              </TouchableOpacity>
+            ))}
+          </View>
+        </ScrollView>
+
+        <View
+          style={[
+            styles.adWrapper,
+            {
+              paddingBottom: bottomPad + 8,
+              backgroundColor: isDark ? `${colors.background}F8` : `${colors.background}F8`,
+              borderTopColor: isDark ? colors.border : "#E8EDF5",
+            },
+          ]}
+        >
+          <View
+            style={[
+              styles.adBanner,
+              {
+                backgroundColor: isDark ? colors.card : "#F0F4FA",
+                borderColor: isDark ? colors.border : "#E0E8F0",
+              },
+            ]}
+          >
+            <Ionicons name="megaphone-outline" size={16} color={colors.textSecondary} />
+            <Text style={[styles.adText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+              Advertisement
+            </Text>
+          </View>
+        </View>
+      </View>
+    );
+  }
 
   if (!questions.length) {
     return (
@@ -879,4 +1005,37 @@ const styles = StyleSheet.create({
     borderStyle: "dashed",
   },
   adText: { fontSize: 13 },
+  bankHeader: {
+    marginTop: 20,
+    marginBottom: 28,
+  },
+  bankTitle: {
+    fontSize: 24,
+    letterSpacing: -0.3,
+    marginBottom: 8,
+  },
+  bankSubtitle: {
+    fontSize: 14,
+    lineHeight: 22,
+  },
+  bankList: { gap: 12 },
+  bankCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 16,
+    borderRadius: 14,
+    borderWidth: 1,
+    gap: 14,
+  },
+  bankIconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  bankIconText: { fontSize: 18 },
+  bankCardText: { flex: 1 },
+  bankCardTitle: { fontSize: 16, marginBottom: 2 },
+  bankCardDesc: { fontSize: 13 },
 });
