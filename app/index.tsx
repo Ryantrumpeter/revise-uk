@@ -123,7 +123,7 @@ function SubjectCard({
               { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
             ]}
           >
-            {subject.topics.length} {subject.topics.length === 1 ? "Qualification" : "Qualifications"} · {totalQuestions} questions
+            {subject.topics.length} {subject.topics.length === 1 ? "Qualification" : "Qualifications"}{"\n"}{totalQuestions} questions
           </Text>
         )}
         <View
