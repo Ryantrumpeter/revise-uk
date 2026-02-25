@@ -775,10 +775,10 @@ export default function PracticeScreen() {
               const isFlagged = flaggedQuestions.has(idx);
               const isCurrent = idx === currentIndex;
 
-              let dotColor = isDark ? colors.border : "#D0D8E4";
+              let dotColor = "#E54D4D";
               if (isCurrent) dotColor = subjectColor;
               else if (isFlagged) dotColor = "#F5A623";
-              else if (isAnswered) dotColor = isDark ? "#4A6080" : "#A0B0C4";
+              else if (isAnswered) dotColor = "#2CB67D";
 
               return (
                 <TouchableOpacity
