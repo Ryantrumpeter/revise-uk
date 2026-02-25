@@ -5,9 +5,16 @@ export type Question = {
   correctAnswer: number;
 };
 
+export type ACGroup = {
+  ac: string;
+  questions: Question[];
+};
+
+export type TopicQuestions = Question[] | ACGroup[];
+
 export type QuestionBank = {
   [subjectId: string]: {
-    [topicId: string]: Question[];
+    [topicId: string]: TopicQuestions;
   };
 };
 
@@ -20,10 +27,24 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled;
 }
 
+function isACGrouped(data: TopicQuestions): data is ACGroup[] {
+  return data.length > 0 && "ac" in data[0] && "questions" in data[0];
+}
+
 export function getShuffledQuestions(subjectId: string, topicId: string): Question[] {
-  const questions = QUESTION_BANK[subjectId]?.[topicId];
-  if (!questions) return [];
-  return shuffleArray(questions.map((q) => ({
+  const data = QUESTION_BANK[subjectId]?.[topicId];
+  if (!data || data.length === 0) return [];
+
+  if (isACGrouped(data)) {
+    const selected: Question[] = [];
+    for (const group of data) {
+      const randomIndex = Math.floor(Math.random() * group.questions.length);
+      selected.push({ ...group.questions[randomIndex], options: [...group.questions[randomIndex].options] });
+    }
+    return shuffleArray(selected);
+  }
+
+  return shuffleArray((data as Question[]).map((q) => ({
     ...q,
     options: [...q.options],
   })));
