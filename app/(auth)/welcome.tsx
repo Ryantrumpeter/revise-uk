@@ -100,7 +100,7 @@ export default function WelcomeScreen() {
             Revise UK
           </Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
-            Exam Practice for your Chosen Career
+            Exam Practice for your Chosen Career, Course or Qualification
           </Text>
         </Animated.View>
 
