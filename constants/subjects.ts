@@ -48,8 +48,6 @@ export const SUBJECTS: Subject[] = [
       { id: "efaw", title: "Level 3 Award in Emergency First Aid at Work (EFAW)", questionCount: 0, icon: "flash-outline" },
       { id: "epfa", title: "Level 3 Award in Emergency Paediatric First Aid (EPFA)", questionCount: 0, icon: "alert-circle-outline" },
       { id: "faw", title: "Level 3 Award in First Aid at Work (FAW)", questionCount: 0, icon: "medkit-outline" },
-      { id: "forestry", title: "Level 3 Award in Forestry First Aid", questionCount: 0, icon: "leaf-outline" },
-      { id: "outdoor", title: "Level 3 Award in Outdoor First Aid", questionCount: 0, icon: "compass-outline" },
       { id: "pfa", title: "Level 3 Award in Paediatric First Aid (PFA)", questionCount: 0, icon: "happy-outline" },
     ],
   },
