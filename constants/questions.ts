@@ -53,7 +53,7 @@ export function getQuestionsPerBank(subjectId: string, topicId: string): number 
 }
 
 const TOPIC_META: Record<string, { questionsPerBank?: number }> = {
-  "first_aid:pfa": { questionsPerBank: 40 },
+  "first-aid:pfa": { questionsPerBank: 40 },
 };
 
 export function getShuffledQuestions(subjectId: string, topicId: string, bankIndex?: number): Question[] {
