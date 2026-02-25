@@ -5780,6 +5780,1972 @@ export const QUESTION_BANK: QuestionBank = {
         ],
       },
     ],
-    pfa: [],
+    pfa: [
+      {
+        ac: "1.1",
+        questions: [
+          {
+            id: "pfa-a-1.1-1",
+            question: "Which of the following is a key responsibility of a paediatric first aider?",
+            options: [
+              "Prescribing medicines for children",
+              "Assessing an incident and prioritising treatment",
+              "Diagnosing medical conditions",
+              "Deciding hospital discharge",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-1.1-2",
+            question: "Which task is part of a paediatric first aider’s role after giving first aid?",
+            options: [
+              "Posting details online for parents",
+              "Recording incidents and actions taken",
+              "Destroying notes immediately",
+              "Waiting for a manager to remember events",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-1.1-3",
+            question: "A paediatric first aider’s responsibilities may include:",
+            options: [
+              "Safe use of available equipment and knowledge of paediatric first aid contents",
+              "Performing X-rays",
+              "Issuing prescriptions",
+              "Giving any medicine without instruction",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-1.1-4",
+            question: "Which is an appropriate responsibility following a distressing paediatric incident?",
+            options: [
+              "Ignoring emotional impact completely",
+              "Dealing with post-incident stress appropriately",
+              "Discussing the child’s details publicly",
+              "Blaming colleagues",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "1.2",
+        questions: [
+          {
+            id: "pfa-a-1.2-1",
+            question: "What is the most appropriate way to reduce infection risk during paediatric first aid?",
+            options: [
+              "Use PPE and practise good hand hygiene",
+              "Reuse gloves if they look clean",
+              "Avoid dressings to save time",
+              "Wash hands only at the end of the day",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-1.2-2",
+            question: "Which item may be used to reduce infection risk during rescue breaths?",
+            options: [
+              "Barrier device",
+              "Ice pack",
+              "Cotton wool",
+              "Sling",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-1.2-3",
+            question: "How should contaminated first aid waste be handled?",
+            options: [
+              "Left beside the casualty",
+              "Disposed of safely and appropriately",
+              "Rinsed and reused",
+              "Put in a pocket for later",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-1.2-4",
+            question: "To minimise infection risk to self and others, a paediatric first aider should:",
+            options: [
+              "Leave their own cuts uncovered",
+              "Cover their own cuts and use appropriate dressings",
+              "Share PPE between casualties",
+              "Avoid hand cleaning after removing gloves",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "1.3",
+        questions: [
+          {
+            id: "pfa-a-1.3-1",
+            question: "For paediatric first aid treatment, an infant is classed as:",
+            options: [
+              "Under 6 months old",
+              "Under 1 year old",
+              "1 to 5 years old",
+              "Under 2 years old",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-1.3-2",
+            question: "For paediatric first aid treatment, a child is classed as:",
+            options: [
+              "1 to 12 years only",
+              "1 to 16 years only",
+              "1 to 18 years old",
+              "2 to 18 years old",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "pfa-a-1.3-3",
+            question: "Which statement correctly differentiates infant and child for first aid purposes?",
+            options: [
+              "Infant = under 1 year; child = 1 to 18 years",
+              "Infant = under 2 years; child = 2 to 16 years",
+              "Infant = under 1 year; child = 1 to 12 years",
+              "Infant = newborn only; child = over 5 years",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-1.3-4",
+            question: "Why is it important to differentiate between an infant and a child in first aid?",
+            options: [
+              "Because treatment approaches and techniques may differ",
+              "Because only children can receive first aid",
+              "Because infants do not require emergency help",
+              "Because recovery position is never used for children",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "2.1",
+        questions: [
+          {
+            id: "pfa-a-2.1-1",
+            question: "What is the main purpose of a scene survey?",
+            options: [
+              "To identify hazards and make the area as safe as possible",
+              "To diagnose the casualty’s illness",
+              "To clean the area first",
+              "To complete paperwork before treatment",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-2.1-2",
+            question: "Which action is part of a scene survey?",
+            options: [
+              "Checking for further danger",
+              "Giving medication immediately",
+              "Moving every casualty straight away",
+              "Starting CPR on everyone",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-2.1-3",
+            question: "A scene survey may include identifying:",
+            options: [
+              "The number of casualties and what happened",
+              "The casualty’s school records",
+              "The family’s home address history",
+              "The child’s favourite food",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-2.1-4",
+            question: "During a scene survey, a paediatric first aider may need to:",
+            options: [
+              "Prioritise treatment and delegate tasks",
+              "Wait for emergency services before doing anything",
+              "Treat the noisiest casualty first only",
+              "Ignore bystanders completely",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "2.2",
+        questions: [
+          {
+            id: "pfa-a-2.2-1",
+            question: "What is the correct primary survey sequence listed in the indicative content?",
+            options: [
+              "Response, Airway, Breathing, Circulation, Danger",
+              "Danger, Response, Airway, Breathing, Circulation",
+              "Airway, Breathing, Circulation, Danger, Response",
+              "Danger, Airway, Response, Breathing, Circulation",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-2.2-2",
+            question: "In the primary survey, what should be checked immediately after Danger?",
+            options: [
+              "Circulation",
+              "Response",
+              "Breathing",
+              "Temperature",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-2.2-3",
+            question: "In the DRABC sequence, what follows Response?",
+            options: [
+              "Airway",
+              "Circulation",
+              "Colour",
+              "Pulse only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-2.2-4",
+            question: "Why is a primary survey used?",
+            options: [
+              "To identify life-threatening problems in a structured order",
+              "To replace a head to toe survey",
+              "To diagnose all injuries fully",
+              "To complete records",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "2.3",
+        questions: [
+          {
+            id: "pfa-a-2.3-1",
+            question: "Which is an appropriate way to summon assistance in an emergency?",
+            options: [
+              "Shout for help",
+              "Wait quietly",
+              "Send a social message only",
+              "Leave without telling anyone",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-2.3-2",
+            question: "What is an appropriate method for contacting emergency services urgently?",
+            options: [
+              "Call 999/112 via speakerphone or ask a bystander to call",
+              "Call only 111 for all emergencies",
+              "Wait until treatment is finished",
+              "Ask permission before every emergency call",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-2.3-3",
+            question: "If alone, a paediatric first aider may need to leave the casualty in order to:",
+            options: [
+              "Get a drink",
+              "Call 999/112 when no other option is available",
+              "Avoid the incident",
+              "Find paperwork",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-2.3-4",
+            question: "Which service may be appropriate for urgent medical advice when it is not a 999/112 emergency?",
+            options: [
+              "NHS 111",
+              "DVLA",
+              "HMRC",
+              "Citizens Advice",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "3.1",
+        questions: [
+          {
+            id: "pfa-a-3.1-1",
+            question: "CPR should be started when an infant or child is unresponsive and:",
+            options: [
+              "Breathing normally",
+              "Not breathing or not breathing normally",
+              "Crying loudly",
+              "Sleeping",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.1-2",
+            question: "Which breathing pattern is specifically included as a reason to start CPR?",
+            options: [
+              "Fast breathing after play",
+              "Agonal breathing (not breathing normally)",
+              "Snoring while sleeping",
+              "Hiccups",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.1-3",
+            question: "An unresponsive child is making occasional gasping sounds. What should the first aider recognise?",
+            options: [
+              "Normal breathing has returned",
+              "This may be agonal breathing and CPR may be required",
+              "The child is just tired",
+              "CPR is never used in children",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.1-4",
+            question: "Which statement best matches the indicative content for paediatric CPR?",
+            options: [
+              "Start CPR only if there is no pulse",
+              "Start CPR when unresponsive and not breathing or not breathing normally",
+              "Start CPR for all sleeping infants",
+              "Start CPR only after 10 minutes of observation",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "3.2",
+        questions: [
+          {
+            id: "pfa-a-3.2-1",
+            question: "Paediatric CPR demonstration must include how many initial rescue breaths?",
+            options: [
+              "2",
+              "3",
+              "5",
+              "10",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "pfa-a-3.2-2",
+            question: "What compression rate should be used during paediatric CPR?",
+            options: [
+              "60 to 80 per minute",
+              "80 to 100 per minute",
+              "100 to 120 per minute",
+              "120 to 140 per minute",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "pfa-a-3.2-3",
+            question: "Which statement about paediatric rescue breaths is correct?",
+            options: [
+              "Blow steadily for about 1 second to make the chest rise",
+              "Blow as hard as possible",
+              "Rescue breaths are not used in paediatric CPR",
+              "Take 20 seconds to deliver 2 breaths",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-3.2-4",
+            question: "When an AED is available during paediatric CPR, the first aider should:",
+            options: [
+              "Ignore it and continue CPR only",
+              "Follow AED instructions and place pads correctly",
+              "Wait for a doctor before turning it on",
+              "Remove pads if the casualty moves",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "3.3",
+        questions: [
+          {
+            id: "pfa-a-3.3-1",
+            question: "When is the recovery position usually appropriate for an infant or child?",
+            options: [
+              "When unresponsive, breathing normally and not needing CPR",
+              "When not breathing normally",
+              "During severe choking while conscious",
+              "When fully alert and walking",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-3.3-2",
+            question: "Which casualty may still need recovery position despite injury?",
+            options: [
+              "A casualty whose airway is at risk from fluids",
+              "A fully alert casualty with a bruise",
+              "A casualty who is eating and drinking",
+              "A casualty walking normally",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-3.3-3",
+            question: "An infant or child with lowered response, normal breathing and no need for CPR should usually be:",
+            options: [
+              "Sat upright unsupported",
+              "Placed in the recovery position",
+              "Given food",
+              "Started on CPR",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.3-4",
+            question: "Why might an injured infant or child be placed in the recovery position?",
+            options: [
+              "To avoid calling 999/112",
+              "If the airway is at risk or the first aider needs to leave to get help",
+              "To stop all bleeding",
+              "To wake them up faster",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "3.4",
+        questions: [
+          {
+            id: "pfa-a-3.4-1",
+            question: "What is the main aim of the recovery position?",
+            options: [
+              "To make the casualty sleep",
+              "To maintain a stable, open, draining airway",
+              "To avoid monitoring breathing",
+              "To reduce swelling",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.4-2",
+            question: "For an infant, placing into the recovery position may include:",
+            options: [
+              "Holding the infant in a position that maintains an open, draining airway",
+              "Lying the infant flat on their back without checks",
+              "Sitting the infant upright unsupported",
+              "Leaving the infant in a buggy",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-3.4-3",
+            question: "If a casualty remains in the recovery position for a prolonged period, they should generally be turned:",
+            options: [
+              "Every 5 minutes",
+              "Onto the opposite side every 30 minutes",
+              "Only if they wake up",
+              "Only when parents arrive",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.4-4",
+            question: "Which statement about recovery position monitoring is correct?",
+            options: [
+              "Airway and breathing should be continually monitored",
+              "No further checks are needed after positioning",
+              "Breathing checks are only needed every hour",
+              "Monitoring is only for children, not infants",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "3.5",
+        questions: [
+          {
+            id: "pfa-a-3.5-1",
+            question: "Why must breathing be monitored continually in the recovery position?",
+            options: [
+              "To identify cardiac arrest immediately if it occurs",
+              "To reduce bruising",
+              "To help the casualty sleep",
+              "To avoid moving them again",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-3.5-2",
+            question: "What should the paediatric first aider continually check?",
+            options: [
+              "Normal breathing",
+              "Hair colour",
+              "Appetite",
+              "Weight",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-3.5-3",
+            question: "If an infant or child in the recovery position stops breathing normally, the first aider should:",
+            options: [
+              "Continue to monitor",
+              "Reassess and start CPR as appropriate",
+              "Give water",
+              "Place on their front",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.5-4",
+            question: "The purpose of continual airway and breathing monitoring is to:",
+            options: [
+              "Detect deterioration quickly",
+              "Complete paperwork",
+              "Reassure bystanders only",
+              "Avoid contacting emergency services",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "3.6",
+        questions: [
+          {
+            id: "pfa-a-3.6-1",
+            question: "During a generalised seizure, the first aider should:",
+            options: [
+              "Restrain the casualty",
+              "Keep the casualty safe by removing dangers",
+              "Put something in the mouth",
+              "Force them upright",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.6-2",
+            question: "What should be noted during a seizure?",
+            options: [
+              "School year",
+              "Time started and duration",
+              "Eye colour",
+              "Favourite food",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.6-3",
+            question: "After a seizure has stopped, the first aider should:",
+            options: [
+              "Offer food immediately",
+              "Open the airway and check breathing",
+              "Sit the casualty up at once",
+              "Leave them alone",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-3.6-4",
+            question: "Which is an appropriate consideration in seizure first aid?",
+            options: [
+              "Determining when to call 999/112",
+              "Preventing all movement by holding them down",
+              "Giving a drink during the seizure",
+              "Putting fingers in the mouth",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "4.1",
+        questions: [
+          {
+            id: "pfa-a-4.1-1",
+            question: "Which sign suggests mild choking in an infant or child?",
+            options: [
+              "Able to cough, cry/speak and breathe",
+              "Unconsciousness",
+              "Unable to breathe",
+              "Silent distress only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-4.1-2",
+            question: "Which sign suggests severe choking?",
+            options: [
+              "Effective cough and normal speech/cry",
+              "Unable to cough effectively and unable to speak or cry",
+              "Mild throat irritation only",
+              "Sneezing",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-4.1-3",
+            question: "Which of the following may indicate severe choking?",
+            options: [
+              "Visible distress and struggling to breathe",
+              "Talking clearly",
+              "Drinking normally",
+              "Hiccups after eating",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-4.1-4",
+            question: "Which sign may occur in severe choking?",
+            options: [
+              "Unconsciousness",
+              "Strong effective coughing",
+              "Normal breathing",
+              "Playing normally",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "4.2",
+        questions: [
+          {
+            id: "pfa-a-4.2-1",
+            question: "What is the first action for mild choking when the infant/child is coughing effectively?",
+            options: [
+              "Encourage them to cough",
+              "Give abdominal thrusts immediately",
+              "Start CPR",
+              "Give water",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-4.2-2",
+            question: "If severe choking is present, what should the first aider give first?",
+            options: [
+              "Up to 5 back blows",
+              "5 rescue breaths",
+              "A drink",
+              "A cold compress",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-4.2-3",
+            question: "If back blows do not clear the obstruction, what may be given next?",
+            options: [
+              "Up to 5 abdominal thrusts (or chest thrusts for infants)",
+              "Blind finger sweeps",
+              "Food to swallow",
+              "A nose clip",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-4.2-4",
+            question: "If the infant or child becomes unconscious during choking, the first aider should:",
+            options: [
+              "Wait for recovery",
+              "Call 999/112 when required and start CPR",
+              "Continue back blows only",
+              "Sit them upright",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "5.1",
+        questions: [
+          {
+            id: "pfa-a-5.1-1",
+            question: "Which description best matches arterial bleeding?",
+            options: [
+              "Blood trickles slowly",
+              "Blood spurts in time with the heartbeat and may be under pressure",
+              "Blood is dry around the wound",
+              "No visible bleeding",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-5.1-2",
+            question: "Why is severe arterial bleeding life-threatening?",
+            options: [
+              "It always bruises badly",
+              "Rapid blood loss can occur",
+              "It is always painful",
+              "It always stops quickly",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-5.1-3",
+            question: "Which description best matches severe venous bleeding?",
+            options: [
+              "Blood flows profusely from the wound",
+              "Blood trickles from a graze",
+              "Blood spurts with the heartbeat only",
+              "Blood dries instantly",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-5.1-4",
+            question: "Which statement about capillary bleeding is correct?",
+            options: [
+              "It is usually life-threatening",
+              "Blood trickles and is not normally life-threatening",
+              "It always needs a tourniquet",
+              "It spurts under pressure",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "5.2",
+        questions: [
+          {
+            id: "pfa-a-5.2-1",
+            question: "Which approach helps reduce infection risk when treating external bleeding?",
+            options: [
+              "Aseptic technique where possible",
+              "Bare hands on the wound",
+              "Reusing dressings",
+              "Ignoring contamination",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-5.2-2",
+            question: "Which action is appropriate when managing paediatric external bleeding?",
+            options: [
+              "Sit or lay the casualty and examine the wound",
+              "Make them stand and walk",
+              "Delay treatment until records are completed",
+              "Give food first",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-5.2-3",
+            question: "What is a standard first aid measure for external bleeding?",
+            options: [
+              "Apply direct pressure onto (or into) the wound and dress it",
+              "Massage around the wound",
+              "Apply heat before pressure",
+              "Leave the wound uncovered",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-5.2-4",
+            question: "Which may be included in catastrophic bleeding treatment?",
+            options: [
+              "Wound packing or tourniquet application",
+              "Ice pack only",
+              "Plaster only",
+              "Elevation only",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "6.1",
+        questions: [
+          {
+            id: "pfa-a-6.1-1",
+            question: "Which is a common sign of hypovolaemic shock?",
+            options: [
+              "Pale, clammy skin",
+              "Warm flushed skin",
+              "Slow deep breathing",
+              "Reduced pulse rate",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-6.1-2",
+            question: "Which breathing pattern may suggest shock?",
+            options: [
+              "Fast, shallow breathing",
+              "Slow breathing during sleep",
+              "Hiccups",
+              "Yawning",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-6.1-3",
+            question: "Which pulse change may be seen in hypovolaemic shock?",
+            options: [
+              "Rise in pulse rate",
+              "Pulse always drops",
+              "No pulse change ever",
+              "Pulse becomes normal immediately",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-6.1-4",
+            question: "Which symptom may indicate shock when upright?",
+            options: [
+              "Dizziness or passing out when sitting or standing",
+              "Sneezing",
+              "Earache",
+              "Toothache",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "6.2",
+        questions: [
+          {
+            id: "pfa-a-6.2-1",
+            question: "What is a key first aid priority in hypovolaemic shock?",
+            options: [
+              "Treat the cause, such as bleeding",
+              "Give food and drink immediately",
+              "Encourage walking",
+              "Apply heat directly to skin",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-6.2-2",
+            question: "Which may be part of first aid for shock?",
+            options: [
+              "Correct casualty positioning and keeping them warm",
+              "Sitting upright in all cases",
+              "Giving alcohol",
+              "Delaying help",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-6.2-3",
+            question: "What emergency action may be required for a child or infant in shock?",
+            options: [
+              "Call 999/112",
+              "Call school office only",
+              "Wait an hour",
+              "Call 111 instead of 999/112 in all cases",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-6.2-4",
+            question: "Which combination best matches first aid for hypovolaemic shock?",
+            options: [
+              "Treat cause, position casualty, keep warm, call 999/112",
+              "Give water, sit upright, monitor only",
+              "Encourage movement, cool casualty, delay help",
+              "Ignore bleeding and observe",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "7.1",
+        questions: [
+          {
+            id: "pfa-a-7.1-1",
+            question: "What may be included in first aid for a bite?",
+            options: [
+              "Irrigation, dressing and seeking medical advice",
+              "Abdominal thrusts",
+              "Heat and massage",
+              "Ignoring if the skin is broken",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-7.1-2",
+            question: "What may be included in first aid for a sting?",
+            options: [
+              "Scraping off the sting and applying an ice pack",
+              "Squeezing the sting repeatedly",
+              "Covering tightly with a hot dressing",
+              "Ignoring allergy symptoms",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-7.1-3",
+            question: "If a sting is in the mouth, first aid may include:",
+            options: [
+              "Giving sips of cold water and monitoring for allergic reaction",
+              "Giving hot drinks",
+              "Lying flat immediately and sleeping",
+              "Scraping the tongue with a spoon",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-7.1-4",
+            question: "Which advice is appropriate for a nosebleed in a child?",
+            options: [
+              "Sit down, head tipped forwards, pinch soft part of nose, breathe through mouth",
+              "Head back, lie flat, swallow blood",
+              "Blow the nose repeatedly",
+              "Put tissue high into nose and tilt head back",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "extra",
+        questions: [
+          {
+            id: "pfa-a-extra-1",
+            question: "For paediatric CPR, after the initial rescue breaths, the compression to ventilation ratio is:",
+            options: [
+              "15:2",
+              "20:2",
+              "30:2",
+              "10:1",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "pfa-a-extra-2",
+            question: "Which statement is correct for choking first aid in infants?",
+            options: [
+              "Use abdominal thrusts instead of chest thrusts",
+              "Use chest thrusts rather than abdominal thrusts",
+              "Give only rescue breaths",
+              "Skip back blows",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-a-extra-3",
+            question: "For a bump or bruise in a child, appropriate first aid may include:",
+            options: [
+              "A cold compress for 10 minutes",
+              "Applying heat immediately",
+              "Tight bandaging for one hour",
+              "Cutting the skin to release pressure",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-a-extra-4",
+            question: "For a small splinter in a child (visible and easy to remove), the correct sequence is:",
+            options: [
+              "Clean area, remove with tweezers, dress",
+              "Squeeze hard, leave open, monitor",
+              "Cut skin with scissors, remove, bandage",
+              "Cover and ignore",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "1.1",
+        questions: [
+          {
+            id: "pfa-b-1.1-1",
+            question: "Which sign may indicate a suspected fracture or dislocation?",
+            options: [
+              "Deformity",
+              "Hiccups",
+              "Earache",
+              "Sneezing",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-1.1-2",
+            question: "Which finding may suggest a sprain or strain?",
+            options: [
+              "Swelling or bruising",
+              "Slurred speech",
+              "Wheezing",
+              "Rash",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-1.1-3",
+            question: "Which term describes a grating sensation that may be present with a bone injury?",
+            options: [
+              "Cyanosis",
+              "Crepitus",
+              "Pallor",
+              "Anaphylaxis",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-b-1.1-4",
+            question: "Which combination best supports suspicion of a fracture/dislocation?",
+            options: [
+              "Pain, loss of power, unnatural movement",
+              "Itching, rash, sneezing",
+              "Nausea, diarrhoea, cramps",
+              "Wheeze, cough, chest tightness",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "1.2",
+        questions: [
+          {
+            id: "pfa-b-1.2-1",
+            question: "What is an appropriate first aid action for a suspected fracture or dislocation?",
+            options: [
+              "Encourage movement to test the joint",
+              "Immobilise the injury",
+              "Massage the area firmly",
+              "Apply heat immediately",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-b-1.2-2",
+            question: "Which may be appropriate for a suspected fracture or dislocation?",
+            options: [
+              "Call 999/112 or arrange transport to hospital",
+              "Ignore it if the child stops crying",
+              "Give food and monitor only",
+              "Ask the casualty to stretch it",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-1.2-3",
+            question: "Which set of actions matches sprain/strain first aid in the indicative content?",
+            options: [
+              "Rest, Ice, Compression/comfortable support, Elevation",
+              "Heat, Massage, Exercise, Elevation",
+              "Rest, Aspirin, Heat, Stretching",
+              "Cooling, Splinting, CPR, Elevation",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-1.2-4",
+            question: "Which is appropriate first aid for a suspected sprain or strain?",
+            options: [
+              "Rest and ice with comfortable support and elevation",
+              "Vigorous movement to prevent stiffness",
+              "Immediate deep massage",
+              "Tight tourniquet application",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "1.3",
+        questions: [
+          {
+            id: "pfa-b-1.3-1",
+            question: "Which sling is commonly used to support an injured forearm?",
+            options: [
+              "Elevated sling",
+              "Support sling",
+              "Pelvic sling",
+              "Head sling",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-b-1.3-2",
+            question: "Which sling is commonly used to raise and support an upper limb injury?",
+            options: [
+              "Support sling",
+              "Elevated sling",
+              "Compression wrap",
+              "Collar only",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-b-1.3-3",
+            question: "What must be demonstrated for this criterion?",
+            options: [
+              "Support sling only",
+              "Elevated sling only",
+              "Both a support sling and an elevated sling",
+              "A sling and a tourniquet",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "pfa-b-1.3-4",
+            question: "When applying a sling, the first aider should check:",
+            options: [
+              "Circulation to the fingers remains adequate",
+              "The sling is tied as tightly as possible",
+              "The hand is hidden completely",
+              "The casualty cannot move fingers at all",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "2.1",
+        questions: [
+          {
+            id: "pfa-b-2.1-1",
+            question: "What is an important factor in recognising a suspected head injury?",
+            options: [
+              "Mechanism of injury",
+              "Shoe size",
+              "Favourite food",
+              "Handwriting",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.1-2",
+            question: "Recognition of suspected head injury may include checking:",
+            options: [
+              "Signs and symptoms and conscious levels",
+              "Last meal only",
+              "Medication only",
+              "Hair colour",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.1-3",
+            question: "Which may indicate a suspected spinal injury?",
+            options: [
+              "Pain or tenderness in the neck or back",
+              "Mild rash on the arm",
+              "Hiccuping",
+              "Nosebleed only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.1-4",
+            question: "The learner is not expected to differentiate between which head injury conditions?",
+            options: [
+              "Concussion, compression and skull fracture",
+              "Asthma and anaphylaxis",
+              "Stroke and seizure",
+              "Sprain and strain",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "2.2",
+        questions: [
+          {
+            id: "pfa-b-2.2-1",
+            question: "An important first aid action for a suspected head injury is:",
+            options: [
+              "Determining when to call 999/112",
+              "Giving food and drink",
+              "Encouraging running",
+              "Applying heat",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.2-2",
+            question: "Which may be included in head injury first aid?",
+            options: [
+              "Maintaining airway and breathing",
+              "Massaging the scalp",
+              "Ignoring response levels if talking",
+              "Forcing the casualty to stand",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.2-3",
+            question: "Why should response levels be monitored in a head injury casualty?",
+            options: [
+              "To identify deterioration",
+              "To test memory for schoolwork",
+              "To decide appetite",
+              "To avoid calling 999/112",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.2-4",
+            question: "Head injury first aid may include dealing with:",
+            options: [
+              "Fluid loss",
+              "Earwax",
+              "Tooth decay",
+              "Minor grazes only",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "2.3",
+        questions: [
+          {
+            id: "pfa-b-2.3-1",
+            question: "What is a key action in suspected spinal injury first aid?",
+            options: [
+              "Keep the head and neck in-line",
+              "Twist the neck to check movement",
+              "Sit the casualty upright quickly",
+              "Massage the neck",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.3-2",
+            question: "Which emergency action may be required for a suspected spinal injury?",
+            options: [
+              "Call 999/112",
+              "Call 111 only in all cases",
+              "Wait for parents only",
+              "Arrange a taxi before assessment",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.3-3",
+            question: "If the airway is at risk, first aid may include:",
+            options: [
+              "A safe method of recovery position while protecting the spine",
+              "Leaving the airway unmanaged",
+              "Sitting the casualty up",
+              "Ignoring breathing if movement is painful",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-2.3-4",
+            question: "Which statement best matches suspected spinal injury first aid?",
+            options: [
+              "Airway and breathing are managed while protecting the spine as far as possible",
+              "Spinal alignment always takes priority over breathing",
+              "Movement is encouraged to test injury",
+              "Recovery position is never used under any circumstances",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "3.1",
+        questions: [
+          {
+            id: "pfa-b-3.1-1",
+            question: "For a small particle of dust in the eye, first aid may include:",
+            options: [
+              "Washing it out with clean water",
+              "Rubbing the eye firmly",
+              "Using tweezers on the eyeball",
+              "Covering both eyes immediately",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-3.1-2",
+            question: "When irrigating the eye, why should the water run away from the good eye?",
+            options: [
+              "To avoid contaminating the unaffected eye",
+              "To improve vision quickly",
+              "To make the casualty blink less",
+              "To stop tears forming",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-3.1-3",
+            question: "A foreign body in the ear or nose (for example a marble) should usually be managed by:",
+            options: [
+              "Safe removal with a cotton bud",
+              "Transport to hospital for safe removal",
+              "Pushing it further in to grip it",
+              "Irrigating the ear/nose with force",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-b-3.1-4",
+            question: "Which statement is correct about foreign bodies in the ear or nose?",
+            options: [
+              "They should always be removed by the first aider immediately",
+              "Hospital removal may be required for safe removal",
+              "The child should blow hard repeatedly until it comes out",
+              "It is safe to probe with tweezers in all cases",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "3.2",
+        questions: [
+          {
+            id: "pfa-b-3.2-1",
+            question: "For an embedded object in the eye, first aid may include:",
+            options: [
+              "Covering the injured eye",
+              "Removing the object with fingers",
+              "Rubbing the eye to dislodge it",
+              "Irrigating until the object falls out",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-3.2-2",
+            question: "Why may the good eye also need to be covered when there is an embedded object?",
+            options: [
+              "To reduce movement of the injured eye",
+              "To improve hearing",
+              "To stop sneezing",
+              "To reduce temperature",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-3.2-3",
+            question: "For a chemical in the eye, first aid may include:",
+            options: [
+              "Irrigation with large volumes of clean water (unless contraindicated)",
+              "Covering the eye without irrigation",
+              "Applying ointment first",
+              "Waiting for pain to settle",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-3.2-4",
+            question: "Which action may be required for serious eye injury (embedded object/chemical)?",
+            options: [
+              "Call 999/112 or arrange transport to hospital",
+              "Give food and observe only",
+              "Ask the child to keep blinking",
+              "Use a dry tissue to clean the eye",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "4.1",
+        questions: [
+          {
+            id: "pfa-b-4.1-1",
+            question: "Which signs may indicate a diabetic hypoglycaemic emergency?",
+            options: [
+              "Fast onset, pale cold sweaty skin, lowered response",
+              "Slow onset over weeks with dry skin",
+              "Rash and wheeze only",
+              "Ear pain and sore throat",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-4.1-2",
+            question: "Which signs may indicate an asthma attack?",
+            options: [
+              "Wheezy breathing and difficulty speaking",
+              "Deformity and crepitus",
+              "Slurred speech and facial droop only",
+              "Nosebleed and bruising",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-4.1-3",
+            question: "Which may suggest an allergic reaction (not necessarily anaphylaxis)?",
+            options: [
+              "Red, itchy, raised rash (hives) and swelling",
+              "Crushing chest pain",
+              "Severe back pain",
+              "Bone deformity",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-4.1-4",
+            question: "Which sign is specifically associated with meningitis in infants?",
+            options: [
+              "Tense or bulging soft spot on the head",
+              "Crepitus in the arm",
+              "Blue fingernails only after running",
+              "Swollen ankle",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "4.2",
+        questions: [
+          {
+            id: "pfa-b-4.2-1",
+            question: "For a diabetic hypoglycaemic emergency in a conscious child with sufficient response, first aid may include:",
+            options: [
+              "Giving 10g of glucose",
+              "Giving insulin",
+              "Withholding all food and drink",
+              "Forcing exercise",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-4.2-2",
+            question: "First aid for an asthma attack may include:",
+            options: [
+              "Assisting with a reliever inhaler and spacer, and calming/reassuring",
+              "Lying flat immediately in all cases",
+              "Giving food",
+              "Applying a sling",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-4.2-3",
+            question: "First aid for an allergic reaction may include:",
+            options: [
+              "Moving the casualty away from the trigger and monitoring for anaphylaxis",
+              "Giving aspirin",
+              "Encouraging vigorous exercise",
+              "Ignoring mild symptoms",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-4.2-4",
+            question: "Which action is appropriate for suspected meningitis or febrile convulsion concerns?",
+            options: [
+              "Call 999/112 when indicated and monitor airway/breathing",
+              "Delay help until a rash appears",
+              "Cool aggressively with ice baths",
+              "Give food during a seizure",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "5.1",
+        questions: [
+          {
+            id: "pfa-b-5.1-1",
+            question: "Which sign may indicate extreme cold (hypothermia)?",
+            options: [
+              "Shivering followed by increasing stiffness as cooling worsens",
+              "Hot dry flushed skin with no sweating",
+              "Raised itchy rash",
+              "Wheezing only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-5.1-2",
+            question: "Which may indicate heat exhaustion?",
+            options: [
+              "Pale, sweaty skin with nausea or vomiting",
+              "Cold rigid limbs and severe shivering only",
+              "Deformity and crepitus",
+              "Bulging fontanelle",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-5.1-3",
+            question: "Which sign is more suggestive of heat stroke than heat exhaustion?",
+            options: [
+              "Hot, dry, flushed skin with no sweating",
+              "Mild sweating after exercise",
+              "Small bruise",
+              "Runny nose",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "5.2",
+        questions: [
+          {
+            id: "pfa-b-5.2-1",
+            question: "First aid for hypothermia may include:",
+            options: [
+              "Replacing wet clothing with dry garments and wrapping in warm blankets",
+              "Rubbing the skin vigorously",
+              "Giving alcohol",
+              "Cooling with cold water",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-5.2-2",
+            question: "Which may be included in hypothermia first aid?",
+            options: [
+              "Covering the head and maintaining airway and breathing",
+              "Leaving the casualty exposed to fresh air",
+              "Forcing exercise",
+              "Applying ice packs",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-5.2-3",
+            question: "First aid for heat exhaustion may include:",
+            options: [
+              "Moving to a cool shaded area and rehydrating with water/ORS",
+              "Wrapping in blankets",
+              "Giving hot drinks",
+              "Encouraging running to cool down",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-5.2-4",
+            question: "What is a key action for suspected heat stroke?",
+            options: [
+              "Call 999/112 and start rapid cooling using the fastest method possible",
+              "Give a warm drink and observe",
+              "Delay cooling until ambulance arrives",
+              "Keep the casualty in the heat source",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "6.1",
+        questions: [
+          {
+            id: "pfa-b-6.1-1",
+            question: "If electricity is still live, the first aider should:",
+            options: [
+              "Prevent anyone from approaching the casualty",
+              "Touch the casualty quickly to assess response",
+              "Start CPR immediately regardless of danger",
+              "Pour water over the source",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-6.1-2",
+            question: "What should be done before approaching a casualty involved in an electrical incident?",
+            options: [
+              "Take safe steps to isolate the power",
+              "Move the casualty by hand",
+              "Apply a burn dressing first",
+              "Ask the casualty to stand up",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-6.1-3",
+            question: "When is it safe to approach the casualty after an electrical incident?",
+            options: [
+              "Only once the scene is safe",
+              "As soon as they stop moving",
+              "Immediately if a parent is present",
+              "After calling 111 only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-6.1-4",
+            question: "Which statement best matches safe electrical incident management?",
+            options: [
+              "Scene safety and power isolation come before casualty contact",
+              "Casualty contact comes before scene safety",
+              "Water is always used to stop electrical danger",
+              "Metal objects are safest for moving cables",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "6.2",
+        questions: [
+          {
+            id: "pfa-b-6.2-1",
+            question: "After the scene is made safe, first aid for electric shock may include:",
+            options: [
+              "Checking airway and breathing",
+              "Giving food immediately",
+              "Encouraging walking",
+              "Ignoring burns",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-6.2-2",
+            question: "Which may be required after an electric shock?",
+            options: [
+              "Resuscitation",
+              "A sling only",
+              "Nosebleed treatment",
+              "Heat pack application",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-6.2-3",
+            question: "First aid after electric shock may include treating:",
+            options: [
+              "Burns and other injuries",
+              "Earwax only",
+              "Toothache only",
+              "Splinters only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-6.2-4",
+            question: "What emergency action may be needed for an electric shock casualty?",
+            options: [
+              "Call 999/112",
+              "Call 111 in all cases instead",
+              "Wait one hour to reassess",
+              "Send them back to play",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "7.1",
+        questions: [
+          {
+            id: "pfa-b-7.1-1",
+            question: "Which factor helps determine the severity of a burn or scald?",
+            options: [
+              "Burn/scald size",
+              "Hair colour",
+              "Time of day",
+              "Favourite drink",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-7.1-2",
+            question: "Which combination is relevant when assessing burn severity?",
+            options: [
+              "Cause, depth and location",
+              "Job title, postcode and height",
+              "Appetite, handwriting and shoe size",
+              "Time since last meal only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-7.1-3",
+            question: "Why is the casualty’s age relevant in burn/scald assessment?",
+            options: [
+              "It can affect severity and risk assessment",
+              "It is only for paperwork",
+              "It is unrelated to treatment decisions",
+              "It only matters in adults",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-7.1-4",
+            question: "Which list matches the indicative content for burn/scald severity recognition?",
+            options: [
+              "Cause, age, size, depth, location",
+              "Colour, mood, appetite, height, weight",
+              "Time, day, weather, season, clothing",
+              "Speech, pulse, blood group, diet, school year",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "7.2",
+        questions: [
+          {
+            id: "pfa-b-7.2-1",
+            question: "For dry/wet heat burns, what cooling time is indicated?",
+            options: [
+              "5 minutes",
+              "10 minutes",
+              "20 minutes",
+              "30 seconds",
+            ],
+            correctAnswer: 2,
+          },
+          {
+            id: "pfa-b-7.2-2",
+            question: "During first aid for a burn/scald, what should be removed if possible?",
+            options: [
+              "Jewellery and loose clothing",
+              "Stuck clothing only",
+              "Blisters",
+              "Dressings already applied",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-7.2-3",
+            question: "First aid for a chemical burn may include:",
+            options: [
+              "Brushing away dry/powder chemicals and irrigating with copious water (unless contraindicated)",
+              "Neutralising with another chemical",
+              "Covering tightly before irrigation",
+              "Applying ointment immediately",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-7.2-4",
+            question: "For an electrical burn, first aid may include:",
+            options: [
+              "Ensuring safe approach, checking DRABC, and cooling burns",
+              "Touching the casualty before power is isolated",
+              "Ignoring airway and breathing",
+              "Applying heat packs to burns",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "8.1",
+        questions: [
+          {
+            id: "pfa-b-8.1-1",
+            question: "Which is a recognised route for poison to enter the body?",
+            options: [
+              "Ingested (swallowed)",
+              "Seeing the substance",
+              "Hearing about it",
+              "Thinking about it",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-8.1-2",
+            question: "Which route describes breathing in poisonous fumes?",
+            options: [
+              "Injected",
+              "Inhalation",
+              "Absorbed",
+              "Ingested",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-b-8.1-3",
+            question: "A poisonous substance entering through the skin is described as:",
+            options: [
+              "Absorbed",
+              "Inhaled",
+              "Ingested",
+              "Injected",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-8.1-4",
+            question: "Which route describes poison entering directly into tissue, muscle or blood vessels?",
+            options: [
+              "Inhaled",
+              "Injected",
+              "Swallowed",
+              "Absorbed",
+            ],
+            correctAnswer: 1,
+          },
+        ],
+      },
+      {
+        ac: "8.2",
+        questions: [
+          {
+            id: "pfa-b-8.2-1",
+            question: "What is an important first action in suspected poisoning?",
+            options: [
+              "Ensure your own safety",
+              "Force the casualty to vomit",
+              "Give food immediately",
+              "Leave the casualty alone",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-8.2-2",
+            question: "For corrosive poison on the skin, first aid may include:",
+            options: [
+              "Diluting and washing away with water",
+              "Covering with dry dressing only",
+              "Scrubbing the skin firmly",
+              "Applying ointment first",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-8.2-3",
+            question: "For swallowed corrosive poison, and if sufficiently responsive, first aid may include:",
+            options: [
+              "Rinsing the mouth and giving frequent sips of milk or water",
+              "Inducing vomiting",
+              "Giving fizzy drinks",
+              "Lying flat with no monitoring",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-8.2-4",
+            question: "Which may be included in poisoning first aid?",
+            options: [
+              "Call 999/112, protect airway/breathing, and resuscitate if necessary using PPE/barrier devices",
+              "Delay help until the exact poison is confirmed",
+              "Give an unknown antidote",
+              "Encourage exercise",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "9.1",
+        questions: [
+          {
+            id: "pfa-b-9.1-1",
+            question: "Which feature may indicate anaphylaxis affecting the airway?",
+            options: [
+              "Swelling of the tongue, lips or throat",
+              "Bruise on the shin",
+              "Earache",
+              "Small cut",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-9.1-2",
+            question: "Which breathing problem may suggest anaphylaxis?",
+            options: [
+              "Difficult, wheezy breathing or tight chest",
+              "Hiccups after food",
+              "Quiet sleep breathing",
+              "Sneezing only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-9.1-3",
+            question: "Which circulation signs may occur in anaphylaxis?",
+            options: [
+              "Pale, cold clammy skin and fast pulse",
+              "Warm dry skin and slow pulse",
+              "Local swelling only",
+              "Ear pain and dizziness only",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "9.2",
+        questions: [
+          {
+            id: "pfa-b-9.2-1",
+            question: "What is a key first aid action for suspected anaphylaxis?",
+            options: [
+              "Call 999/112",
+              "Give food and drink",
+              "Wait to see if symptoms settle fully",
+              "Encourage walking",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-9.2-2",
+            question: "First aid for anaphylaxis may include:",
+            options: [
+              "Assisting the casualty to use their adrenaline auto-injector",
+              "Giving aspirin",
+              "Applying a sling",
+              "Giving milk",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-9.2-3",
+            question: "Which is included in first aid for anaphylaxis?",
+            options: [
+              "Correct casualty positioning",
+              "Tight bandaging of both legs",
+              "Delaying emergency help",
+              "Cooling the casualty with ice only",
+            ],
+            correctAnswer: 0,
+          },
+          {
+            id: "pfa-b-9.2-4",
+            question: "If the casualty becomes unresponsive and is not breathing normally, the first aider should:",
+            options: [
+              "Begin resuscitation as required",
+              "Wait for the auto-injector to work",
+              "Sit them upright unsupported",
+              "Give a drink",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+      {
+        ac: "9.3",
+        questions: [
+          {
+            id: "pfa-b-9.3-1",
+            question: "For assessment, the adrenaline auto-injector demonstration must use:",
+            options: [
+              "A live auto-injector",
+              "A training device",
+              "A syringe and water",
+              "A pen torch",
+            ],
+            correctAnswer: 1,
+          },
+          {
+            id: "pfa-b-9.3-2",
+            question: "Why should a live auto-injector not be used for demonstration?",
+            options: [
+              "The assessment requires a training device only",
+              "Training devices are stronger",
+              "Live devices do not contain adrenaline",
+              "Live devices cannot be held safely",
+            ],
+            correctAnswer: 0,
+          },
+        ],
+      },
+    ],
   },
 };
