@@ -170,8 +170,26 @@ export default function HomeScreen() {
     return SUBJECTS.filter(
       (s) =>
         s.name.toLowerCase().includes(q) ||
-        s.topics.some((t) => t.title.toLowerCase().includes(q))
+        s.topics.some(
+          (t) =>
+            t.title.toLowerCase().includes(q) ||
+            t.id.toLowerCase().includes(q)
+        )
     );
+  }, [searchQuery]);
+
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    const q = searchQuery.toLowerCase().trim();
+    const results: { subject: Subject; topic: typeof SUBJECTS[0]["topics"][0] }[] = [];
+    for (const s of SUBJECTS) {
+      for (const t of s.topics) {
+        if (t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)) {
+          results.push({ subject: s, topic: t });
+        }
+      }
+    }
+    return results;
   }, [searchQuery]);
 
   const headerOpacity = useSharedValue(0);
@@ -368,6 +386,54 @@ export default function HomeScreen() {
           )}
         </View>
 
+        {searchResults.length > 0 && (
+          <View style={styles.searchResultsSection}>
+            <Text
+              style={[
+                styles.searchResultsLabel,
+                { color: colors.textSecondary, fontFamily: "Outfit_500Medium" },
+              ]}
+            >
+              Matching Qualifications
+            </Text>
+            {searchResults.map(({ subject, topic }) => (
+              <TouchableOpacity
+                key={`${subject.id}-${topic.id}`}
+                style={[
+                  styles.searchResultRow,
+                  {
+                    backgroundColor: isDark ? colors.card : "#FFFFFF",
+                    borderColor: isDark ? colors.border : "#E8EDF5",
+                  },
+                ]}
+                activeOpacity={0.7}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  router.push(`/practice/${subject.id}/${topic.id}`);
+                }}
+              >
+                <View style={[styles.searchResultIcon, { backgroundColor: `${subject.color}22` }]}>
+                  <Ionicons name={topic.icon as any} size={18} color={subject.color} />
+                </View>
+                <View style={styles.searchResultText}>
+                  <Text
+                    style={[styles.searchResultTitle, { color: colors.text, fontFamily: "Outfit_500Medium" }]}
+                    numberOfLines={2}
+                  >
+                    {topic.title}
+                  </Text>
+                  <Text
+                    style={[styles.searchResultSub, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
+                  >
+                    {subject.name} · {topic.questionCount} questions
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+
         <View style={styles.sectionHeader}>
           <Text
             style={[
@@ -475,6 +541,39 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     height: "100%",
+  },
+  searchResultsSection: {
+    marginBottom: 20,
+    gap: 8,
+  },
+  searchResultsLabel: {
+    fontSize: 13,
+    marginBottom: 4,
+  },
+  searchResultRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 14,
+    borderRadius: 14,
+    borderWidth: 1,
+    gap: 12,
+  },
+  searchResultIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  searchResultText: {
+    flex: 1,
+  },
+  searchResultTitle: {
+    fontSize: 14,
+    marginBottom: 2,
+  },
+  searchResultSub: {
+    fontSize: 12,
   },
   sectionHeader: {
     flexDirection: "row",
