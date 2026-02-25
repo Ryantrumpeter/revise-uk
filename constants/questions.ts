@@ -7719,44 +7719,6 @@ export const QUESTION_BANK: QuestionBank = {
           },
         ],
       },
-      {
-        ac: "9.3",
-        questions: [
-          {
-            id: "pfa-b-9.3-1",
-            question: "For assessment, the adrenaline auto-injector demonstration must use:",
-            options: [
-              "A live auto-injector",
-              "A training device",
-              "A syringe and water",
-              "A pen torch",
-            ],
-            correctAnswer: 1,
-          },
-          {
-            id: "pfa-b-9.3-2",
-            question: "Why should a live auto-injector not be used for demonstration?",
-            options: [
-              "The assessment requires a training device only",
-              "Training devices are stronger",
-              "Live devices do not contain adrenaline",
-              "Live devices cannot be held safely",
-            ],
-            correctAnswer: 0,
-          },
-          {
-            id: "pfa-b-9.3-3",
-            question: "Which statement is correct for this criterion?",
-            options: [
-              "The learner must demonstrate with a training device, not a live auto-injector",
-              "Verbal description only is always enough",
-              "A live device may be used on another learner",
-              "The learner must self-inject",
-            ],
-            correctAnswer: 0,
-          },
-        ],
-      },
     ],
   },
 };
