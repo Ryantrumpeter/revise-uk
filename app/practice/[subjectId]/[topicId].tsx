@@ -58,19 +58,15 @@ export default function PracticeScreen() {
     return correct;
   }, [showSummary, selectedAnswers, questions]);
 
-  const incorrectAnswers = useMemo(() => {
+  const allResults = useMemo(() => {
     if (!showSummary) return [];
-    return Object.entries(selectedAnswers)
-      .filter(([qIdx, aIdx]) => questions[Number(qIdx)]?.correctAnswer !== aIdx)
-      .map(([qIdx, aIdx]) => {
-        const q = questions[Number(qIdx)];
-        return {
-          questionText: q.question,
-          selectedAnswer: aIdx,
-          correctAnswer: q.correctAnswer,
-          options: q.options,
-        };
-      });
+    return questions.map((q, idx) => ({
+      questionText: q.question,
+      selectedAnswer: selectedAnswers[idx],
+      correctAnswer: q.correctAnswer,
+      options: q.options,
+      isCorrect: selectedAnswers[idx] === q.correctAnswer,
+    }));
   }, [showSummary, selectedAnswers, questions]);
 
   const handleSelectAnswer = useCallback(
@@ -244,72 +240,106 @@ export default function PracticeScreen() {
             </Text>
           </View>
 
-          {incorrectAnswers.length > 0 && (
-            <View style={styles.incorrectSection}>
-              <Text
-                style={[styles.incorrectTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}
-              >
-                Review Incorrect Answers
-              </Text>
-              <Text
-                style={[styles.incorrectSubtitle, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
-              >
-                {incorrectAnswers.length} question{incorrectAnswers.length !== 1 ? "s" : ""} to review
-              </Text>
+          <View style={styles.reviewSection}>
+            <Text
+              style={[styles.reviewSectionTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}
+            >
+              Review All Answers
+            </Text>
 
-              {incorrectAnswers.map((answer, idx) => (
-                <View
-                  key={idx}
-                  style={[
-                    styles.reviewCard,
-                    {
-                      backgroundColor: isDark ? colors.card : "#FFFFFF",
-                      borderColor: isDark ? colors.border : "#E8EDF5",
-                    },
-                  ]}
-                >
+            {allResults.map((answer, idx) => (
+              <View
+                key={idx}
+                style={[
+                  styles.reviewCard,
+                  {
+                    backgroundColor: isDark ? colors.card : "#FFFFFF",
+                    borderColor: answer.isCorrect
+                      ? isDark ? "#1A3D2A" : "#C8F0DA"
+                      : isDark ? "#3D1A1A" : "#F5D0D0",
+                    borderLeftWidth: 3,
+                    borderLeftColor: answer.isCorrect ? "#2CB67D" : "#E54D4D",
+                  },
+                ]}
+              >
+                <View style={styles.reviewCardHeader}>
                   <Text
-                    style={[styles.reviewQuestion, { color: colors.text, fontFamily: "Outfit_500Medium" }]}
+                    style={[styles.reviewQuestionNum, { color: colors.textSecondary, fontFamily: "Outfit_500Medium" }]}
                   >
-                    {answer.questionText}
+                    Question {idx + 1}
                   </Text>
-                  <View style={styles.reviewAnswerRow}>
-                    <View style={[styles.reviewDot, { backgroundColor: "#E54D4D" }]} />
-                    <Text style={[styles.reviewLabel, { color: "#E54D4D", fontFamily: "Outfit_500Medium" }]}>
-                      Your answer:
+                  <View style={[
+                    styles.resultBadge,
+                    { backgroundColor: answer.isCorrect ? "#2CB67D20" : "#E54D4D20" },
+                  ]}>
+                    <Ionicons
+                      name={answer.isCorrect ? "checkmark-circle" : "close-circle"}
+                      size={14}
+                      color={answer.isCorrect ? "#2CB67D" : "#E54D4D"}
+                    />
+                    <Text
+                      style={[
+                        styles.resultBadgeText,
+                        {
+                          color: answer.isCorrect ? "#2CB67D" : "#E54D4D",
+                          fontFamily: "Outfit_600SemiBold",
+                        },
+                      ]}
+                    >
+                      {answer.isCorrect ? "Correct" : "Incorrect"}
                     </Text>
                   </View>
-                  <Text
-                    style={[styles.reviewAnswerText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
-                  >
-                    {answer.options[answer.selectedAnswer]}
-                  </Text>
-                  <View style={styles.reviewAnswerRow}>
-                    <View style={[styles.reviewDot, { backgroundColor: "#2CB67D" }]} />
-                    <Text style={[styles.reviewLabel, { color: "#2CB67D", fontFamily: "Outfit_500Medium" }]}>
-                      Correct answer:
-                    </Text>
-                  </View>
-                  <Text
-                    style={[styles.reviewAnswerText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
-                  >
-                    {answer.options[answer.correctAnswer]}
-                  </Text>
                 </View>
-              ))}
-            </View>
-          )}
 
-          {incorrectAnswers.length === 0 && (
-            <View style={styles.perfectSection}>
-              <Ionicons name="trophy" size={40} color={colors.accent} />
-              <Text
-                style={[styles.perfectText, { color: colors.textSecondary, fontFamily: "Outfit_500Medium" }]}
-              >
-                Perfect score! You answered every question correctly.
-              </Text>
-            </View>
-          )}
+                <Text
+                  style={[styles.reviewQuestion, { color: colors.text, fontFamily: "Outfit_500Medium" }]}
+                >
+                  {answer.questionText}
+                </Text>
+
+                {answer.isCorrect ? (
+                  <>
+                    <View style={styles.reviewAnswerRow}>
+                      <View style={[styles.reviewDot, { backgroundColor: "#2CB67D" }]} />
+                      <Text style={[styles.reviewLabel, { color: "#2CB67D", fontFamily: "Outfit_500Medium" }]}>
+                        Your answer:
+                      </Text>
+                    </View>
+                    <Text
+                      style={[styles.reviewAnswerText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
+                    >
+                      {answer.options[answer.selectedAnswer]}
+                    </Text>
+                  </>
+                ) : (
+                  <>
+                    <View style={styles.reviewAnswerRow}>
+                      <View style={[styles.reviewDot, { backgroundColor: "#E54D4D" }]} />
+                      <Text style={[styles.reviewLabel, { color: "#E54D4D", fontFamily: "Outfit_500Medium" }]}>
+                        Your answer:
+                      </Text>
+                    </View>
+                    <Text
+                      style={[styles.reviewAnswerText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
+                    >
+                      {answer.options[answer.selectedAnswer]}
+                    </Text>
+                    <View style={styles.reviewAnswerRow}>
+                      <View style={[styles.reviewDot, { backgroundColor: "#2CB67D" }]} />
+                      <Text style={[styles.reviewLabel, { color: "#2CB67D", fontFamily: "Outfit_500Medium" }]}>
+                        Correct answer:
+                      </Text>
+                    </View>
+                    <Text
+                      style={[styles.reviewAnswerText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
+                    >
+                      {answer.options[answer.correctAnswer]}
+                    </Text>
+                  </>
+                )}
+              </View>
+            ))}
+          </View>
 
           <View style={styles.summaryActions}>
             <TouchableOpacity
@@ -772,9 +802,24 @@ const styles = StyleSheet.create({
   scorePercent: { fontSize: 36 },
   summaryTitle: { fontSize: 26, letterSpacing: -0.5, marginBottom: 4 },
   summarySubtitle: { fontSize: 15 },
-  incorrectSection: { marginBottom: 24 },
-  incorrectTitle: { fontSize: 18, marginBottom: 4 },
-  incorrectSubtitle: { fontSize: 13, marginBottom: 16 },
+  reviewSection: { marginBottom: 24 },
+  reviewSectionTitle: { fontSize: 18, marginBottom: 16 },
+  reviewCardHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+  reviewQuestionNum: { fontSize: 12 },
+  resultBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  resultBadgeText: { fontSize: 12 },
   reviewCard: {
     padding: 16,
     borderRadius: 14,
@@ -786,12 +831,6 @@ const styles = StyleSheet.create({
   reviewDot: { width: 8, height: 8, borderRadius: 4 },
   reviewLabel: { fontSize: 13 },
   reviewAnswerText: { fontSize: 14, lineHeight: 20, marginBottom: 10, paddingLeft: 16 },
-  perfectSection: {
-    alignItems: "center",
-    gap: 12,
-    paddingVertical: 32,
-  },
-  perfectText: { fontSize: 15, textAlign: "center", lineHeight: 22 },
   summaryActions: { gap: 12, marginTop: 8 },
   adWrapper: {
     position: "absolute",
