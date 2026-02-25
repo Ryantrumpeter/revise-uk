@@ -38,7 +38,7 @@ interface RecentScore {
 function ScoreBadge({ percentage, isDark }: { percentage: number; isDark: boolean }) {
   const colors = Colors[isDark ? "dark" : "light"];
   const isPerfect = percentage === 100;
-  const badgeColor = isPerfect ? "#2CB67D" : colors.accent;
+  const badgeColor = isPerfect ? colors.accent : "#2CB67D";
   const size = 36;
 
   return (
@@ -50,7 +50,7 @@ function ScoreBadge({ percentage, isDark }: { percentage: number; isDark: boolea
       borderColor: badgeColor,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: isPerfect ? `${badgeColor}15` : "transparent",
+      backgroundColor: isPerfect ? `${badgeColor}20` : "transparent",
     }}>
       <Text style={{
         fontSize: 11,

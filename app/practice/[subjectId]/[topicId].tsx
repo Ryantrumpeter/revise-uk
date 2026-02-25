@@ -313,15 +313,15 @@ export default function PracticeScreen() {
                     height: 36,
                     borderRadius: 18,
                     borderWidth: 2.5,
-                    borderColor: bankScoreMap[i] === 100 ? "#2CB67D" : colors.accent,
+                    borderColor: bankScoreMap[i] === 100 ? colors.accent : "#2CB67D",
                     alignItems: "center",
                     justifyContent: "center",
-                    backgroundColor: bankScoreMap[i] === 100 ? "#2CB67D15" : "transparent",
+                    backgroundColor: bankScoreMap[i] === 100 ? `${colors.accent}20` : "transparent",
                   }}>
                     <Text style={{
                       fontSize: 11,
                       fontFamily: "Outfit_700Bold",
-                      color: bankScoreMap[i] === 100 ? "#2CB67D" : colors.accent,
+                      color: bankScoreMap[i] === 100 ? colors.accent : "#2CB67D",
                     }}>
                       {bankScoreMap[i]}%
                     </Text>
