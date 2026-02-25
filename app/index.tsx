@@ -1,10 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
   ScrollView,
+  TextInput,
   useColorScheme,
   Platform,
   Dimensions,
@@ -160,6 +161,18 @@ export default function HomeScreen() {
     queryFn: getQueryFn({ on401: "returnNull" }),
     staleTime: 30000,
   });
+
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredSubjects = useMemo(() => {
+    if (!searchQuery.trim()) return SUBJECTS;
+    const q = searchQuery.toLowerCase().trim();
+    return SUBJECTS.filter(
+      (s) =>
+        s.name.toLowerCase().includes(q) ||
+        s.topics.some((t) => t.title.toLowerCase().includes(q))
+    );
+  }, [searchQuery]);
 
   const headerOpacity = useSharedValue(0);
   const headerTranslateY = useSharedValue(-16);
@@ -326,6 +339,35 @@ export default function HomeScreen() {
           </View>
         </Animated.View>
 
+        <View
+          style={[
+            styles.searchBar,
+            {
+              backgroundColor: isDark ? colors.card : "#F0F4FA",
+              borderColor: isDark ? colors.border : "#E0E8F0",
+            },
+          ]}
+        >
+          <Ionicons name="search" size={18} color={colors.textSecondary} />
+          <TextInput
+            style={[
+              styles.searchInput,
+              { color: colors.text, fontFamily: "Outfit_400Regular" },
+            ]}
+            placeholder="Search qualifications..."
+            placeholderTextColor={colors.textSecondary}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          {searchQuery.length > 0 && (
+            <TouchableOpacity onPress={() => setSearchQuery("")}>
+              <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
+            </TouchableOpacity>
+          )}
+        </View>
+
         <View style={styles.sectionHeader}>
           <Text
             style={[
@@ -338,7 +380,7 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.subjectsGrid}>
-          {SUBJECTS.map((subject, index) => (
+          {filteredSubjects.map((subject, index) => (
             <SubjectCard
               key={subject.id}
               subject={subject}
@@ -419,6 +461,21 @@ const styles = StyleSheet.create({
   streakStatNum: { fontSize: 18 },
   streakStatLabel: { fontSize: 11, marginTop: 1 },
   streakDivider: { width: 1, height: 28 },
+  searchBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    paddingHorizontal: 14,
+    height: 46,
+    borderRadius: 14,
+    borderWidth: 1,
+    marginBottom: 24,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 15,
+    height: "100%",
+  },
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
