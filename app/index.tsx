@@ -224,7 +224,7 @@ export default function HomeScreen() {
                   { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
                 ]}
               >
-                Exam Practice for your Chosen Career, Course or Qualification
+                Exam Practice for your Chosen Career
               </Text>
             </View>
           </View>
