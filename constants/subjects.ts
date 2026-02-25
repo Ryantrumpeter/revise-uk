@@ -45,7 +45,6 @@ export const SUBJECTS: Subject[] = [
     lightColor: "#E6FAF4",
     description: "",
     topics: [
-      { id: "activity", title: "Level 3 Award in Activity First Aid", questionCount: 0, icon: "bicycle-outline" },
       { id: "efaw", title: "Level 3 Award in Emergency First Aid at Work (EFAW)", questionCount: 0, icon: "flash-outline" },
       { id: "epfa", title: "Level 3 Award in Emergency Paediatric First Aid (EPFA)", questionCount: 0, icon: "alert-circle-outline" },
       { id: "faw", title: "Level 3 Award in First Aid at Work (FAW)", questionCount: 0, icon: "medkit-outline" },
