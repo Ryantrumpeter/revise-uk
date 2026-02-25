@@ -45,10 +45,16 @@ export function getQuestionsPerBank(subjectId: string, topicId: string): number 
   const data = QUESTION_BANK[subjectId]?.[topicId];
   if (!data || data.length === 0) return 0;
   if (isACGrouped(data)) {
+    const meta = TOPIC_META[`${subjectId}:${topicId}`];
+    if (meta?.questionsPerBank) return meta.questionsPerBank;
     return data.length;
   }
   return (data as Question[]).length;
 }
+
+const TOPIC_META: Record<string, { questionsPerBank?: number }> = {
+  "first_aid:pfa": { questionsPerBank: 40 },
+};
 
 export function getShuffledQuestions(subjectId: string, topicId: string, bankIndex?: number): Question[] {
   const data = QUESTION_BANK[subjectId]?.[topicId];
@@ -65,7 +71,13 @@ export function getShuffledQuestions(subjectId: string, topicId: string, bankInd
         selected.push({ ...group.questions[randomIndex], options: [...group.questions[randomIndex].options] });
       }
     }
-    return shuffleArray(selected);
+    const meta = TOPIC_META[`${subjectId}:${topicId}`];
+    const maxQ = meta?.questionsPerBank;
+    const shuffled = shuffleArray(selected);
+    if (maxQ && shuffled.length > maxQ) {
+      return shuffled.slice(0, maxQ);
+    }
+    return shuffled;
   }
 
   return shuffleArray((data as Question[]).map((q) => ({
