@@ -401,33 +401,11 @@ export default function PracticeScreen() {
             <Ionicons name="close" size={20} color={colors.text} />
           </TouchableOpacity>
 
-          <View style={styles.topBarRight}>
-            <TouchableOpacity
-              style={[
-                styles.flagBtn,
-                {
-                  backgroundColor: isCurrentFlagged
-                    ? isDark ? "#3D2E1A" : "#FFF3E0"
-                    : isDark ? colors.card : "#F0F4FA",
-                  borderColor: isCurrentFlagged ? "#F5A623" : "transparent",
-                  borderWidth: isCurrentFlagged ? 1 : 0,
-                },
-              ]}
-              onPress={handleToggleFlag}
-              activeOpacity={0.7}
-            >
-              <Ionicons
-                name={isCurrentFlagged ? "flag" : "flag-outline"}
-                size={18}
-                color={isCurrentFlagged ? "#F5A623" : colors.textSecondary}
-              />
-            </TouchableOpacity>
-            <Text
-              style={[styles.progressText, { color: colors.textSecondary, fontFamily: "Outfit_500Medium" }]}
-            >
-              {currentIndex + 1} / {questions.length}
-            </Text>
-          </View>
+          <Text
+            style={[styles.progressText, { color: colors.textSecondary, fontFamily: "Outfit_500Medium" }]}
+          >
+            {currentIndex + 1} / {questions.length}
+          </Text>
         </View>
 
         <View style={styles.progressBarContainer}>
@@ -464,26 +442,47 @@ export default function PracticeScreen() {
         </View>
 
         <View style={styles.questionSection}>
-          <View style={styles.questionLabelRow}>
-            <Text
-              style={[styles.questionLabel, { color: subjectColor, fontFamily: "Outfit_600SemiBold" }]}
-            >
-              Question {currentIndex + 1}
-            </Text>
-            {isCurrentFlagged && (
-              <View style={styles.flaggedBadge}>
-                <Ionicons name="flag" size={12} color="#F5A623" />
-                <Text style={[styles.flaggedBadgeText, { fontFamily: "Outfit_500Medium" }]}>
-                  Flagged
-                </Text>
-              </View>
-            )}
-          </View>
+          <Text
+            style={[styles.questionLabel, { color: subjectColor, fontFamily: "Outfit_600SemiBold" }]}
+          >
+            Question {currentIndex + 1}
+          </Text>
           <Text
             style={[styles.questionText, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}
           >
             {currentQuestion.question}
           </Text>
+
+          <TouchableOpacity
+            style={[
+              styles.flagRow,
+              {
+                backgroundColor: isCurrentFlagged
+                  ? isDark ? "#3D2E1A" : "#FFF3E0"
+                  : isDark ? colors.card : "#F0F4FA",
+                borderColor: isCurrentFlagged ? "#F5A623" : isDark ? colors.border : "#E0E8F0",
+              },
+            ]}
+            onPress={handleToggleFlag}
+            activeOpacity={0.7}
+          >
+            <Ionicons
+              name={isCurrentFlagged ? "flag" : "flag-outline"}
+              size={16}
+              color={isCurrentFlagged ? "#F5A623" : colors.textSecondary}
+            />
+            <Text
+              style={[
+                styles.flagRowText,
+                {
+                  color: isCurrentFlagged ? "#F5A623" : colors.textSecondary,
+                  fontFamily: "Outfit_500Medium",
+                },
+              ]}
+            >
+              {isCurrentFlagged ? "Flagged for review" : "Flag this question"}
+            </Text>
+          </TouchableOpacity>
         </View>
 
         <View style={styles.optionsContainer}>
@@ -655,18 +654,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginBottom: 16,
   },
-  topBarRight: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-  },
-  flagBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    alignItems: "center",
-    justifyContent: "center",
-  },
   navBtn: {
     width: 44,
     height: 44,
@@ -697,23 +684,18 @@ const styles = StyleSheet.create({
   },
   statusText: { fontSize: 12 },
   questionSection: { marginBottom: 28 },
-  questionLabelRow: {
+  questionLabel: { fontSize: 13, textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 },
+  flagRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
-    marginBottom: 8,
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    marginTop: 16,
   },
-  questionLabel: { fontSize: 13, textTransform: "uppercase", letterSpacing: 1 },
-  flaggedBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    backgroundColor: "#FFF3E020",
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-  },
-  flaggedBadgeText: { fontSize: 11, color: "#F5A623" },
+  flagRowText: { fontSize: 13 },
   questionText: { fontSize: 20, lineHeight: 30, letterSpacing: -0.3 },
   optionsContainer: { gap: 12 },
   optionBtn: {
