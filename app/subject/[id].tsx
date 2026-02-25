@@ -22,6 +22,46 @@ import { Colors } from "@/constants/colors";
 import { SUBJECTS } from "@/constants/subjects";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
+import { useQuery } from "@tanstack/react-query";
+import { getQueryFn } from "@/lib/query-client";
+
+interface RecentScore {
+  subject_id: string;
+  topic_id: string;
+  bank_index: number | null;
+  score: number;
+  total: number;
+  percentage: number;
+  completed_at: string;
+}
+
+function ScoreBadge({ percentage, isDark }: { percentage: number; isDark: boolean }) {
+  const colors = Colors[isDark ? "dark" : "light"];
+  const isPerfect = percentage === 100;
+  const badgeColor = isPerfect ? "#2CB67D" : colors.accent;
+  const size = 36;
+
+  return (
+    <View style={{
+      width: size,
+      height: size,
+      borderRadius: size / 2,
+      borderWidth: 2.5,
+      borderColor: badgeColor,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: isPerfect ? `${badgeColor}15` : "transparent",
+    }}>
+      <Text style={{
+        fontSize: 11,
+        fontFamily: "Outfit_700Bold",
+        color: badgeColor,
+      }}>
+        {percentage}%
+      </Text>
+    </View>
+  );
+}
 
 function TopicRow({
   title,
@@ -32,6 +72,7 @@ function TopicRow({
   subjectId,
   topicId,
   icon,
+  recentPercentage,
 }: {
   title: string;
   questionCount: number;
@@ -41,6 +82,7 @@ function TopicRow({
   subjectId: string;
   topicId: string;
   icon: string;
+  recentPercentage: number | null;
 }) {
   const opacity = useSharedValue(0);
   const translateX = useSharedValue(-16);
@@ -102,6 +144,9 @@ function TopicRow({
             {questionCount} questions
           </Text>
         </View>
+        {recentPercentage !== null && (
+          <ScoreBadge percentage={recentPercentage} isDark={isDark} />
+        )}
         <Ionicons
           name="chevron-forward"
           size={16}
@@ -120,6 +165,30 @@ export default function SubjectScreen() {
   const insets = useSafeAreaInsets();
 
   const subject = SUBJECTS.find((s) => s.id === id);
+
+  const { data: scores } = useQuery<RecentScore[]>({
+    queryKey: ["/api/scores"],
+    queryFn: getQueryFn({ on401: "returnNull" }),
+    staleTime: 10000,
+  });
+
+  const topicScoreMap = React.useMemo(() => {
+    const map: Record<string, { pct: number; date: string }> = {};
+    if (!scores || !id) return {} as Record<string, number>;
+    for (const s of scores) {
+      if (s.subject_id !== id) continue;
+      const key = s.topic_id;
+      const pct = Number(s.percentage);
+      if (!map[key] || new Date(s.completed_at) > new Date(map[key].date)) {
+        map[key] = { pct, date: s.completed_at };
+      }
+    }
+    const result: Record<string, number> = {};
+    for (const [k, v] of Object.entries(map)) {
+      result[k] = v.pct;
+    }
+    return result;
+  }, [scores, id]);
 
   const headerOpacity = useSharedValue(0);
   const headerTranslateY = useSharedValue(-12);
@@ -302,6 +371,7 @@ export default function SubjectScreen() {
                 subjectId={subject.id}
                 topicId={topic.id}
                 icon={topic.icon}
+                recentPercentage={topicScoreMap[topic.id] ?? null}
               />
             ))}
           </View>

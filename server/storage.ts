@@ -148,4 +148,28 @@ export async function getUserStats(userId: number): Promise<UserStats> {
   return { currentStreak, totalQuestions, accuracy };
 }
 
+export interface RecentScore {
+  subject_id: string;
+  topic_id: string;
+  bank_index: number | null;
+  score: number;
+  total: number;
+  percentage: number;
+  completed_at: string;
+}
+
+export async function getRecentScores(userId: number): Promise<RecentScore[]> {
+  const result = await pool.query(
+    `SELECT DISTINCT ON (subject_id, topic_id, bank_index)
+       subject_id, topic_id, bank_index, score, total,
+       ROUND((score::numeric / total) * 100) AS percentage,
+       completed_at
+     FROM exam_results
+     WHERE user_id = $1
+     ORDER BY subject_id, topic_id, bank_index, completed_at DESC`,
+    [userId]
+  );
+  return result.rows;
+}
+
 export { pool };

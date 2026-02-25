@@ -7,6 +7,7 @@ import {
   verifyPassword,
   saveExamResult,
   getUserStats,
+  getRecentScores,
 } from "./storage";
 
 declare module "express-session" {
@@ -147,6 +148,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (err) {
       console.error("Stats error:", err);
       return res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
+  app.get("/api/scores", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const scores = await getRecentScores(req.session.userId);
+      return res.json(scores);
+    } catch (err) {
+      console.error("Scores error:", err);
+      return res.status(500).json({ message: "Failed to fetch scores" });
     }
   });
 

@@ -17,8 +17,18 @@ import { SUBJECTS } from "@/constants/subjects";
 import { getShuffledQuestions, getQuestionBankCount, getQuestionsPerBank } from "@/constants/questions";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
-import { apiRequest } from "@/lib/query-client";
-import { queryClient } from "@/lib/query-client";
+import { apiRequest, queryClient, getQueryFn } from "@/lib/query-client";
+import { useQuery } from "@tanstack/react-query";
+
+interface RecentScore {
+  subject_id: string;
+  topic_id: string;
+  bank_index: number | null;
+  score: number;
+  total: number;
+  percentage: number;
+  completed_at: string;
+}
 
 export default function PracticeScreen() {
   const { subjectId, topicId } = useLocalSearchParams<{
@@ -43,6 +53,23 @@ export default function PracticeScreen() {
     () => getQuestionsPerBank(subjectId!, topicId!),
     [subjectId, topicId]
   );
+
+  const { data: allScores } = useQuery<RecentScore[]>({
+    queryKey: ["/api/scores"],
+    queryFn: getQueryFn({ on401: "returnNull" }),
+    staleTime: 10000,
+  });
+
+  const bankScoreMap = useMemo(() => {
+    const map: Record<number, number> = {};
+    if (!allScores || !subjectId || !topicId) return map;
+    for (const s of allScores) {
+      if (s.subject_id === subjectId && s.topic_id === topicId && s.bank_index !== null) {
+        map[s.bank_index] = Number(s.percentage);
+      }
+    }
+    return map;
+  }, [allScores, subjectId, topicId]);
 
   const [selectedBank, setSelectedBank] = useState<number | null>(hasBanks ? null : 0);
 
@@ -107,7 +134,10 @@ export default function PracticeScreen() {
         score,
         total: questions.length,
       })
-        .then(() => queryClient.invalidateQueries({ queryKey: ["/api/stats"] }))
+        .then(() => {
+          queryClient.invalidateQueries({ queryKey: ["/api/stats"] });
+          queryClient.invalidateQueries({ queryKey: ["/api/scores"] });
+        })
         .catch(console.error);
     }
   }, [showSummary, score, questions.length, subjectId, topicId, selectedBank, hasBanks]);
@@ -277,6 +307,26 @@ export default function PracticeScreen() {
                     {questionsPerBank} questions
                   </Text>
                 </View>
+                {bankScoreMap[i] !== undefined && (
+                  <View style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 18,
+                    borderWidth: 2.5,
+                    borderColor: bankScoreMap[i] === 100 ? "#2CB67D" : colors.accent,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: bankScoreMap[i] === 100 ? "#2CB67D15" : "transparent",
+                  }}>
+                    <Text style={{
+                      fontSize: 11,
+                      fontFamily: "Outfit_700Bold",
+                      color: bankScoreMap[i] === 100 ? "#2CB67D" : colors.accent,
+                    }}>
+                      {bankScoreMap[i]}%
+                    </Text>
+                  </View>
+                )}
                 <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
               </TouchableOpacity>
             ))}
