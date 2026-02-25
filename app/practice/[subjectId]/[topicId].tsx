@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useEffect } from "react";
+import React, { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -17,6 +17,8 @@ import { SUBJECTS } from "@/constants/subjects";
 import { getShuffledQuestions, getQuestionBankCount, getQuestionsPerBank } from "@/constants/questions";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
+import { apiRequest } from "@/lib/query-client";
+import { queryClient } from "@/lib/query-client";
 
 export default function PracticeScreen() {
   const { subjectId, topicId } = useLocalSearchParams<{
@@ -93,6 +95,22 @@ export default function PracticeScreen() {
       isCorrect: selectedAnswers[idx] === q.correctAnswer,
     }));
   }, [showSummary, selectedAnswers, questions]);
+
+  const resultSaved = useRef(false);
+  useEffect(() => {
+    if (showSummary && !resultSaved.current && questions.length > 0) {
+      resultSaved.current = true;
+      apiRequest("POST", "/api/results", {
+        subjectId,
+        topicId,
+        bankIndex: hasBanks ? selectedBank : null,
+        score,
+        total: questions.length,
+      })
+        .then(() => queryClient.invalidateQueries({ queryKey: ["/api/stats"] }))
+        .catch(console.error);
+    }
+  }, [showSummary, score, questions.length, subjectId, topicId, selectedBank, hasBanks]);
 
   const handleSelectAnswer = useCallback(
     (optionIndex: number) => {
@@ -175,6 +193,7 @@ export default function PracticeScreen() {
     setFlaggedQuestions(new Set());
     setShowSummary(false);
     setHasShownIntro(false);
+    resultSaved.current = false;
     if (hasBanks) setSelectedBank(null);
   }, [hasBanks]);
 

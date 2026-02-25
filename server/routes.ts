@@ -5,6 +5,8 @@ import {
   getUserByEmail,
   getUserById,
   verifyPassword,
+  saveExamResult,
+  getUserStats,
 } from "./storage";
 
 declare module "express-session" {
@@ -108,6 +110,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (err) {
       console.error("Me error:", err);
       return res.status(500).json({ message: "Server error" });
+    }
+  });
+
+  app.post("/api/results", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const { subjectId, topicId, bankIndex, score, total } = req.body;
+      if (!subjectId || !topicId || score === undefined || !total) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+      const result = await saveExamResult(
+        req.session.userId,
+        subjectId,
+        topicId,
+        bankIndex ?? null,
+        score,
+        total
+      );
+      return res.status(201).json(result);
+    } catch (err) {
+      console.error("Save result error:", err);
+      return res.status(500).json({ message: "Failed to save result" });
+    }
+  });
+
+  app.get("/api/stats", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const stats = await getUserStats(req.session.userId);
+      return res.json(stats);
+    } catch (err) {
+      console.error("Stats error:", err);
+      return res.status(500).json({ message: "Failed to fetch stats" });
     }
   });
 

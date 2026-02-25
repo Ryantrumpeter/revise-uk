@@ -24,6 +24,8 @@ import { Colors } from "@/constants/colors";
 import { SUBJECTS, type Subject } from "@/constants/subjects";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
+import { useQuery } from "@tanstack/react-query";
+import { getQueryFn } from "@/lib/query-client";
 
 const { width } = Dimensions.get("window");
 const CARD_WIDTH = (width - 48 - 12) / 2;
@@ -141,11 +143,23 @@ function SubjectCard({
   );
 }
 
+interface UserStats {
+  currentStreak: number;
+  totalQuestions: number;
+  accuracy: number;
+}
+
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const colors = Colors[isDark ? "dark" : "light"];
+
+  const { data: stats } = useQuery<UserStats>({
+    queryKey: ["/api/stats"],
+    queryFn: getQueryFn({ on401: "returnNull" }),
+    staleTime: 30000,
+  });
 
   const headerOpacity = useSharedValue(0);
   const headerTranslateY = useSharedValue(-16);
@@ -262,7 +276,7 @@ export default function HomeScreen() {
                   { color: colors.text, fontFamily: "Outfit_700Bold" },
                 ]}
               >
-                7 days
+                {stats?.currentStreak ?? 0} day{(stats?.currentStreak ?? 0) !== 1 ? "s" : ""}
               </Text>
             </View>
           </View>
@@ -274,7 +288,7 @@ export default function HomeScreen() {
                   { color: colors.text, fontFamily: "Outfit_700Bold" },
                 ]}
               >
-                124
+                {stats?.totalQuestions ?? 0}
               </Text>
               <Text
                 style={[
@@ -298,7 +312,7 @@ export default function HomeScreen() {
                   { color: colors.text, fontFamily: "Outfit_700Bold" },
                 ]}
               >
-                82%
+                {stats?.accuracy ?? 0}%
               </Text>
               <Text
                 style={[

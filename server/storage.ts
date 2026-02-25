@@ -52,4 +52,100 @@ export async function verifyPassword(
   return bcrypt.compare(plaintext, hash);
 }
 
+export interface ExamResult {
+  id: number;
+  user_id: number;
+  subject_id: string;
+  topic_id: string;
+  bank_index: number | null;
+  score: number;
+  total: number;
+  completed_at: Date;
+}
+
+export interface UserStats {
+  currentStreak: number;
+  totalQuestions: number;
+  accuracy: number;
+}
+
+async function initExamResultsTable() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS exam_results (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      subject_id TEXT NOT NULL,
+      topic_id TEXT NOT NULL,
+      bank_index INTEGER,
+      score INTEGER NOT NULL,
+      total INTEGER NOT NULL,
+      completed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+}
+
+initExamResultsTable().catch(console.error);
+
+export async function saveExamResult(
+  userId: number,
+  subjectId: string,
+  topicId: string,
+  bankIndex: number | null,
+  score: number,
+  total: number
+): Promise<ExamResult> {
+  const result = await pool.query(
+    `INSERT INTO exam_results (user_id, subject_id, topic_id, bank_index, score, total)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING *`,
+    [userId, subjectId, topicId, bankIndex, score, total]
+  );
+  return result.rows[0];
+}
+
+export async function getUserStats(userId: number): Promise<UserStats> {
+  const totalsResult = await pool.query(
+    `SELECT COALESCE(SUM(total), 0) AS total_questions, COALESCE(SUM(score), 0) AS total_correct
+     FROM exam_results WHERE user_id = $1`,
+    [userId]
+  );
+  const totalQuestions = parseInt(totalsResult.rows[0].total_questions);
+  const totalCorrect = parseInt(totalsResult.rows[0].total_correct);
+  const accuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+
+  const streakResult = await pool.query(
+    `SELECT DISTINCT DATE(completed_at AT TIME ZONE 'UTC') AS exam_date
+     FROM exam_results WHERE user_id = $1
+     ORDER BY exam_date DESC`,
+    [userId]
+  );
+
+  let currentStreak = 0;
+  if (streakResult.rows.length > 0) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const dates = streakResult.rows.map((r: { exam_date: string }) => {
+      const d = new Date(r.exam_date);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    });
+
+    const todayTime = today.getTime();
+    const dayMs = 86400000;
+
+    if (dates[0] === todayTime || dates[0] === todayTime - dayMs) {
+      currentStreak = 1;
+      for (let i = 1; i < dates.length; i++) {
+        if (dates[i] === dates[i - 1] - dayMs) {
+          currentStreak++;
+        } else {
+          break;
+        }
+      }
+    }
+  }
+
+  return { currentStreak, totalQuestions, accuracy };
+}
+
 export { pool };

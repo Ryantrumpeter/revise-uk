@@ -46,6 +46,8 @@ context/
 
 - Auth flow (welcome, login, register) with PostgreSQL, bcrypt, express-session
 - Home screen with 2-column subject grid (Construction, First Aid)
+- Home screen stats card (streak, questions completed, accuracy) wired to real data via `GET /api/stats`
+- Exam results saved to `exam_results` table on completion via `POST /api/results`
 - Subject detail screens with qualification lists sorted by level then A-Z
 - Practice exam screen with:
   - Multiple choice (1 correct, 3 incorrect answers)
