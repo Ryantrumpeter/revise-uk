@@ -11990,4 +11990,988 @@ export const QUESTION_BANK: QuestionBank = {
         },
     ],
   },
+  "health-safety": {
+    "manual-handling": [
+        {
+          ac: "1",
+          questions: [
+            {
+              id: "mh-1-1",
+              question: "Which injury is commonly linked with poor manual handling?",
+              options: [
+              "Eye strain",
+              "Muscular strain",
+              "Hearing loss",
+              "Toothache",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-1",
+              question: "Poor manual handling is most likely to injure the:",
+              options: [
+              "Back, muscles or joints",
+              "Teeth and gums",
+              "Eyes only",
+              "Ears only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-3-1",
+              question: "Which health issue can develop from repeated poor moving and handling?",
+              options: [
+              "Skin blistering",
+              "Musculoskeletal injury",
+              "Hearing damage",
+              "Eye infection",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-1",
+              question: "Incorrect manual handling may result in:",
+              options: [
+              "Back injury",
+              "Tooth decay",
+              "Colour blindness",
+              "Hearing improvement",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "2",
+          questions: [
+            {
+              id: "mh-1-2",
+              question: "Repeated unsafe lifting is most likely to lead to:",
+              options: [
+              "Musculoskeletal problems",
+              "Skin tanning",
+              "Nosebleeds",
+              "Ear infections",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-2-2",
+              question: "Unsafe lifting over time can contribute to:",
+              options: [
+              "Musculoskeletal disorders",
+              "Hay fever",
+              "Burns",
+              "Short-sightedness",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-3-2",
+              question: "A sudden incorrect lift is most likely to cause:",
+              options: [
+              "A strain or sprain",
+              "Asthma",
+              "Migraine only",
+              "Sunburn",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-4-2",
+              question: "Unsafe repetitive handling can affect the:",
+              options: [
+              "Muscles, joints and spine",
+              "Hair and nails only",
+              "Eyes only",
+              "Teeth only",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "3",
+          questions: [
+            {
+              id: "mh-1-3",
+              question: "What is an employee expected to do before using manual handling equipment?",
+              options: [
+              "Adapt it for the task",
+              "Read and follow the instructions",
+              "Lend it to another worker",
+              "Service it personally",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-3",
+              question: "Which action shows an employee is meeting their duty?",
+              options: [
+              "Ignoring training if the load seems light",
+              "Using equipment correctly",
+              "Repairing damaged kit without authorisation",
+              "Moving every load manually",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-3",
+              question: "Employees should:",
+              options: [
+              "Follow safe systems of work provided",
+              "Create their own lifting rules",
+              "Ignore instructions if experienced",
+              "Repair equipment before reporting defects",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-4-3",
+              question: "An employee using manual handling aids should:",
+              options: [
+              "Use them in line with training and instruction",
+              "Modify them to make the task quicker",
+              "Ignore defects if the job is urgent",
+              "Use them only with written permission every time",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "4",
+          questions: [
+            {
+              id: "mh-1-4",
+              question: "Which duty belongs to the employer?",
+              options: [
+              "Ignore routine lifting activities",
+              "Reduce risk where reasonably practicable",
+              "Leave all decisions to staff",
+              "Ask workers to buy their own equipment",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-4",
+              question: "What should an employer do in relation to manual handling?",
+              options: [
+              "Eliminate all work tasks",
+              "Assess and manage the risks",
+              "Ask staff to set their own rules",
+              "Avoid providing information",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-4",
+              question: "Which is part of an employer\'s duty?",
+              options: [
+              "Leaving staff to guess safe methods",
+              "Providing information, instruction and training",
+              "Removing all supervision",
+              "Avoiding risk assessments",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-4",
+              question: "Which responsibility sits with the employer?",
+              options: [
+              "Asking employees to manage risk alone",
+              "Providing a safer system of work",
+              "Avoiding all guidance",
+              "Leaving equipment untested",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "5",
+          questions: [
+            {
+              id: "mh-1-5",
+              question: "A likely result of non-compliance with manual handling safety rules is:",
+              options: [
+              "Fewer accidents",
+              "Legal action",
+              "Higher productivity automatically",
+              "Less need for supervision",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-5",
+              question: "Not following health and safety requirements may lead to:",
+              options: [
+              "A pay rise",
+              "Increased accidents",
+              "Fewer claims",
+              "Greater job security",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-5",
+              question: "What may happen if manual handling rules are ignored?",
+              options: [
+              "Fewer incidents",
+              "Lost working time through injury",
+              "Lower legal exposure",
+              "Better morale automatically",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-5",
+              question: "A consequence of poor compliance may be:",
+              options: [
+              "Reduced accident levels",
+              "Personal injury claims",
+              "Fewer investigations",
+              "Easier external moderation",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "6",
+          questions: [
+            {
+              id: "mh-1-6",
+              question: "If a business ignores manual handling requirements, it may face:",
+              options: [
+              "Improved reputation",
+              "More workplace injuries",
+              "Reduced sickness absence",
+              "Lower insurance concerns",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-6",
+              question: "Which is a business consequence of poor compliance?",
+              options: [
+              "Lower absence levels",
+              "Damage to reputation",
+              "Less need for training",
+              "Easier supervision",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-6",
+              question: "Failure to meet health and safety requirements can result in:",
+              options: [
+              "Enforcement action",
+              "Easier audits",
+              "Reduced costs only",
+              "Greater flexibility in lifting",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-4-6",
+              question: "Unsafe manual handling practice can lead to:",
+              options: [
+              "Better efficiency only",
+              "Staff absence due to injury",
+              "Less management action",
+              "Lower business disruption",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "7",
+          questions: [
+            {
+              id: "mh-1-7",
+              question: "In manual handling, a hazard is:",
+              options: [
+              "A safe lifting method",
+              "A possible source of harm",
+              "A training certificate",
+              "A team briefing",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-7",
+              question: "Which is the best description of a manual handling hazard?",
+              options: [
+              "A source with potential to cause harm",
+              "A completed assessment form",
+              "A type of PPE",
+              "A lifting plan",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-3-7",
+              question: "Which is an example of a manual handling hazard?",
+              options: [
+              "A slippery floor during a lift",
+              "A signed attendance sheet",
+              "A training room",
+              "A welfare break",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-4-7",
+              question: "In manual handling, which statement best defines hazard?",
+              options: [
+              "Anything with potential to cause harm",
+              "The result of a risk assessment",
+              "A lifting team member",
+              "A safe carrying route",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "8",
+          questions: [
+            {
+              id: "mh-1-8",
+              question: "What does risk mean in manual handling?",
+              options: [
+              "The cost of the task",
+              "The chance that harm may occur",
+              "The shape of the load",
+              "The weight label on a box",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-8",
+              question: "A manual handling risk is best described as:",
+              options: [
+              "A mechanical aid",
+              "The likelihood and severity of harm",
+              "A safe route",
+              "A training session",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-8",
+              question: "Risk in manual handling refers to:",
+              options: [
+              "The shape of a trolley",
+              "The potential for injury from a hazard",
+              "The name of the procedure",
+              "The number of workers present",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-8",
+              question: "Which statement best explains risk?",
+              options: [
+              "It is the equipment chosen",
+              "It is the likelihood of harm occurring",
+              "It is the manual handling policy",
+              "It is the lifting posture itself",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "9",
+          questions: [
+            {
+              id: "mh-1-9",
+              question: "Which factor should be reviewed in a manual handling risk assessment?",
+              options: [
+              "The worker\'s favourite shift",
+              "The load, individual, task and environment",
+              "The company logo",
+              "The age of the building only",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-9",
+              question: "What should be looked at first when assessing a manual handling activity?",
+              options: [
+              "The colour of the load",
+              "The hazards involved in the task",
+              "The worker\'s annual leave",
+              "The time of day only",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-9",
+              question: "A manual handling risk assessment should include the:",
+              options: [
+              "Task, load, individual and environment",
+              "Time sheet, rota and wages",
+              "Weather forecast only",
+              "Brand of packaging",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-4-9",
+              question: "Why should the environment be reviewed during risk assessment?",
+              options: [
+              "It may affect slips, trips and movement space",
+              "It changes the credit value of the unit",
+              "It removes the need for training",
+              "It predicts the learner result",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "10",
+          questions: [
+            {
+              id: "mh-1-10",
+              question: "Before moving a load, the route should be checked mainly to:",
+              options: [
+              "Reduce paperwork",
+              "Identify obstacles and space limits",
+              "Confirm who is on break",
+              "Avoid using equipment",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-10",
+              question: "Why should the individual be considered during risk assessment?",
+              options: [
+              "To measure popularity",
+              "To check capability to perform the task safely",
+              "To count years of service only",
+              "To reduce paperwork",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-10",
+              question: "After identifying hazards, the next step is to:",
+              options: [
+              "Start the lift immediately",
+              "Decide suitable control measures",
+              "Ignore anything minor",
+              "Reassign the task without review",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-10",
+              question: "If conditions change after assessment, the assessor should:",
+              options: [
+              "Leave the paperwork unchanged",
+              "Review and update the assessment",
+              "Cancel all manual handling forever",
+              "Ignore the change if the task is familiar",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "11",
+          questions: [
+            {
+              id: "mh-1-11",
+              question: "What should be considered first in the risk control hierarchy?",
+              options: [
+              "Wearing gloves",
+              "Avoiding the manual handling task where possible",
+              "Working faster",
+              "Asking two people to lift everything",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-11",
+              question: "Which is the strongest control measure?",
+              options: [
+              "Telling staff to be careful",
+              "Avoiding the need for manual handling",
+              "Giving verbal reminders only",
+              "Wearing gloves alone",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-11",
+              question: "Splitting a heavy load into smaller parts is an example of:",
+              options: [
+              "Doing nothing",
+              "Reducing risk",
+              "Increasing effort",
+              "Eliminating all hazards",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-11",
+              question: "Which measure best follows the hierarchy of control?",
+              options: [
+              "Avoid the task where possible",
+              "Lift faster",
+              "Carry heavier loads less often",
+              "Remove supervision",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "12",
+          questions: [
+            {
+              id: "mh-1-12",
+              question: "Providing staff with clear training and instruction is an example of:",
+              options: [
+              "Risk reduction",
+              "Risk removal from the body only",
+              "Avoiding all lifting",
+              "Ignoring the hierarchy",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-2-12",
+              question: "Using a trolley instead of carrying boxes by hand is an example of:",
+              options: [
+              "Increasing the risk",
+              "Applying a control measure",
+              "Ignoring safe systems",
+              "Replacing training",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-12",
+              question: "Which option is weakest if used on its own?",
+              options: [
+              "Mechanising the task",
+              "Changing the layout",
+              "Telling workers to be more careful",
+              "Providing suitable aids",
+              ],
+              correctAnswer: 2,
+            },
+            {
+              id: "mh-4-12",
+              question: "Rearranging a store so loads travel a shorter distance helps to:",
+              options: [
+              "Increase risk exposure",
+              "Reduce manual handling risk",
+              "Remove the need for assessment",
+              "Replace equipment testing",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "13",
+          questions: [
+            {
+              id: "mh-1-13",
+              question: "A safe movement principle is to keep the load:",
+              options: [
+              "Away from the body",
+              "Close to the waist",
+              "Above shoulder level",
+              "Held in one hand",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-13",
+              question: "Before lifting, the handler should:",
+              options: [
+              "Test the load\'s weight and stability",
+              "Pull sharply upward",
+              "Keep feet together",
+              "Twist for momentum",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-3-13",
+              question: "While carrying a load, the heaviest side should ideally be:",
+              options: [
+              "Furthest from the body",
+              "Closest to the body",
+              "Above chest height",
+              "Facing behind the handler",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-13",
+              question: "A key movement principle is to maintain a natural:",
+              options: [
+              "Upright posture",
+              "Bent wrist",
+              "Twisted spine",
+              "Locked knee position",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "14",
+          questions: [
+            {
+              id: "mh-1-14",
+              question: "When changing direction with a load, the handler should:",
+              options: [
+              "Twist through the spine",
+              "Turn using the feet",
+              "Swing the load",
+              "Lean sideways",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-14",
+              question: "A stable lifting stance usually means:",
+              options: [
+              "One foot slightly forward",
+              "Feet crossed",
+              "Standing on tiptoe",
+              "Knees locked back",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-3-14",
+              question: "When lowering a load, the safest method is to:",
+              options: [
+              "Drop it from knee height",
+              "Reverse the lift in a controlled way",
+              "Twist and reach forward",
+              "Let go when it is almost down",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-14",
+              question: "Good control of a load depends heavily on having:",
+              options: [
+              "One hand free",
+              "A secure grip",
+              "Straight arms throughout",
+              "A rapid lifting speed",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "15",
+          questions: [
+            {
+              id: "mh-1-15",
+              question: "Which item is designed for manual handling tasks?",
+              options: [
+              "Fire extinguisher",
+              "Sack truck",
+              "Hard hat",
+              "Ear defenders",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-15",
+              question: "Which is commonly used to move palletised loads?",
+              options: [
+              "Pallet truck",
+              "Fall arrest harness",
+              "Fire blanket",
+              "Safety glasses",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-3-15",
+              question: "Team lifting is most suitable when:",
+              options: [
+              "The load is too awkward for one person",
+              "The load is empty",
+              "The room is quiet",
+              "The route is blocked",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-4-15",
+              question: "Which item is suitable for raising a load vertically?",
+              options: [
+              "Electric hoist",
+              "Wheel chock",
+              "Barrier stand",
+              "Safety helmet",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "16",
+          questions: [
+            {
+              id: "mh-1-16",
+              question: "Which equipment is suitable for lifting or lowering a load mechanically?",
+              options: [
+              "Ladder",
+              "Electric hoist",
+              "High-vis vest",
+              "Safety cone",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-16",
+              question: "Which item is most suitable for moving a load over distance on wheels?",
+              options: [
+              "Wheelbarrow",
+              "Clipboard",
+              "Helmet",
+              "Barrier tape",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-3-16",
+              question: "Which is an example of manual handling equipment?",
+              options: [
+              "Wheelbarrow",
+              "Harness lanyard",
+              "Fire alarm",
+              "Safety sign",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "mh-4-16",
+              question: "Which aid is designed mainly to help transport loads over ground?",
+              options: [
+              "Sack truck",
+              "Ear defenders",
+              "Harness",
+              "Warning triangle",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "17",
+          questions: [
+            {
+              id: "mh-1-17",
+              question: "Manual handling equipment should be:",
+              options: [
+              "Used until it fails",
+              "Inspected and maintained regularly",
+              "Replaced weekly",
+              "Checked only after an incident",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-17",
+              question: "Why are pre-use checks important?",
+              options: [
+              "They replace servicing",
+              "They help spot faults before use",
+              "They raise load limits",
+              "They remove the need for training",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-17",
+              question: "Why should lifting equipment be serviced?",
+              options: [
+              "To increase manual lifting",
+              "To keep it safe and fit for use",
+              "To avoid staff communication",
+              "To remove the need for records",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-17",
+              question: "Formal examination of lifting equipment should be completed by:",
+              options: [
+              "The nearest employee",
+              "A competent person",
+              "Any visitor with experience",
+              "The strongest member of staff",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "18",
+          questions: [
+            {
+              id: "mh-1-18",
+              question: "Who should carry out formal servicing or examination of lifting equipment?",
+              options: [
+              "Any worker on shift",
+              "A competent person",
+              "The nearest visitor",
+              "A learner on day one",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-18",
+              question: "If a handling aid has a damaged wheel, it should be:",
+              options: [
+              "Used carefully for one more shift",
+              "Taken out of use and reported",
+              "Reserved for managers",
+              "Stored and forgotten",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-18",
+              question: "A record of inspection is useful because it shows:",
+              options: [
+              "Which worker is strongest",
+              "That checks and maintenance have been completed",
+              "How quickly the equipment moves",
+              "Which load was heaviest",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-18",
+              question: "Why must defective equipment be removed from use?",
+              options: [
+              "To create storage space",
+              "To prevent unsafe use",
+              "To avoid paperwork",
+              "To reduce training time",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "19",
+          questions: [
+            {
+              id: "mh-1-19",
+              question: "When lifting a load from the floor on your own, where should the heavier side of the load be if possible?",
+              options: [
+              "Furthest from the body",
+              "Closest to the body",
+              "Above shoulder height",
+              "Balanced on one hand",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-19",
+              question: "Before pushing a loaded handling aid, the user should first:",
+              options: [
+              "Travel quickly to save time",
+              "Check the equipment and the route",
+              "Pull it backwards round corners",
+              "Keep hands on the outside edge",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-19",
+              question: "A key rule for team handling is that team members must:",
+              options: [
+              "Move at different speeds",
+              "Communicate clearly throughout the task",
+              "Lift before discussing the route",
+              "Each choose their own method",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-19",
+              question: "Before carrying a load with a turn, the handler should:",
+              options: [
+              "Check the route first",
+              "Twist through the body",
+              "Hold the load away from the waist",
+              "Walk backwards if space is tight",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "20",
+          questions: [
+            {
+              id: "mh-1-20",
+              question: "During a team lift, what should happen before the movement begins?",
+              options: [
+              "Everyone gives instructions at once",
+              "One person is nominated to lead and call instructions",
+              "The strongest person lifts first alone",
+              "The route is ignored if the load is light",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-2-20",
+              question: "When carrying a load and turning, the safest method is to:",
+              options: [
+              "Twist from the waist",
+              "Turn with the feet and whole body",
+              "Swing the load around",
+              "Lean back sharply",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-3-20",
+              question: "When pushing a handling aid, the safest travelling speed is generally:",
+              options: [
+              "Running pace",
+              "Walking pace",
+              "Sprinting pace",
+              "Any speed if the route is clear",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "mh-4-20",
+              question: "If a team lift involves uneven weight, the heavier end should ideally be managed by:",
+              options: [
+              "The least experienced worker",
+              "The stronger team member",
+              "Whoever is nearest the door",
+              "The person walking backwards",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+    ],
+  },
 };

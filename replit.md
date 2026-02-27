@@ -89,6 +89,9 @@ context/
 ### CITB (CSCS Card) Preparation (orange #E67E22)
 - Operatives Test (300 questions, 6 banks of 50, AC-grouped)
 
+### Health and Safety (purple #8B5CF6)
+- Level 2 Manual Handling (80 questions, 4 banks of 20, AC-grouped)
+
 ### First Aid (green #2CB67D)
 - Level 3 Award in Emergency First Aid at Work - EFAW (20 questions)
 - Level 3 Award in Emergency Paediatric First Aid - EPFA (20 questions)

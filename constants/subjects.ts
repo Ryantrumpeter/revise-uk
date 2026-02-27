@@ -42,6 +42,18 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   {
+    id: "health-safety",
+    name: "Health and Safety",
+    icon: "shield-checkmark-outline",
+    iconSet: "ion",
+    color: "#8B5CF6",
+    lightColor: "#F3EEFF",
+    description: "",
+    topics: [
+      { id: "manual-handling", title: "Level 2 Manual Handling", questionCount: 80, icon: "body-outline" },
+    ],
+  },
+  {
     id: "first-aid",
     name: "First Aid",
     icon: "medkit-outline",
