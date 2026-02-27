@@ -28,6 +28,7 @@ app/
     register.tsx                       # Register screen
   subject/
     [id].tsx                           # Subject detail - qualifications list
+  suggest.tsx                          # Suggest a subject form page
   practice/
     [subjectId]/[topicId].tsx          # Exam practice screen
 server/
@@ -59,6 +60,9 @@ context/
   - Summary/review page showing all answers (correct in green, incorrect in red with corrections)
   - Try Again and Back to Qualifications buttons
 - Ad banner placeholder on every screen
+- Ad interstitial after exam submission (5s countdown) before results
+- Audio button (expo-speech) on exam questions — reads question and options aloud in British English
+- "Suggest a Subject" button on home screen → form page with pre-filled name/email, saves to `subject_suggestions` table via `POST /api/suggestions`
 
 ## Exam Rules (apply to all topics)
 

@@ -172,4 +172,43 @@ export async function getRecentScores(userId: number): Promise<RecentScore[]> {
   return result.rows;
 }
 
+async function initSuggestionsTable() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS subject_suggestions (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      suggestion TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+}
+
+initSuggestionsTable().catch(console.error);
+
+export interface SubjectSuggestion {
+  id: number;
+  user_id: number;
+  name: string;
+  email: string;
+  suggestion: string;
+  created_at: Date;
+}
+
+export async function saveSubjectSuggestion(
+  userId: number,
+  name: string,
+  email: string,
+  suggestion: string
+): Promise<SubjectSuggestion> {
+  const result = await pool.query(
+    `INSERT INTO subject_suggestions (user_id, name, email, suggestion)
+     VALUES ($1, $2, $3, $4)
+     RETURNING *`,
+    [userId, name, email, suggestion]
+  );
+  return result.rows[0];
+}
+
 export { pool };

@@ -8,6 +8,7 @@ import {
   saveExamResult,
   getUserStats,
   getRecentScores,
+  saveSubjectSuggestion,
 } from "./storage";
 
 declare module "express-session" {
@@ -161,6 +162,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (err) {
       console.error("Scores error:", err);
       return res.status(500).json({ message: "Failed to fetch scores" });
+    }
+  });
+
+  app.post("/api/suggestions", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const { name, email, suggestion } = req.body;
+      if (!name || !email || !suggestion) {
+        return res.status(400).json({ message: "All fields are required" });
+      }
+      const result = await saveSubjectSuggestion(
+        req.session.userId,
+        name,
+        email,
+        suggestion
+      );
+      return res.status(201).json(result);
+    } catch (err) {
+      console.error("Suggestion error:", err);
+      return res.status(500).json({ message: "Failed to save suggestion" });
     }
   });
 

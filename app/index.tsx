@@ -455,6 +455,35 @@ export default function HomeScreen() {
             />
           ))}
         </View>
+
+        <TouchableOpacity
+          style={[
+            styles.suggestBtn,
+            {
+              backgroundColor: isDark ? colors.card : "#FFFFFF",
+              borderColor: isDark ? colors.border : "#E0E8F0",
+            },
+          ]}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            router.push("/suggest");
+          }}
+          activeOpacity={0.7}
+          testID="suggest-subject-btn"
+        >
+          <View style={[styles.suggestIconWrap, { backgroundColor: "#D4A84318" }]}>
+            <Ionicons name="bulb-outline" size={20} color="#D4A843" />
+          </View>
+          <View style={styles.suggestTextWrap}>
+            <Text style={[styles.suggestTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+              Suggest a Subject
+            </Text>
+            <Text style={[styles.suggestSub, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+              Request a new qualification
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+        </TouchableOpacity>
       </ScrollView>
 
       <View
@@ -582,7 +611,26 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   sectionTitle: { fontSize: 18 },
-  subjectsGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  subjectsGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginBottom: 20 },
+  suggestBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    padding: 16,
+    borderRadius: 16,
+    borderWidth: 1,
+    marginBottom: 24,
+  },
+  suggestIconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  suggestTextWrap: { flex: 1 },
+  suggestTitle: { fontSize: 15, marginBottom: 2 },
+  suggestSub: { fontSize: 12 },
   subjectCard: {
     borderRadius: 16,
     padding: 16,
