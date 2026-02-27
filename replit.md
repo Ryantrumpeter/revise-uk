@@ -65,6 +65,15 @@ context/
 - Audio button (expo-speech) on exam questions — reads question and options aloud in British English
 - "Suggest a Subject" button on home screen → form page with pre-filled name/email, saves to `subject_suggestions` table via `POST /api/suggestions`
 - "Contact Us" button on home screen → contact form page, sends email via Resend to ryantrumpeter@icloud.com via `POST /api/contact`
+- Profile screen accessible via person icon in home header:
+  - Avatar with initials, name, email, member duration
+  - Premium membership status card with upgrade/restore buttons
+  - Stats grid: exams taken, questions, accuracy, best score, streak, membership duration
+  - Recent exam history with scores and color-coded badges
+  - Sign out button
+- Premium screen (`/premium`) with feature list and pricing plans (12-month and 1-month)
+- Premium database fields: `is_premium` (boolean), `premium_expires_at` (timestamptz) on users table
+- API: `GET /api/profile`, `POST /api/premium/activate`, `POST /api/premium/restore`
 
 ## Exam Rules (apply to all topics)
 

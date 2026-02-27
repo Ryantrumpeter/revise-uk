@@ -240,7 +240,7 @@ export default function HomeScreen() {
             <View style={[styles.logoMark, { backgroundColor: colors.accent }]}>
               <Ionicons name="book" size={16} color="#FFFFFF" />
             </View>
-            <View>
+            <View style={{ flex: 1 }}>
               <Text
                 style={[
                   styles.appName,
@@ -258,6 +258,23 @@ export default function HomeScreen() {
                 Exam Practice for your Chosen Career
               </Text>
             </View>
+            <TouchableOpacity
+              style={[
+                styles.profileBtn,
+                {
+                  backgroundColor: isDark ? colors.card : "#FFFFFF",
+                  borderColor: isDark ? colors.border : "#E8EDF5",
+                },
+              ]}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                router.push("/profile");
+              }}
+              activeOpacity={0.7}
+              testID="profile-btn"
+            >
+              <Ionicons name="person-outline" size={18} color={colors.accent} />
+            </TouchableOpacity>
           </View>
         </Animated.View>
 
@@ -557,6 +574,14 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
+  },
+  profileBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
   },
   appName: { fontSize: 26, lineHeight: 30, letterSpacing: -0.5 },
   appTagline: { fontSize: 12, letterSpacing: 0.3, marginTop: 1 },

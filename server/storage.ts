@@ -7,6 +7,8 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  is_premium: boolean;
+  premium_expires_at: Date | null;
   created_at: Date;
 }
 
@@ -21,7 +23,7 @@ export async function createUser(input: CreateUserInput): Promise<User> {
   const result = await pool.query(
     `INSERT INTO users (name, email, password_hash)
      VALUES ($1, $2, $3)
-     RETURNING id, name, email, created_at`,
+     RETURNING id, name, email, is_premium, premium_expires_at, created_at`,
     [input.name, input.email.toLowerCase().trim(), passwordHash]
   );
   return result.rows[0];
@@ -31,7 +33,7 @@ export async function getUserByEmail(
   email: string
 ): Promise<(User & { password_hash: string }) | null> {
   const result = await pool.query(
-    `SELECT id, name, email, password_hash, created_at FROM users WHERE email = $1`,
+    `SELECT id, name, email, password_hash, is_premium, premium_expires_at, created_at FROM users WHERE email = $1`,
     [email.toLowerCase().trim()]
   );
   return result.rows[0] || null;
@@ -39,10 +41,72 @@ export async function getUserByEmail(
 
 export async function getUserById(id: number): Promise<User | null> {
   const result = await pool.query(
-    `SELECT id, name, email, created_at FROM users WHERE id = $1`,
+    `SELECT id, name, email, is_premium, premium_expires_at, created_at FROM users WHERE id = $1`,
     [id]
   );
+  const user = result.rows[0] || null;
+  if (user && user.is_premium && user.premium_expires_at) {
+    if (new Date(user.premium_expires_at) < new Date()) {
+      await pool.query(
+        `UPDATE users SET is_premium = FALSE, premium_expires_at = NULL WHERE id = $1`,
+        [id]
+      );
+      user.is_premium = false;
+      user.premium_expires_at = null;
+    }
+  }
+  return user;
+}
+
+export async function updatePremiumStatus(userId: number, isPremium: boolean, expiresAt: Date | null): Promise<User | null> {
+  const result = await pool.query(
+    `UPDATE users SET is_premium = $2, premium_expires_at = $3 WHERE id = $1
+     RETURNING id, name, email, is_premium, premium_expires_at, created_at`,
+    [userId, isPremium, expiresAt]
+  );
   return result.rows[0] || null;
+}
+
+export interface ProfileData {
+  user: User;
+  stats: UserStats;
+  examsTaken: number;
+  bestScore: number;
+  recentExams: ExamResult[];
+}
+
+export async function getProfileData(userId: number): Promise<ProfileData | null> {
+  const user = await getUserById(userId);
+  if (!user) return null;
+
+  const stats = await getUserStats(userId);
+
+  const countResult = await pool.query(
+    `SELECT COUNT(*) AS count FROM exam_results WHERE user_id = $1`,
+    [userId]
+  );
+  const examsTaken = parseInt(countResult.rows[0].count);
+
+  const bestResult = await pool.query(
+    `SELECT COALESCE(MAX(ROUND((score::numeric / total) * 100)), 0) AS best
+     FROM exam_results WHERE user_id = $1`,
+    [userId]
+  );
+  const bestScore = parseInt(bestResult.rows[0].best) || 0;
+
+  const recentResult = await pool.query(
+    `SELECT * FROM exam_results WHERE user_id = $1
+     ORDER BY completed_at DESC LIMIT 10`,
+    [userId]
+  );
+
+  return {
+    user,
+    stats,
+    examsTaken,
+    bestScore,
+    recentExams: recentResult.rows,
+  };
 }
 
 export async function verifyPassword(
@@ -68,6 +132,15 @@ export interface UserStats {
   totalQuestions: number;
   accuracy: number;
 }
+
+async function initPremiumColumns() {
+  await pool.query(`
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS is_premium BOOLEAN NOT NULL DEFAULT FALSE;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_expires_at TIMESTAMPTZ;
+  `);
+}
+
+initPremiumColumns().catch(console.error);
 
 async function initExamResultsTable() {
   await pool.query(`

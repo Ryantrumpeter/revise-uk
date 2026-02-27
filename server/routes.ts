@@ -10,6 +10,8 @@ import {
   getUserStats,
   getRecentScores,
   saveSubjectSuggestion,
+  getProfileData,
+  updatePremiumStatus,
 } from "./storage";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -111,6 +113,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         id: user.id,
         name: user.name,
         email: user.email,
+        is_premium: user.is_premium,
+        premium_expires_at: user.premium_expires_at,
       });
     } catch (err) {
       console.error("Me error:", err);
@@ -254,6 +258,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (err) {
       console.error("Contact error:", err);
       return res.status(500).json({ message: "Failed to send message" });
+    }
+  });
+
+  app.get("/api/profile", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const profile = await getProfileData(req.session.userId);
+      if (!profile) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      return res.json(profile);
+    } catch (err) {
+      console.error("Profile error:", err);
+      return res.status(500).json({ message: "Failed to fetch profile" });
+    }
+  });
+
+  app.post("/api/premium/activate", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const { durationMonths } = req.body;
+      const months = durationMonths || 12;
+      const expiresAt = new Date();
+      expiresAt.setMonth(expiresAt.getMonth() + months);
+      const user = await updatePremiumStatus(req.session.userId, true, expiresAt);
+      return res.json(user);
+    } catch (err) {
+      console.error("Premium activation error:", err);
+      return res.status(500).json({ message: "Failed to activate premium" });
+    }
+  });
+
+  app.post("/api/premium/restore", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const user = await getUserById(req.session.userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      return res.json({
+        is_premium: user.is_premium,
+        premium_expires_at: user.premium_expires_at,
+        restored: user.is_premium,
+      });
+    } catch (err) {
+      console.error("Restore purchases error:", err);
+      return res.status(500).json({ message: "Failed to restore purchases" });
     }
   });
 

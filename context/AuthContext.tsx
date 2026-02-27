@@ -13,6 +13,8 @@ interface User {
   id: number;
   name: string;
   email: string;
+  is_premium: boolean;
+  premium_expires_at: string | null;
 }
 
 interface AuthContextValue {
@@ -21,6 +23,7 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -65,8 +68,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
+  const refreshUser = async () => {
+    try {
+      const res = await apiRequest("GET", "/api/auth/me");
+      const data = await res.json();
+      setUser(data);
+    } catch {
+      setUser(null);
+    }
+  };
+
   const value = useMemo(
-    () => ({ user, isLoading, login, register, logout }),
+    () => ({ user, isLoading, login, register, logout, refreshUser }),
     [user, isLoading]
   );
 

@@ -42,6 +42,8 @@ function RootLayoutNav() {
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="subject/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="practice/[subjectId]/[topicId]" options={{ headerShown: false }} />
+        <Stack.Screen name="profile" options={{ headerShown: false }} />
+        <Stack.Screen name="premium" options={{ headerShown: false }} />
         <Stack.Screen
           name="(auth)"
           options={{ headerShown: false, presentation: "modal" }}

@@ -1,0 +1,819 @@
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+  useColorScheme,
+  Platform,
+  Alert,
+  ActivityIndicator,
+} from "react-native";
+import { router } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { Colors } from "@/constants/colors";
+import { SUBJECTS } from "@/constants/subjects";
+import { LinearGradient } from "expo-linear-gradient";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { getQueryFn, apiRequest, queryClient } from "@/lib/query-client";
+import { useAuth } from "@/context/AuthContext";
+import * as Haptics from "expo-haptics";
+
+interface ProfileUser {
+  id: number;
+  name: string;
+  email: string;
+  is_premium: boolean;
+  premium_expires_at: string | null;
+  created_at: string;
+}
+
+interface ExamResultItem {
+  id: number;
+  subject_id: string;
+  topic_id: string;
+  bank_index: number | null;
+  score: number;
+  total: number;
+  completed_at: string;
+}
+
+interface ProfileData {
+  user: ProfileUser;
+  stats: { currentStreak: number; totalQuestions: number; accuracy: number };
+  examsTaken: number;
+  bestScore: number;
+  recentExams: ExamResultItem[];
+}
+
+function getTopicTitle(subjectId: string, topicId: string): string {
+  const subject = SUBJECTS.find((s) => s.id === subjectId);
+  if (!subject) return topicId;
+  const topic = subject.topics.find((t) => t.id === topicId);
+  return topic?.title || topicId;
+}
+
+function getSubjectName(subjectId: string): string {
+  return SUBJECTS.find((s) => s.id === subjectId)?.name || subjectId;
+}
+
+function getSubjectColor(subjectId: string): string {
+  return SUBJECTS.find((s) => s.id === subjectId)?.color || "#D4A843";
+}
+
+function formatDate(dateStr: string): string {
+  const d = new Date(dateStr);
+  return d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function timeSince(dateStr: string): string {
+  const created = new Date(dateStr);
+  const now = new Date();
+  const diffMs = now.getTime() - created.getTime();
+  const days = Math.floor(diffMs / 86400000);
+  if (days < 1) return "Today";
+  if (days === 1) return "1 day";
+  if (days < 30) return `${days} days`;
+  const months = Math.floor(days / 30);
+  if (months === 1) return "1 month";
+  if (months < 12) return `${months} months`;
+  const years = Math.floor(months / 12);
+  return years === 1 ? "1 year" : `${years} years`;
+}
+
+function StatBox({
+  icon,
+  value,
+  label,
+  color,
+  isDark,
+}: {
+  icon: string;
+  value: string;
+  label: string;
+  color: string;
+  isDark: boolean;
+}) {
+  const colors = Colors[isDark ? "dark" : "light"];
+  return (
+    <View
+      style={[
+        styles.statBox,
+        {
+          backgroundColor: isDark ? colors.card : "#FFFFFF",
+          borderColor: isDark ? colors.border : "#E8EDF5",
+        },
+      ]}
+    >
+      <View style={[styles.statIconWrap, { backgroundColor: `${color}18` }]}>
+        <Ionicons name={icon as any} size={18} color={color} />
+      </View>
+      <Text
+        style={[
+          styles.statValue,
+          { color: colors.text, fontFamily: "Outfit_700Bold" },
+        ]}
+      >
+        {value}
+      </Text>
+      <Text
+        style={[
+          styles.statLabel,
+          { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+        ]}
+      >
+        {label}
+      </Text>
+    </View>
+  );
+}
+
+export default function ProfileScreen() {
+  const insets = useSafeAreaInsets();
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === "dark";
+  const colors = Colors[isDark ? "dark" : "light"];
+  const { user: authUser, logout } = useAuth();
+
+  const { data: profile, isLoading } = useQuery<ProfileData>({
+    queryKey: ["/api/profile"],
+    queryFn: getQueryFn({ on401: "returnNull" }),
+    staleTime: 10000,
+  });
+
+  const restoreMutation = useMutation({
+    mutationFn: async () => {
+      const res = await apiRequest("POST", "/api/premium/restore");
+      return res.json();
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      if (data.restored) {
+        Alert.alert("Restored", "Your premium membership has been restored.");
+      } else {
+        Alert.alert(
+          "No Purchase Found",
+          "No active premium membership was found for this account."
+        );
+      }
+    },
+    onError: () => {
+      Alert.alert("Error", "Failed to restore purchases. Please try again.");
+    },
+  });
+
+  const handleLogout = () => {
+    Alert.alert("Sign Out", "Are you sure you want to sign out?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Sign Out",
+        style: "destructive",
+        onPress: async () => {
+          await logout();
+          router.replace("/(auth)/welcome");
+        },
+      },
+    ]);
+  };
+
+  const topPad = Platform.OS === "web" ? 67 : insets.top;
+  const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
+
+  const isPremium = profile?.user.is_premium ?? false;
+  const premiumExpiry = profile?.user.premium_expires_at;
+
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      {isDark && (
+        <LinearGradient
+          colors={["#132040", "#0A1628"]}
+          style={StyleSheet.absoluteFill}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+        />
+      )}
+
+      <View style={[styles.headerBar, { paddingTop: topPad + 8 }]}>
+        <TouchableOpacity
+          style={[
+            styles.backBtn,
+            { backgroundColor: isDark ? colors.card : "#FFFFFF" },
+          ]}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            router.back();
+          }}
+          testID="profile-back-btn"
+        >
+          <Ionicons name="chevron-back" size={20} color={colors.text} />
+        </TouchableOpacity>
+        <Text
+          style={[
+            styles.headerTitle,
+            { color: colors.text, fontFamily: "Outfit_700Bold" },
+          ]}
+        >
+          Profile
+        </Text>
+        <View style={{ width: 38 }} />
+      </View>
+
+      {isLoading ? (
+        <View style={styles.loadingWrap}>
+          <ActivityIndicator size="large" color={colors.accent} />
+        </View>
+      ) : !profile ? (
+        <View style={styles.loadingWrap}>
+          <Text
+            style={[
+              styles.errorText,
+              { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+            ]}
+          >
+            Unable to load profile
+          </Text>
+        </View>
+      ) : (
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={[
+            styles.scrollContent,
+            { paddingBottom: bottomPad + 100 },
+          ]}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.avatarSection}>
+            <View
+              style={[
+                styles.avatarCircle,
+                {
+                  backgroundColor: isDark ? colors.card : "#FFFFFF",
+                  borderColor: isPremium ? "#D4A843" : (isDark ? colors.border : "#E8EDF5"),
+                  borderWidth: isPremium ? 2 : 1,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.avatarText,
+                  { color: colors.accent, fontFamily: "Outfit_700Bold" },
+                ]}
+              >
+                {profile.user.name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("")
+                  .toUpperCase()
+                  .slice(0, 2)}
+              </Text>
+              {isPremium && (
+                <View style={styles.premiumBadgeAvatar}>
+                  <Ionicons name="star" size={10} color="#FFFFFF" />
+                </View>
+              )}
+            </View>
+            <Text
+              style={[
+                styles.userName,
+                { color: colors.text, fontFamily: "Outfit_700Bold" },
+              ]}
+            >
+              {profile.user.name}
+            </Text>
+            <Text
+              style={[
+                styles.userEmail,
+                { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+              ]}
+            >
+              {profile.user.email}
+            </Text>
+            <Text
+              style={[
+                styles.memberSince,
+                { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+              ]}
+            >
+              Member for {timeSince(profile.user.created_at)}
+            </Text>
+          </View>
+
+          <View
+            style={[
+              styles.premiumCard,
+              {
+                backgroundColor: isPremium
+                  ? isDark
+                    ? "#2A2010"
+                    : "#FEF5DC"
+                  : isDark
+                  ? colors.card
+                  : "#FFFFFF",
+                borderColor: isPremium ? "#D4A843" : isDark ? colors.border : "#E8EDF5",
+              },
+            ]}
+          >
+            {isPremium ? (
+              <LinearGradient
+                colors={isDark ? ["#2A201088", "#D4A84311"] : ["#FEF5DC", "#FDF0C8"]}
+                style={[StyleSheet.absoluteFill, { borderRadius: 16 }]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+              />
+            ) : null}
+            <View style={styles.premiumTop}>
+              <View
+                style={[
+                  styles.premiumIconWrap,
+                  {
+                    backgroundColor: isPremium ? "#D4A84333" : `${colors.accent}18`,
+                  },
+                ]}
+              >
+                <Ionicons
+                  name={isPremium ? "star" : "star-outline"}
+                  size={22}
+                  color={isPremium ? "#D4A843" : colors.textSecondary}
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text
+                  style={[
+                    styles.premiumTitle,
+                    {
+                      color: isPremium ? "#D4A843" : colors.text,
+                      fontFamily: "Outfit_700Bold",
+                    },
+                  ]}
+                >
+                  {isPremium ? "Premium Member" : "Free Plan"}
+                </Text>
+                <Text
+                  style={[
+                    styles.premiumSub,
+                    {
+                      color: isPremium
+                        ? isDark
+                          ? "#E8C06A"
+                          : "#8B6914"
+                        : colors.textSecondary,
+                      fontFamily: "Outfit_400Regular",
+                    },
+                  ]}
+                >
+                  {isPremium && premiumExpiry
+                    ? `Expires ${formatDate(premiumExpiry)}`
+                    : "Upgrade to remove ads and unlock all features"}
+                </Text>
+              </View>
+            </View>
+
+            {!isPremium && (
+              <TouchableOpacity
+                style={styles.upgradeBtn}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  router.push("/premium");
+                }}
+                activeOpacity={0.8}
+                testID="upgrade-btn"
+              >
+                <LinearGradient
+                  colors={["#D4A843", "#C49A3A"]}
+                  style={[StyleSheet.absoluteFill, { borderRadius: 12 }]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                />
+                <Ionicons name="star" size={16} color="#FFFFFF" />
+                <Text style={styles.upgradeBtnText}>Upgrade to Premium</Text>
+              </TouchableOpacity>
+            )}
+
+            <TouchableOpacity
+              style={[
+                styles.restoreBtn,
+                {
+                  borderColor: isDark ? colors.border : "#E0E8F0",
+                },
+              ]}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                restoreMutation.mutate();
+              }}
+              disabled={restoreMutation.isPending}
+              activeOpacity={0.7}
+              testID="restore-purchases-btn"
+            >
+              {restoreMutation.isPending ? (
+                <ActivityIndicator size="small" color={colors.textSecondary} />
+              ) : (
+                <>
+                  <Ionicons
+                    name="refresh-outline"
+                    size={16}
+                    color={colors.textSecondary}
+                  />
+                  <Text
+                    style={[
+                      styles.restoreBtnText,
+                      {
+                        color: colors.textSecondary,
+                        fontFamily: "Outfit_500Medium",
+                      },
+                    ]}
+                  >
+                    Restore Purchases
+                  </Text>
+                </>
+              )}
+            </TouchableOpacity>
+          </View>
+
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: colors.text, fontFamily: "Outfit_700Bold" },
+            ]}
+          >
+            Your Stats
+          </Text>
+          <View style={styles.statsGrid}>
+            <StatBox
+              icon="document-text-outline"
+              value={`${profile.examsTaken}`}
+              label="Exams Taken"
+              color="#2A6FDB"
+              isDark={isDark}
+            />
+            <StatBox
+              icon="help-circle-outline"
+              value={`${profile.stats.totalQuestions}`}
+              label="Questions"
+              color="#2CB67D"
+              isDark={isDark}
+            />
+            <StatBox
+              icon="trending-up-outline"
+              value={`${profile.stats.accuracy}%`}
+              label="Accuracy"
+              color="#E67E22"
+              isDark={isDark}
+            />
+            <StatBox
+              icon="trophy-outline"
+              value={`${profile.bestScore}%`}
+              label="Best Score"
+              color="#D4A843"
+              isDark={isDark}
+            />
+            <StatBox
+              icon="flame-outline"
+              value={`${profile.stats.currentStreak}`}
+              label="Day Streak"
+              color="#E54D4D"
+              isDark={isDark}
+            />
+            <StatBox
+              icon="time-outline"
+              value={timeSince(profile.user.created_at)}
+              label="Member"
+              color="#8B5CF6"
+              isDark={isDark}
+            />
+          </View>
+
+          {profile.recentExams.length > 0 && (
+            <>
+              <Text
+                style={[
+                  styles.sectionTitle,
+                  { color: colors.text, fontFamily: "Outfit_700Bold" },
+                ]}
+              >
+                Recent Exams
+              </Text>
+              {profile.recentExams.map((exam) => {
+                const pct = Math.round((exam.score / exam.total) * 100);
+                const subjectColor = getSubjectColor(exam.subject_id);
+                return (
+                  <View
+                    key={exam.id}
+                    style={[
+                      styles.examRow,
+                      {
+                        backgroundColor: isDark ? colors.card : "#FFFFFF",
+                        borderColor: isDark ? colors.border : "#E8EDF5",
+                      },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        styles.examDot,
+                        { backgroundColor: subjectColor },
+                      ]}
+                    />
+                    <View style={{ flex: 1 }}>
+                      <Text
+                        style={[
+                          styles.examTitle,
+                          {
+                            color: colors.text,
+                            fontFamily: "Outfit_500Medium",
+                          },
+                        ]}
+                        numberOfLines={1}
+                      >
+                        {getTopicTitle(exam.subject_id, exam.topic_id)}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.examSub,
+                          {
+                            color: colors.textSecondary,
+                            fontFamily: "Outfit_400Regular",
+                          },
+                        ]}
+                      >
+                        {getSubjectName(exam.subject_id)}
+                        {exam.bank_index !== null
+                          ? ` · Bank ${exam.bank_index + 1}`
+                          : ""}
+                        {" · "}
+                        {formatDate(exam.completed_at)}
+                      </Text>
+                    </View>
+                    <View
+                      style={[
+                        styles.examScoreBadge,
+                        {
+                          backgroundColor:
+                            pct === 100
+                              ? "#D4A84322"
+                              : pct >= 70
+                              ? "#2CB67D22"
+                              : "#E54D4D22",
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.examScoreText,
+                          {
+                            color:
+                              pct === 100
+                                ? "#D4A843"
+                                : pct >= 70
+                                ? "#2CB67D"
+                                : "#E54D4D",
+                            fontFamily: "Outfit_700Bold",
+                          },
+                        ]}
+                      >
+                        {pct}%
+                      </Text>
+                    </View>
+                  </View>
+                );
+              })}
+            </>
+          )}
+
+          <TouchableOpacity
+            style={[
+              styles.logoutBtn,
+              {
+                backgroundColor: isDark ? "#2A1520" : "#FEE8E8",
+                borderColor: isDark ? "#4A2030" : "#FCCFCF",
+              },
+            ]}
+            onPress={handleLogout}
+            activeOpacity={0.7}
+            testID="logout-btn"
+          >
+            <Ionicons name="log-out-outline" size={20} color="#E54D4D" />
+            <Text
+              style={[
+                styles.logoutText,
+                { fontFamily: "Outfit_600SemiBold" },
+              ]}
+            >
+              Sign Out
+            </Text>
+          </TouchableOpacity>
+        </ScrollView>
+      )}
+
+      {!isPremium && (
+        <View
+          style={[
+            styles.adWrapper,
+            {
+              paddingBottom: bottomPad + 8,
+              backgroundColor: `${colors.background}F8`,
+              borderTopColor: isDark ? colors.border : "#E8EDF5",
+            },
+          ]}
+        >
+          <View
+            style={[
+              styles.adBanner,
+              {
+                backgroundColor: isDark ? colors.card : "#F0F4FA",
+                borderColor: isDark ? colors.border : "#E0E8F0",
+              },
+            ]}
+          >
+            <Ionicons
+              name="megaphone-outline"
+              size={16}
+              color={colors.textSecondary}
+            />
+            <Text
+              style={[
+                styles.adText,
+                { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+              ]}
+            >
+              Advertisement
+            </Text>
+          </View>
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+  headerBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+  },
+  backBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  headerTitle: { fontSize: 18 },
+  loadingWrap: { flex: 1, alignItems: "center", justifyContent: "center" },
+  errorText: { fontSize: 15 },
+  scrollContent: { paddingHorizontal: 20 },
+  avatarSection: { alignItems: "center", marginBottom: 24, marginTop: 8 },
+  avatarCircle: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 12,
+  },
+  avatarText: { fontSize: 28 },
+  premiumBadgeAvatar: {
+    position: "absolute",
+    bottom: -2,
+    right: -2,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: "#D4A843",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  userName: { fontSize: 22, marginBottom: 4 },
+  userEmail: { fontSize: 14, marginBottom: 4 },
+  memberSince: { fontSize: 12 },
+  premiumCard: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 16,
+    marginBottom: 24,
+    overflow: "hidden",
+  },
+  premiumTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: 12,
+  },
+  premiumIconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  premiumTitle: { fontSize: 16, marginBottom: 2 },
+  premiumSub: { fontSize: 12 },
+  upgradeBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    height: 46,
+    borderRadius: 12,
+    marginBottom: 10,
+    overflow: "hidden",
+  },
+  upgradeBtnText: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontFamily: "Outfit_600SemiBold",
+  },
+  restoreBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    height: 40,
+    borderRadius: 10,
+    borderWidth: 1,
+  },
+  restoreBtnText: { fontSize: 13 },
+  sectionTitle: { fontSize: 18, marginBottom: 14 },
+  statsGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 10,
+    marginBottom: 24,
+  },
+  statBox: {
+    width: "31%" as any,
+    flexGrow: 1,
+    flexBasis: "30%",
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 12,
+    alignItems: "center",
+    gap: 6,
+  },
+  statIconWrap: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  statValue: { fontSize: 18 },
+  statLabel: { fontSize: 11, textAlign: "center" },
+  examRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 14,
+    borderRadius: 14,
+    borderWidth: 1,
+    marginBottom: 8,
+    gap: 12,
+  },
+  examDot: { width: 8, height: 8, borderRadius: 4 },
+  examTitle: { fontSize: 14, marginBottom: 2 },
+  examSub: { fontSize: 11 },
+  examScoreBadge: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  examScoreText: { fontSize: 14 },
+  logoutBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+    height: 50,
+    borderRadius: 14,
+    borderWidth: 1,
+    marginTop: 16,
+    marginBottom: 8,
+  },
+  logoutText: { fontSize: 15, color: "#E54D4D" },
+  adWrapper: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    borderTopWidth: 1,
+  },
+  adBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    height: 60,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderStyle: "dashed",
+  },
+  adText: { fontSize: 13 },
+});
