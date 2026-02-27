@@ -30,6 +30,20 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   {
+    id: "citb",
+    name: "CITB (CSCS Card) Preparation",
+    icon: "card-outline",
+    iconSet: "ion",
+    color: "#E67E22",
+    lightColor: "#FDF2E9",
+    description: "",
+    topics: [
+      { id: "operatives", title: "Operatives Test", questionCount: 50, icon: "construct-outline" },
+      { id: "specialists", title: "Specialists Test", questionCount: 50, icon: "build-outline" },
+      { id: "managers", title: "Managers and Professionals Test", questionCount: 50, icon: "briefcase-outline" },
+    ],
+  },
+  {
     id: "first-aid",
     name: "First Aid",
     icon: "medkit-outline",

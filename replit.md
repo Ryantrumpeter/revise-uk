@@ -86,6 +86,11 @@ context/
 ### Construction (blue #2A6FDB)
 - Level 1 Award in Health and Safety within a Construction Environment (200 questions, 4 banks of 50, AC-grouped)
 
+### CITB (CSCS Card) Preparation (orange #E67E22)
+- Operatives Test (50 questions)
+- Specialists Test (50 questions)
+- Managers and Professionals Test (50 questions)
+
 ### First Aid (green #2CB67D)
 - Level 3 Award in Emergency First Aid at Work - EFAW (20 questions)
 - Level 3 Award in Emergency Paediatric First Aid - EPFA (20 questions)
