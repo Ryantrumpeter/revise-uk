@@ -484,6 +484,35 @@ export default function HomeScreen() {
           </View>
           <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
         </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.suggestBtn,
+            {
+              backgroundColor: isDark ? colors.card : "#FFFFFF",
+              borderColor: isDark ? colors.border : "#E0E8F0",
+            },
+          ]}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            router.push("/contact");
+          }}
+          activeOpacity={0.7}
+          testID="contact-us-btn"
+        >
+          <View style={[styles.suggestIconWrap, { backgroundColor: "#2A6FDB18" }]}>
+            <Ionicons name="mail-outline" size={20} color="#2A6FDB" />
+          </View>
+          <View style={styles.suggestTextWrap}>
+            <Text style={[styles.suggestTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+              Contact Us
+            </Text>
+            <Text style={[styles.suggestSub, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+              Get in touch with our team
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+        </TouchableOpacity>
       </ScrollView>
 
       <View

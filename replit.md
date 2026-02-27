@@ -29,6 +29,7 @@ app/
   subject/
     [id].tsx                           # Subject detail - qualifications list
   suggest.tsx                          # Suggest a subject form page
+  contact.tsx                          # Contact us form page
   practice/
     [subjectId]/[topicId].tsx          # Exam practice screen
 server/
@@ -63,6 +64,7 @@ context/
 - Ad interstitial after exam submission (5s countdown) before results
 - Audio button (expo-speech) on exam questions — reads question and options aloud in British English
 - "Suggest a Subject" button on home screen → form page with pre-filled name/email, saves to `subject_suggestions` table via `POST /api/suggestions`
+- "Contact Us" button on home screen → contact form page, sends email via Resend to ryantrumpeter@icloud.com via `POST /api/contact`
 
 ## Exam Rules (apply to all topics)
 

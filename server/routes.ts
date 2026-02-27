@@ -215,6 +215,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post("/api/contact", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const { name, email, message } = req.body;
+      if (!name || !email || !message) {
+        return res.status(400).json({ message: "All fields are required" });
+      }
+
+      try {
+        await resend.emails.send({
+          from: "Revise UK <onboarding@resend.dev>",
+          to: "ryantrumpeter@icloud.com",
+          subject: "Contact Message — Revise UK",
+          html: `
+            <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+              <h2 style="color: #0A1628;">New Contact Message</h2>
+              <p><strong>From:</strong> ${name}</p>
+              <p><strong>Email:</strong> ${email}</p>
+              <p><strong>Message:</strong></p>
+              <div style="background: #F5F5F5; padding: 16px; border-radius: 8px; margin: 8px 0;">
+                ${message}
+              </div>
+              <p style="color: #888; font-size: 12px; margin-top: 24px;">
+                Sent from Revise UK app
+              </p>
+            </div>
+          `,
+        });
+      } catch (emailErr) {
+        console.error("Contact email error:", emailErr);
+        return res.status(500).json({ message: "Failed to send message" });
+      }
+
+      return res.status(200).json({ success: true });
+    } catch (err) {
+      console.error("Contact error:", err);
+      return res.status(500).json({ message: "Failed to send message" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
