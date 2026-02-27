@@ -1,5 +1,6 @@
 import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "node:http";
+import { Resend } from "resend";
 import {
   createUser,
   getUserByEmail,
@@ -10,6 +11,8 @@ import {
   getRecentScores,
   saveSubjectSuggestion,
 } from "./storage";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 declare module "express-session" {
   interface SessionData {
@@ -180,6 +183,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         email,
         suggestion
       );
+
+      try {
+        await resend.emails.send({
+          from: "Revise UK <onboarding@resend.dev>",
+          to: "ryantrumpeter@icloud.com",
+          subject: "New Subject Suggestion — Revise UK",
+          html: `
+            <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+              <h2 style="color: #0A1628;">New Subject Suggestion</h2>
+              <p><strong>From:</strong> ${name}</p>
+              <p><strong>Email:</strong> ${email}</p>
+              <p><strong>Suggestion:</strong></p>
+              <div style="background: #F5F5F5; padding: 16px; border-radius: 8px; margin: 8px 0;">
+                ${suggestion}
+              </div>
+              <p style="color: #888; font-size: 12px; margin-top: 24px;">
+                Sent from Revise UK app
+              </p>
+            </div>
+          `,
+        });
+      } catch (emailErr) {
+        console.error("Email notification error:", emailErr);
+      }
+
       return res.status(201).json(result);
     } catch (err) {
       console.error("Suggestion error:", err);
