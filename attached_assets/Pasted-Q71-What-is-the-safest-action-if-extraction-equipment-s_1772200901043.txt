@@ -1,0 +1,197 @@
+Q71. What is the safest action if extraction equipment stops working during dusty work?
+A. Keep going briefly
+B. Stop and report it so controls are restored
+C. Open your jacket
+D. Work closer to the dust
+
+Answer: B
+
+Rationale: If a control measure fails, the work should stop until it is safe.
+
+Q72. Why should health warning symptoms be reported early?
+A. To increase paperwork
+B. Early action can prevent permanent harm
+C. To impress supervisors
+D. To avoid inductions
+
+Answer: B
+
+Rationale: Prompt reporting improves the chance of preventing long-term damage.
+
+Q73. Which factor can worsen dehydration risk on site?
+A. Cool drinking water
+B. Hot weather and heavy physical work
+C. Taking breaks
+D. Working in shade
+
+Answer: B
+
+Rationale: Heat and exertion increase fluid loss.
+
+Q74. What is the purpose of welfare facilities in relation to health?
+A. Storage only
+B. To support hygiene, rest and wellbeing
+C. To park small tools
+D. To hold deliveries
+
+Answer: B
+
+Rationale: Welfare facilities help workers wash, rest, eat safely and maintain health.
+
+Q75. Why must you not use compressed air to clean dust off clothing?
+A. It wastes fuel only
+B. It can drive dust into the air and onto skin or into eyes
+C. It makes clothes wetter
+D. It removes logos
+
+Answer: B
+
+Rationale: Compressed air can spread hazardous dust and cause injury.
+
+Q76. What is the main reason to read the safety data or product information for a chemical?
+A. To check the brand colour
+B. To understand the hazards, first aid and control measures
+C. To find the price
+D. To see the expiry font
+
+Answer: B
+
+Rationale: Product information supports safe use and response.
+
+Q77. What should happen if someone shows signs of heat stress?
+A. Give them more work
+B. Move them to a cooler place, get help and follow site procedure
+C. Wrap them in plastic
+D. Ignore it
+
+Answer: B
+
+Rationale: Heat stress can be serious and needs prompt action.
+
+Q78. Which is a sensible way to reduce musculoskeletal strain?
+A. Twist while lifting
+B. Plan the lift and use mechanical aids where possible
+C. Carry more than you can manage
+D. Reach as far as possible
+
+Answer: B
+
+Rationale: Planning and aids reduce physical strain.
+
+Q79. Why is smoking restricted on many sites?
+A. To save battery life
+B. Because it can create fire risks and affect health
+C. To reduce parking demand
+D. Because radios fail
+
+Answer: B
+
+Rationale: Smoking controls help manage health and fire risks.
+
+Q80. Which of the following is an example of a biological hazard?
+A. Wet concrete
+B. Bird droppings or contaminated water carrying harmful organisms
+C. A steel beam
+D. A broken brick
+
+Answer: B
+
+Rationale: Some biological materials can carry harmful bacteria or other organisms.
+
+Q81. What is the main purpose of wearing a safety helmet on site?
+A. To keep warm
+B. To protect against head injury from impact or falling objects
+C. To reduce noise
+D. To improve visibility
+
+Answer: B
+
+Rationale: Safety helmets help reduce the severity of head injuries.
+
+Q82. When should a damaged electrical tool be used?
+A. Only for a short job
+B. Never until it has been taken out of service and checked
+C. Only outdoors
+D. Only by experienced workers
+
+Answer: B
+
+Rationale: Damaged tools can cause shock, fire or other injury.
+
+Q83. What should you check before using a portable electric tool?
+A. Only the colour
+B. Its condition, cable, plug, and that it is suitable for the task
+C. Only the brand
+D. Only the battery
+
+Answer: B
+
+Rationale: Pre-use checks help identify damage or defects.
+
+Q84. What is the safest way to lift a load manually?
+A. Twist quickly from the waist
+B. Keep the load close, avoid twisting and lift smoothly
+C. Lift with one hand
+D. Jerk it upwards
+
+Answer: B
+
+Rationale: Good manual handling technique reduces strain.
+
+Q85. Why should guards be fitted to moving parts of machinery?
+A. To improve speed
+B. To prevent contact with dangerous parts
+C. To reduce fuel use
+D. To make cleaning harder
+
+Answer: B
+
+Rationale: Guards reduce entanglement and contact injuries.
+
+Q86. What should you do before cleaning or adjusting powered equipment?
+A. Increase speed
+B. Isolate the power supply and follow the safe procedure
+C. Remove gloves only
+D. Ask someone to watch
+
+Answer: B
+
+Rationale: Unexpected start-up can cause serious injury.
+
+Q87. Why is a residual current device (RCD) used?
+A. To store power
+B. To reduce the risk of electric shock
+C. To stop ladders slipping
+D. To measure noise
+
+Answer: B
+
+Rationale: RCDs cut off power quickly in fault conditions.
+
+Q88. If you smell gas on site, what should you do?
+A. Use your phone torch nearby
+B. Stop work, keep ignition sources away and report it immediately
+C. Finish the task
+D. Turn on more heaters
+
+Answer: B
+
+Rationale: Gas leaks can lead to fire, explosion and asphyxiation.
+
+Q89. What is the safest footwear for most construction sites?
+A. Open sandals
+B. Safety boots with suitable sole and toe protection
+C. Running shoes
+D. Slippers
+
+Answer: B
+
+Rationale: Construction footwear helps protect from impact, puncture and slips.
+
+Q90. Why should defective ladders be taken out of use?
+A. To save space
+B. Because they can fail and cause falls
+C. Because they are untidy
+D. Because paint will chip
+
+Answer: B
