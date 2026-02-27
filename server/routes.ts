@@ -15,6 +15,7 @@ import {
   updateProfileImage,
   getTodayExamCount,
   getTopicPredictions,
+  updateDyslexicStatus,
 } from "./storage";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -56,6 +57,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         id: user.id,
         name: user.name,
         email: user.email,
+        is_dyslexic: false,
+        is_new: true,
       });
     } catch (err) {
       console.error("Register error:", err);
@@ -89,6 +92,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         id: user.id,
         name: user.name,
         email: user.email,
+        is_dyslexic: (user as any).is_dyslexic ?? false,
       });
     } catch (err) {
       console.error("Login error:", err);
@@ -120,10 +124,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
         email: user.email,
         is_premium: user.is_premium,
         premium_expires_at: user.premium_expires_at,
+        is_dyslexic: (user as any).is_dyslexic ?? false,
       });
     } catch (err) {
       console.error("Me error:", err);
       return res.status(500).json({ message: "Server error" });
+    }
+  });
+
+  app.post("/api/accessibility/dyslexic", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const { isDyslexic } = req.body;
+      await updateDyslexicStatus(req.session.userId, !!isDyslexic);
+      return res.json({ success: true, is_dyslexic: !!isDyslexic });
+    } catch (err) {
+      console.error("Dyslexic update error:", err);
+      return res.status(500).json({ message: "Failed to update setting" });
     }
   });
 

@@ -23,6 +23,7 @@ import * as Haptics from "expo-haptics";
 import * as Speech from "expo-speech";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/query-client";
 import { useQuery } from "@tanstack/react-query";
+import { useAccessibility } from "@/context/AccessibilityContext";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const SCREEN_HEIGHT = Dimensions.get("window").height;
@@ -148,6 +149,7 @@ export default function PracticeScreen() {
   const colors = Colors[isDark ? "dark" : "light"];
   const insets = useSafeAreaInsets();
 
+  const { fontFamily: ff, scaledSize: ss } = useAccessibility();
   const subject = SUBJECTS.find((s) => s.id === subjectId);
   const topic = subject?.topics.find((t) => t.id === topicId);
   const subjectColor = subject?.color ?? "#2CB67D";
@@ -221,6 +223,8 @@ export default function PracticeScreen() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [showEncourageModal, setShowEncourageModal] = useState(false);
   const encourageShown = useRef(false);
+  const [showAudioHighlight, setShowAudioHighlight] = useState(false);
+  const audioHighlightAnim = useRef(new Animated.Value(1)).current;
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
@@ -235,7 +239,24 @@ export default function PracticeScreen() {
       Alert.alert(
         "Before You Begin",
         "You must answer all questions before submitting your exam.",
-        [{ text: "OK" }]
+        [{
+          text: "OK",
+          onPress: () => {
+            setShowAudioHighlight(true);
+            const pulse = Animated.loop(
+              Animated.sequence([
+                Animated.timing(audioHighlightAnim, { toValue: 1.15, duration: 400, useNativeDriver: true }),
+                Animated.timing(audioHighlightAnim, { toValue: 1, duration: 400, useNativeDriver: true }),
+              ])
+            );
+            pulse.start();
+            setTimeout(() => {
+              pulse.stop();
+              audioHighlightAnim.setValue(1);
+              setShowAudioHighlight(false);
+            }, 2500);
+          },
+        }]
       );
     }
   }, [questions.length, hasShownIntro, isPremiumUser, isTester, todayExamCount]);
@@ -1296,40 +1317,49 @@ export default function PracticeScreen() {
             >
               Question {currentIndex + 1}
             </Text>
-            <TouchableOpacity
-              style={[
-                styles.audioBtn,
-                {
-                  backgroundColor: isSpeaking
-                    ? isDark ? `${subjectColor}22` : `${subjectColor}12`
-                    : isDark ? colors.card : "#F0F4FA",
-                  borderColor: isSpeaking ? subjectColor : isDark ? colors.border : "#E0E8F0",
-                },
-              ]}
-              onPress={handleSpeak}
-              activeOpacity={0.7}
-              testID="audio-button"
-            >
-              <Ionicons
-                name={isSpeaking ? "stop-circle" : "volume-high"}
-                size={18}
-                color={isSpeaking ? subjectColor : colors.textSecondary}
-              />
-              <Text
+            <Animated.View style={{ transform: [{ scale: showAudioHighlight ? audioHighlightAnim : 1 }] }}>
+              <TouchableOpacity
                 style={[
-                  styles.audioBtnText,
+                  styles.audioBtn,
                   {
-                    color: isSpeaking ? subjectColor : colors.textSecondary,
-                    fontFamily: "Outfit_500Medium",
+                    backgroundColor: showAudioHighlight
+                      ? "#D4A843"
+                      : isSpeaking
+                        ? isDark ? `${subjectColor}22` : `${subjectColor}12`
+                        : isDark ? colors.card : "#F0F4FA",
+                    borderColor: showAudioHighlight
+                      ? "#D4A843"
+                      : isSpeaking ? subjectColor : isDark ? colors.border : "#E0E8F0",
                   },
                 ]}
+                onPress={() => {
+                  if (showAudioHighlight) setShowAudioHighlight(false);
+                  handleSpeak();
+                }}
+                activeOpacity={0.7}
+                testID="audio-button"
               >
-                {isSpeaking ? "Stop" : "Listen"}
-              </Text>
-            </TouchableOpacity>
+                <Ionicons
+                  name={isSpeaking ? "stop-circle" : "volume-high"}
+                  size={18}
+                  color={showAudioHighlight ? "#0A1628" : isSpeaking ? subjectColor : colors.textSecondary}
+                />
+                <Text
+                  style={[
+                    styles.audioBtnText,
+                    {
+                      color: showAudioHighlight ? "#0A1628" : isSpeaking ? subjectColor : colors.textSecondary,
+                      fontFamily: ff("semibold"),
+                    },
+                  ]}
+                >
+                  {isSpeaking ? "Stop" : "Listen"}
+                </Text>
+              </TouchableOpacity>
+            </Animated.View>
           </View>
           <Text
-            style={[styles.questionText, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}
+            style={[styles.questionText, { color: colors.text, fontFamily: ff("semibold"), fontSize: ss(20), lineHeight: ss(30) }]}
           >
             {currentQuestion.question}
           </Text>
@@ -1397,7 +1427,9 @@ export default function PracticeScreen() {
                     styles.optionText,
                     {
                       color: isSelected ? (isDark ? "#FFFFFF" : colors.text) : colors.text,
-                      fontFamily: isSelected ? "Outfit_600SemiBold" : "Outfit_500Medium",
+                      fontFamily: isSelected ? ff("semibold") : ff("medium"),
+                      fontSize: ss(15),
+                      lineHeight: ss(22),
                     },
                   ]}
                 >

@@ -34,7 +34,7 @@ export async function getUserByEmail(
   email: string
 ): Promise<(User & { password_hash: string }) | null> {
   const result = await pool.query(
-    `SELECT id, name, email, password_hash, is_premium, premium_expires_at, profile_image, created_at FROM users WHERE email = $1`,
+    `SELECT id, name, email, password_hash, is_premium, premium_expires_at, profile_image, created_at, is_dyslexic FROM users WHERE email = $1`,
     [email.toLowerCase().trim()]
   );
   return result.rows[0] || null;
@@ -42,7 +42,7 @@ export async function getUserByEmail(
 
 export async function getUserById(id: number): Promise<User | null> {
   const result = await pool.query(
-    `SELECT id, name, email, is_premium, premium_expires_at, profile_image, created_at FROM users WHERE id = $1`,
+    `SELECT id, name, email, is_premium, premium_expires_at, profile_image, created_at, is_dyslexic FROM users WHERE id = $1`,
     [id]
   );
   const user = result.rows[0] || null;
@@ -66,6 +66,16 @@ export async function updatePremiumStatus(userId: number, isPremium: boolean, ex
     [userId, isPremium, expiresAt]
   );
   return result.rows[0] || null;
+}
+
+export async function updateDyslexicStatus(
+  userId: number,
+  isDyslexic: boolean
+): Promise<void> {
+  await pool.query(
+    "UPDATE users SET is_dyslexic = $1 WHERE id = $2",
+    [isDyslexic, userId]
+  );
 }
 
 export async function updateProfileImage(userId: number, imageData: string | null): Promise<User | null> {
@@ -148,6 +158,7 @@ async function initPremiumColumns() {
     ALTER TABLE users ADD COLUMN IF NOT EXISTS is_premium BOOLEAN NOT NULL DEFAULT FALSE;
     ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_expires_at TIMESTAMPTZ;
     ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_image TEXT;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS is_dyslexic BOOLEAN NOT NULL DEFAULT FALSE;
   `);
 }
 

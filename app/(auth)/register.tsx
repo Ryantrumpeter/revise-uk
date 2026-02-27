@@ -50,7 +50,7 @@ export default function RegisterScreen() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     try {
       await register(name.trim(), email.trim(), password);
-      router.replace("/");
+      router.replace("/onboarding");
     } catch (err: any) {
       const msg = err?.message || "Registration failed. Please try again.";
       setError(msg.replace(/^\d+:\s*/, ""));

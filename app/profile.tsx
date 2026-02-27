@@ -20,6 +20,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { getQueryFn, apiRequest, queryClient } from "@/lib/query-client";
 import { useAuth } from "@/context/AuthContext";
+import { useAccessibility } from "@/context/AccessibilityContext";
 import * as Haptics from "expo-haptics";
 import * as ImagePicker from "expo-image-picker";
 
@@ -142,7 +143,8 @@ export default function ProfileScreen() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const colors = Colors[isDark ? "dark" : "light"];
-  const { user: authUser, logout } = useAuth();
+  const { user: authUser, logout, refreshUser } = useAuth();
+  const { isDyslexicFont, setDyslexicFont } = useAccessibility();
 
   const { data: profile, isLoading } = useQuery<ProfileData>({
     queryKey: ["/api/profile"],
@@ -717,6 +719,40 @@ export default function ProfileScreen() {
             </>
           )}
 
+          <View style={[styles.accessibilitySection, { backgroundColor: isDark ? colors.card : "#FFFFFF", borderColor: isDark ? colors.border : "#E0E8F0" }]}>
+            <View style={styles.accessibilityHeader}>
+              <Ionicons name="accessibility" size={18} color={colors.accent} />
+              <Text style={[styles.accessibilityTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                Accessibility
+              </Text>
+            </View>
+            <TouchableOpacity
+              style={styles.accessibilityRow}
+              onPress={async () => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                const newVal = !isDyslexicFont;
+                setDyslexicFont(newVal);
+                try {
+                  await apiRequest("POST", "/api/accessibility/dyslexic", { isDyslexic: newVal });
+                  await refreshUser();
+                } catch {}
+              }}
+              activeOpacity={0.7}
+            >
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[styles.accessibilityLabel, { color: colors.text, fontFamily: "Outfit_500Medium" }]}>
+                  Dyslexia-friendly mode
+                </Text>
+                <Text style={[styles.accessibilityDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                  OpenDyslexic font + larger text
+                </Text>
+              </View>
+              <View style={[styles.toggle, { backgroundColor: isDyslexicFont ? "#2CB67D" : isDark ? "#2A3548" : "#D1D5DB" }]}>
+                <View style={[styles.toggleKnob, { transform: [{ translateX: isDyslexicFont ? 18 : 2 }] }]} />
+              </View>
+            </TouchableOpacity>
+          </View>
+
           <TouchableOpacity
             style={[
               styles.logoutBtn,
@@ -959,6 +995,49 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   examScoreText: { fontSize: 14 },
+  accessibilitySection: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 16,
+    marginTop: 20,
+    gap: 12,
+  },
+  accessibilityHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  accessibilityTitle: {
+    fontSize: 15,
+  },
+  accessibilityRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  accessibilityLabel: {
+    fontSize: 14,
+  },
+  accessibilityDesc: {
+    fontSize: 12,
+  },
+  toggle: {
+    width: 44,
+    height: 26,
+    borderRadius: 13,
+    justifyContent: "center",
+  },
+  toggleKnob: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: "#FFFFFF",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    elevation: 2,
+  },
   logoutBtn: {
     flexDirection: "row",
     alignItems: "center",

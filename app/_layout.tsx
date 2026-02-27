@@ -15,6 +15,7 @@ import {
   Outfit_800ExtraBold,
 } from "@expo-google-fonts/outfit";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { AccessibilityProvider } from "@/context/AccessibilityContext";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -25,10 +26,15 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (isLoading) return;
     const inAuthGroup = segments[0] === "(auth)";
+    const inOnboarding = segments[0] === "onboarding";
     if (!user && !inAuthGroup) {
       router.replace("/(auth)/welcome");
-    } else if (user && inAuthGroup) {
-      router.replace("/");
+    } else if (user && inAuthGroup && !inOnboarding) {
+      if ((user as any).is_new) {
+        router.replace("/onboarding");
+      } else {
+        router.replace("/");
+      }
     }
   }, [user, isLoading, segments]);
 
@@ -44,6 +50,7 @@ function RootLayoutNav() {
         <Stack.Screen name="practice/[subjectId]/[topicId]" options={{ headerShown: false }} />
         <Stack.Screen name="profile" options={{ headerShown: false }} />
         <Stack.Screen name="premium" options={{ headerShown: false }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen
           name="(auth)"
           options={{ headerShown: false, presentation: "modal" }}
@@ -60,6 +67,8 @@ export default function RootLayout() {
     Outfit_600SemiBold,
     Outfit_700Bold,
     Outfit_800ExtraBold,
+    "OpenDyslexic-Regular": require("@/assets/fonts/OpenDyslexic-Regular.otf"),
+    "OpenDyslexic-Bold": require("@/assets/fonts/OpenDyslexic-Bold.otf"),
   });
 
   useEffect(() => {
@@ -76,7 +85,9 @@ export default function RootLayout() {
         <GestureHandlerRootView style={{ flex: 1 }}>
           <KeyboardProvider>
             <AuthProvider>
-              <RootLayoutNav />
+              <AccessibilityProvider>
+                <RootLayoutNav />
+              </AccessibilityProvider>
             </AuthProvider>
           </KeyboardProvider>
         </GestureHandlerRootView>
