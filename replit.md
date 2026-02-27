@@ -91,12 +91,18 @@ context/
 
 ### Health and Safety (purple #8B5CF6)
 - Level 2 Manual Handling (80 questions, 4 banks of 20, AC-grouped)
+- Level 2 COSHH (80 questions, 4 banks of 20, AC-grouped)
+- Level 2 Risk Assessment (40 questions, 2 banks of 20, AC-grouped)
 
 ### First Aid (green #2CB67D)
 - Level 3 Award in Emergency First Aid at Work - EFAW (20 questions)
 - Level 3 Award in Emergency Paediatric First Aid - EPFA (20 questions)
 - Level 3 Award in First Aid at Work - FAW (20 questions)
 - Level 3 Award in Paediatric First Aid - PFA (20 questions)
+
+## User Preferences
+
+- Always prompt the user for the qualification level (e.g., Level 2, Level 3) if not provided when adding a new topic
 
 ## Design Rules
 

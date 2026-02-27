@@ -13955,5 +13955,547 @@ export const QUESTION_BANK: QuestionBank = {
           ],
         },
     ],
+    "risk-assessment": [
+        {
+          ac: "1.1a",
+          questions: [
+            {
+              id: "ra-1-1",
+              question: "In health and safety, what is a hazard?",
+              options: [
+              "The likelihood that harm will occur",
+              "Anything with the potential to cause harm",
+              "A written accident report",
+              "A completed training record",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-1",
+              question: "Which option best describes a hazard at work?",
+              options: [
+              "The possibility that someone may be harmed",
+              "Something that can cause injury or ill health",
+              "A completed risk matrix",
+              "An accident that has already happened",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.1b",
+          questions: [
+            {
+              id: "ra-1-2",
+              question: "What does the term risk mean in relation to health and safety?",
+              options: [
+              "A type of control measure",
+              "The chance that a hazard may cause harm",
+              "A legal document",
+              "A workplace injury",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-2",
+              question: "In workplace safety, risk refers to:",
+              options: [
+              "A list of control measures",
+              "The likelihood and severity of harm from a hazard",
+              "A warning sign",
+              "A legal duty only",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.1c",
+          questions: [
+            {
+              id: "ra-1-3",
+              question: "Which statement best defines an accident?",
+              options: [
+              "An unplanned event that results in injury or damage",
+              "A dangerous substance on site",
+              "A hazard that has been removed",
+              "A planned emergency procedure",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "ra-2-3",
+              question: "An accident is best described as:",
+              options: [
+              "A hazard that has been reported",
+              "An undesired event causing harm, loss or damage",
+              "A near miss recorded in the accident book",
+              "A training failure",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.1d",
+          questions: [
+            {
+              id: "ra-1-4",
+              question: "What is a near miss?",
+              options: [
+              "An incident causing major injury",
+              "An event that could have caused harm but did not",
+              "A formal inspection",
+              "A written method statement",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-4",
+              question: "Which example best shows a near miss?",
+              options: [
+              "A worker breaks a finger using machinery",
+              "A box falls from a shelf but lands without injuring anyone",
+              "A spill causes a slip injury",
+              "A worker receives first aid for a cut",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.1e",
+          questions: [
+            {
+              id: "ra-1-5",
+              question: "What is a risk assessment?",
+              options: [
+              "A list of employees on shift",
+              "A process for identifying hazards and deciding suitable controls",
+              "A maintenance record",
+              "A first-aid plan",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-5",
+              question: "Why is a risk assessment carried out?",
+              options: [
+              "To discipline employees",
+              "To identify hazards and decide how risks will be controlled",
+              "To reduce insurance paperwork only",
+              "To replace workplace inspections",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.1f",
+          questions: [
+            {
+              id: "ra-1-6",
+              question: "What is the purpose of the risk control hierarchy?",
+              options: [
+              "To rank employees by responsibility",
+              "To show the preferred order of control measures",
+              "To record accidents by date",
+              "To identify who needs training first",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-6",
+              question: "The hierarchy of control is used to:",
+              options: [
+              "Choose control measures in order of effectiveness",
+              "Record who is responsible for accidents",
+              "Rank hazards by colour",
+              "Show who signs a policy",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.1g",
+          questions: [
+            {
+              id: "ra-1-7",
+              question: "If a risk assessment is described as suitable and sufficient, it means it:",
+              options: [
+              "Has been completed quickly",
+              "Covers the significant hazards and appropriate controls",
+              "Has been signed by all staff",
+              "Contains only legal terms",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-7",
+              question: "A suitable and sufficient risk assessment should:",
+              options: [
+              "Include all trivial details but ignore major issues",
+              "Address the significant hazards and relevant controls",
+              "Be written in complex legal language",
+              "Be completed only after an incident",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.1h",
+          questions: [
+            {
+              id: "ra-1-8",
+              question: "In risk assessment, competence means having:",
+              options: [
+              "Access to PPE only",
+              "The right level of knowledge, training and experience",
+              "Management authority",
+              "A copy of the accident book",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-8",
+              question: "A competent person carrying out a risk assessment should have:",
+              options: [
+              "Only managerial authority",
+              "Appropriate training, knowledge and experience",
+              "The longest service in the organisation",
+              "Access to all company records",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.1i",
+          questions: [
+            {
+              id: "ra-1-9",
+              question: "The phrase so far as is reasonably practicable means:",
+              options: [
+              "No money should ever be spent on safety",
+              "Risk should be reduced unless the cost is grossly disproportionate to the benefit",
+              "All risks can be ignored if work is urgent",
+              "Only simple controls should be used",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-9",
+              question: "Reducing risk so far as is reasonably practicable means:",
+              options: [
+              "Doing nothing unless an accident happens",
+              "Balancing the level of risk against the time, trouble and cost of controls",
+              "Using the cheapest controls available",
+              "Only controlling risks that are easy to fix",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.2",
+          questions: [
+            {
+              id: "ra-1-10",
+              question: "Which of the following is an employer duty in relation to risk assessment?",
+              options: [
+              "Leaving staff to identify hazards without support",
+              "Ensuring significant risks are assessed and controlled",
+              "Avoiding written records",
+              "Reviewing assessments only after prosecution",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-10",
+              question: "What should employers do with risk assessments after an accident or near miss?",
+              options: [
+              "Archive them permanently",
+              "Review and update them if needed",
+              "Ignore them if no one was prosecuted",
+              "Rewrite them from scratch every time",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "1.2",
+          questions: [
+            {
+              id: "ra-1-11",
+              question: "If an organisation has 5 or more employees, what is normally required of a risk assessment?",
+              options: [
+              "It must be approved by a client",
+              "It must be written down",
+              "It must be completed daily",
+              "It must be sent to the police",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-11",
+              question: "Which of the following is part of employer duty in relation to risk assessment?",
+              options: [
+              "Consulting employees and/or their representatives",
+              "Keeping the findings confidential from employees",
+              "Avoiding written records",
+              "Leaving precautions to individual judgement",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.3",
+          questions: [
+            {
+              id: "ra-1-12",
+              question: "A major cause of workplace injury is:",
+              options: [
+              "Effective housekeeping",
+              "Slips, trips and falls",
+              "Good supervision",
+              "Suitable training",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-12",
+              question: "Which of the following is a common cause of work-related fatalities?",
+              options: [
+              "Being struck by moving vehicles",
+              "Reading safety signs",
+              "Wearing PPE",
+              "Completing inductions",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.3",
+          questions: [
+            {
+              id: "ra-1-13",
+              question: "Which of the following is commonly linked to work-related ill health?",
+              options: [
+              "Exposure to harmful substances",
+              "Clear signage",
+              "Safe systems of work",
+              "Proper maintenance",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "ra-2-13",
+              question: "Work-related ill health may be caused by:",
+              options: [
+              "Exposure to noise, dust or hazardous substances",
+              "Good welfare arrangements",
+              "Effective risk control",
+              "Proper supervision",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.4",
+          questions: [
+            {
+              id: "ra-1-14",
+              question: "Which of the following is a financial cost of work-related accidents?",
+              options: [
+              "Loss of reputation",
+              "Insurance increases and lost productivity",
+              "Breach of moral duty",
+              "Damage to staff morale only",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-14",
+              question: "Which of the following is a legal cost of an accident at work?",
+              options: [
+              "Investigation, prosecution or fines",
+              "Staff anxiety only",
+              "Reduced morale",
+              "Time spent in induction",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.4",
+          questions: [
+            {
+              id: "ra-1-15",
+              question: "What is meant by the moral cost of work-related ill health?",
+              options: [
+              "The cost of replacing damaged tools",
+              "The human impact on injured workers and families",
+              "The fine issued by a court",
+              "The price of legal advice",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-15",
+              question: "How does risk assessment help prevent ill health at work?",
+              options: [
+              "By identifying harmful exposures and suitable controls",
+              "By removing all need for monitoring",
+              "By replacing safe systems of work",
+              "By focusing only on accidents",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.5",
+          questions: [
+            {
+              id: "ra-1-16",
+              question: "What is the main role of risk assessment in preventing accidents?",
+              options: [
+              "To predict staff absences",
+              "To identify hazards before they cause harm",
+              "To replace all training",
+              "To remove the need for supervision",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-16",
+              question: "A good risk assessment should ensure that:",
+              options: [
+              "Only financial risks are considered",
+              "Current controls are reasonable and remaining risk is reduced as low as reasonably practicable",
+              "Only managers see the results",
+              "It is never changed once completed",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "2.1",
+          questions: [
+            {
+              id: "ra-1-17",
+              question: "Which is a requirement of a risk assessment?",
+              options: [
+              "It should focus only on hazards that caused previous accidents",
+              "It should identify who may be harmed",
+              "It should be completed by employees only",
+              "It should not be reviewed once signed",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-17",
+              question: "After identifying hazards and deciding who might be harmed, what is the next step?",
+              options: [
+              "Evaluate the risks and decide on precautions",
+              "Buy PPE immediately",
+              "Remove all equipment",
+              "Record findings before checking controls",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "2.2",
+          questions: [
+            {
+              id: "ra-1-18",
+              question: "Which step comes first in a simple risk assessment process?",
+              options: [
+              "Review and revise",
+              "Identify the hazards",
+              "Record the findings",
+              "Consult insurers",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-18",
+              question: "Which of the following is an administrative control?",
+              options: [
+              "Elimination",
+              "Training and safe systems of work",
+              "Substitution",
+              "Enclosure",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "2.3",
+          questions: [
+            {
+              id: "ra-1-19",
+              question: "Which control measure sits highest in the hierarchy of control?",
+              options: [
+              "PPE",
+              "Elimination",
+              "Signs",
+              "Training",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-19",
+              question: "Which control measure is generally used last in the hierarchy?",
+              options: [
+              "PPE",
+              "Engineering controls",
+              "Elimination",
+              "Substitution",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "2.4",
+          questions: [
+            {
+              id: "ra-1-20",
+              question: "A simple method of evaluating risk may use which scale?",
+              options: [
+              "Safe, unsafe, dangerous",
+              "Low, medium, high",
+              "Cheap, moderate, expensive",
+              "Minor, average, complete",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "ra-2-20",
+              question: "Why is a simple risk evaluation method useful?",
+              options: [
+              "It helps show whether control measures reduce risk",
+              "It replaces the need to identify hazards",
+              "It removes the need to review assessments",
+              "It is only used after an accident",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+    ],
   },
 };

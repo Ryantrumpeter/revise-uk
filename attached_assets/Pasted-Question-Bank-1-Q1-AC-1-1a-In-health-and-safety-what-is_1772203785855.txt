@@ -1,0 +1,329 @@
+Question Bank 1
+
+Q1 [AC 1.1a]
+In health and safety, what is a hazard?
+A. The likelihood that harm will occur
+B. Anything with the potential to cause harm
+C. A written accident report
+D. A completed training record
+Answer: B
+
+Q2 [AC 1.1b]
+What does the term risk mean in relation to health and safety?
+A. A type of control measure
+B. The chance that a hazard may cause harm
+C. A legal document
+D. A workplace injury
+Answer: B
+
+Q3 [AC 1.1c]
+Which statement best defines an accident?
+A. An unplanned event that results in injury or damage
+B. A dangerous substance on site
+C. A hazard that has been removed
+D. A planned emergency procedure
+Answer: A
+
+Q4 [AC 1.1d]
+What is a near miss?
+A. An incident causing major injury
+B. An event that could have caused harm but did not
+C. A formal inspection
+D. A written method statement
+Answer: B
+
+Q5 [AC 1.1e]
+What is a risk assessment?
+A. A list of employees on shift
+B. A process for identifying hazards and deciding suitable controls
+C. A maintenance record
+D. A first-aid plan
+Answer: B
+
+Q6 [AC 1.1f]
+What is the purpose of the risk control hierarchy?
+A. To rank employees by responsibility
+B. To show the preferred order of control measures
+C. To record accidents by date
+D. To identify who needs training first
+Answer: B
+
+Q7 [AC 1.1g]
+If a risk assessment is described as suitable and sufficient, it means it:
+A. Has been completed quickly
+B. Covers the significant hazards and appropriate controls
+C. Has been signed by all staff
+D. Contains only legal terms
+Answer: B
+
+Q8 [AC 1.1h]
+In risk assessment, competence means having:
+A. Access to PPE only
+B. The right level of knowledge, training and experience
+C. Management authority
+D. A copy of the accident book
+Answer: B
+
+Q9 [AC 1.1i]
+The phrase so far as is reasonably practicable means:
+A. No money should ever be spent on safety
+B. Risk should be reduced unless the cost is grossly disproportionate to the benefit
+C. All risks can be ignored if work is urgent
+D. Only simple controls should be used
+Answer: B
+
+Q10 [AC 1.2]
+Which of the following is an employer duty in relation to risk assessment?
+A. Leaving staff to identify hazards without support
+B. Ensuring significant risks are assessed and controlled
+C. Avoiding written records
+D. Reviewing assessments only after prosecution
+Answer: B
+
+Q11 [AC 1.2]
+If an organisation has 5 or more employees, what is normally required of a risk assessment?
+A. It must be approved by a client
+B. It must be written down
+C. It must be completed daily
+D. It must be sent to the police
+Answer: B
+
+Q12 [AC 1.3]
+A major cause of workplace injury is:
+A. Effective housekeeping
+B. Slips, trips and falls
+C. Good supervision
+D. Suitable training
+Answer: B
+
+Q13 [AC 1.3]
+Which of the following is commonly linked to work-related ill health?
+A. Exposure to harmful substances
+B. Clear signage
+C. Safe systems of work
+D. Proper maintenance
+Answer: A
+
+Q14 [AC 1.4]
+Which of the following is a financial cost of work-related accidents?
+A. Loss of reputation
+B. Insurance increases and lost productivity
+C. Breach of moral duty
+D. Damage to staff morale only
+Answer: B
+
+Q15 [AC 1.4]
+What is meant by the moral cost of work-related ill health?
+A. The cost of replacing damaged tools
+B. The human impact on injured workers and families
+C. The fine issued by a court
+D. The price of legal advice
+Answer: B
+
+Q16 [AC 1.5]
+What is the main role of risk assessment in preventing accidents?
+A. To predict staff absences
+B. To identify hazards before they cause harm
+C. To replace all training
+D. To remove the need for supervision
+Answer: B
+
+Q17 [AC 2.1]
+Which is a requirement of a risk assessment?
+A. It should focus only on hazards that caused previous accidents
+B. It should identify who may be harmed
+C. It should be completed by employees only
+D. It should not be reviewed once signed
+Answer: B
+
+Q18 [AC 2.2]
+Which step comes first in a simple risk assessment process?
+A. Review and revise
+B. Identify the hazards
+C. Record the findings
+D. Consult insurers
+Answer: B
+
+Q19 [AC 2.3]
+Which control measure sits highest in the hierarchy of control?
+A. PPE
+B. Elimination
+C. Signs
+D. Training
+Answer: B
+
+Q20 [AC 2.4]
+A simple method of evaluating risk may use which scale?
+A. Safe, unsafe, dangerous
+B. Low, medium, high
+C. Cheap, moderate, expensive
+D. Minor, average, complete
+Answer: B
+
+Answer key, Bank 1:
+1 B, 2 B, 3 A, 4 B, 5 B, 6 B, 7 B, 8 B, 9 B, 10 B, 11 B, 12 B, 13 A, 14 B, 15 B, 16 B, 17 B, 18 B, 19 B, 20 B
+
+Question Bank 2
+
+Q1 [AC 1.1a]
+Which option best describes a hazard at work?
+A. The possibility that someone may be harmed
+B. Something that can cause injury or ill health
+C. A completed risk matrix
+D. An accident that has already happened
+Answer: B
+
+Q2 [AC 1.1b]
+In workplace safety, risk refers to:
+A. A list of control measures
+B. The likelihood and severity of harm from a hazard
+C. A warning sign
+D. A legal duty only
+Answer: B
+
+Q3 [AC 1.1c]
+An accident is best described as:
+A. A hazard that has been reported
+B. An undesired event causing harm, loss or damage
+C. A near miss recorded in the accident book
+D. A training failure
+Answer: B
+
+Q4 [AC 1.1d]
+Which example best shows a near miss?
+A. A worker breaks a finger using machinery
+B. A box falls from a shelf but lands without injuring anyone
+C. A spill causes a slip injury
+D. A worker receives first aid for a cut
+Answer: B
+
+Q5 [AC 1.1e]
+Why is a risk assessment carried out?
+A. To discipline employees
+B. To identify hazards and decide how risks will be controlled
+C. To reduce insurance paperwork only
+D. To replace workplace inspections
+Answer: B
+
+Q6 [AC 1.1f]
+The hierarchy of control is used to:
+A. Choose control measures in order of effectiveness
+B. Record who is responsible for accidents
+C. Rank hazards by colour
+D. Show who signs a policy
+Answer: A
+
+Q7 [AC 1.1g]
+A suitable and sufficient risk assessment should:
+A. Include all trivial details but ignore major issues
+B. Address the significant hazards and relevant controls
+C. Be written in complex legal language
+D. Be completed only after an incident
+Answer: B
+
+Q8 [AC 1.1h]
+A competent person carrying out a risk assessment should have:
+A. Only managerial authority
+B. Appropriate training, knowledge and experience
+C. The longest service in the organisation
+D. Access to all company records
+Answer: B
+
+Q9 [AC 1.1i]
+Reducing risk so far as is reasonably practicable means:
+A. Doing nothing unless an accident happens
+B. Balancing the level of risk against the time, trouble and cost of controls
+C. Using the cheapest controls available
+D. Only controlling risks that are easy to fix
+Answer: B
+
+Q10 [AC 1.2]
+What should employers do with risk assessments after an accident or near miss?
+A. Archive them permanently
+B. Review and update them if needed
+C. Ignore them if no one was prosecuted
+D. Rewrite them from scratch every time
+Answer: B
+
+Q11 [AC 1.2]
+Which of the following is part of employer duty in relation to risk assessment?
+A. Consulting employees and/or their representatives
+B. Keeping the findings confidential from employees
+C. Avoiding written records
+D. Leaving precautions to individual judgement
+Answer: A
+
+Q12 [AC 1.3]
+Which of the following is a common cause of work-related fatalities?
+A. Being struck by moving vehicles
+B. Reading safety signs
+C. Wearing PPE
+D. Completing inductions
+Answer: A
+
+Q13 [AC 1.3]
+Work-related ill health may be caused by:
+A. Exposure to noise, dust or hazardous substances
+B. Good welfare arrangements
+C. Effective risk control
+D. Proper supervision
+Answer: A
+
+Q14 [AC 1.4]
+Which of the following is a legal cost of an accident at work?
+A. Investigation, prosecution or fines
+B. Staff anxiety only
+C. Reduced morale
+D. Time spent in induction
+Answer: A
+
+Q15 [AC 1.5]
+How does risk assessment help prevent ill health at work?
+A. By identifying harmful exposures and suitable controls
+B. By removing all need for monitoring
+C. By replacing safe systems of work
+D. By focusing only on accidents
+Answer: A
+
+Q16 [AC 2.1]
+A good risk assessment should ensure that:
+A. Only financial risks are considered
+B. Current controls are reasonable and remaining risk is reduced as low as reasonably practicable
+C. Only managers see the results
+D. It is never changed once completed
+Answer: B
+
+Q17 [AC 2.2]
+After identifying hazards and deciding who might be harmed, what is the next step?
+A. Evaluate the risks and decide on precautions
+B. Buy PPE immediately
+C. Remove all equipment
+D. Record findings before checking controls
+Answer: A
+
+Q18 [AC 2.3]
+Which of the following is an administrative control?
+A. Elimination
+B. Training and safe systems of work
+C. Substitution
+D. Enclosure
+Answer: B
+
+Q19 [AC 2.3]
+Which control measure is generally used last in the hierarchy?
+A. PPE
+B. Engineering controls
+C. Elimination
+D. Substitution
+Answer: A
+
+Q20 [AC 2.4]
+Why is a simple risk evaluation method useful?
+A. It helps show whether control measures reduce risk
+B. It replaces the need to identify hazards
+C. It removes the need to review assessments
+D. It is only used after an accident
+Answer: A
+
+Answer key, Bank 2:
+1 B, 2 B, 3 B, 4 B, 5 B, 6 A, 7 B, 8 B, 9 B, 10 B, 11 A, 12 A, 13 A, 14 A, 15 A, 16 B, 17 A, 18 B, 19 A, 20 A
