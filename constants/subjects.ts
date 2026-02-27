@@ -51,6 +51,7 @@ export const SUBJECTS: Subject[] = [
     description: "",
     topics: [
       { id: "manual-handling", title: "Level 2 Manual Handling", questionCount: 80, icon: "body-outline" },
+      { id: "coshh", title: "COSHH", questionCount: 80, icon: "flask-outline" },
     ],
   },
   {

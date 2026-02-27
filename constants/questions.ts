@@ -12973,5 +12973,987 @@ export const QUESTION_BANK: QuestionBank = {
           ],
         },
     ],
+    "coshh": [
+        {
+          ac: "1",
+          questions: [
+            {
+              id: "coshh-1-1",
+              question: "Which of the following is an employer duty under COSHH?",
+              options: [
+              "Leaving staff to decide their own controls",
+              "Providing safe systems for handling hazardous substances",
+              "Allowing substances to be stored anywhere",
+              "Asking staff to buy their own PPE",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-1",
+              question: "Which of the following is part of an employer\'s COSHH duty?",
+              options: [
+              "Providing information, training and instruction",
+              "Letting workers invent their own procedures",
+              "Removing all warning labels",
+              "Storing substances without assessment",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-3-1",
+              question: "What is an employee\'s key responsibility under COSHH?",
+              options: [
+              "Designing company policy",
+              "Using control measures provided",
+              "Buying all cleaning chemicals",
+              "Writing the Safety Data Sheet",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-4-1",
+              question: "Which of the following is part of safe employer practice under COSHH?",
+              options: [
+              "Assessing risks from hazardous substances",
+              "Using unmarked containers",
+              "Leaving disposal methods unclear",
+              "Avoiding all staff instruction",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "2",
+          questions: [
+            {
+              id: "coshh-1-2",
+              question: "What is an employee expected to do when working with hazardous substances?",
+              options: [
+              "Ignore labels if the substance is familiar",
+              "Follow training, instructions and control measures",
+              "Decant substances into any available container",
+              "Use personal judgement instead of procedure",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-2",
+              question: "Ignoring COSHH duties could lead to:",
+              options: [
+              "Better staff morale automatically",
+              "Increased illness and enforcement action",
+              "Fewer incidents being reported",
+              "Less need for control measures",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-2",
+              question: "Which activity forms part of safe working with hazardous substances?",
+              options: [
+              "Correct storage and disposal",
+              "Reusing unlabelled containers",
+              "Mixing unknown chemicals",
+              "Leaving lids off for access",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-2",
+              question: "Which consequence may follow if COSHH duties are not met?",
+              options: [
+              "Fewer legal concerns",
+              "Increased claims and prosecutions",
+              "Better staff retention automatically",
+              "Lower need for supervision",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "3",
+          questions: [
+            {
+              id: "coshh-1-3",
+              question: "A likely consequence of failing to meet COSHH duties is:",
+              options: [
+              "Fewer workplace incidents",
+              "Harm to health and possible legal action",
+              "Reduced need for supervision",
+              "Lower business costs",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-3",
+              question: "For an organisation, non-compliance with COSHH may result in:",
+              options: [
+              "Lower claims and fewer complaints",
+              "Damage to reputation and financial cost",
+              "Reduced training needs",
+              "Less paperwork",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-3",
+              question: "A likely outcome of poor COSHH compliance is:",
+              options: [
+              "Reduced health risks",
+              "Increased absence due to ill-health",
+              "Less need for training",
+              "Lower insurance concerns",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-4-3",
+              question: "In health and safety terms, risk assessment means:",
+              options: [
+              "A process for identifying hazards and evaluating risks",
+              "A monthly chemical order form",
+              "A list of cleaning products",
+              "A type of warning sign",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "4",
+          questions: [
+            {
+              id: "coshh-1-4",
+              question: "In workplace safety, what is meant by the term risk?",
+              options: [
+              "A piece of safety equipment",
+              "The likelihood that harm may occur",
+              "The colour of a warning label",
+              "The person carrying out the task",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-4",
+              question: "Which option best describes risk?",
+              options: [
+              "A warning symbol",
+              "The chance that a hazard will cause harm",
+              "A type of chemical storage area",
+              "A safe working method",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-4",
+              question: "Which term means anything with the potential to cause harm to health?",
+              options: [
+              "Incident",
+              "Hazardous substance",
+              "Risk review",
+              "Safe system",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-4-4",
+              question: "Which option is an example of a hazardous substance in gaseous form?",
+              options: [
+              "Vapour",
+              "Paste",
+              "Granules",
+              "Gel",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5",
+          questions: [
+            {
+              id: "coshh-1-5",
+              question: "Which statement best defines a hazardous substance?",
+              options: [
+              "Any substance that is expensive to replace",
+              "A substance with the potential to cause harm to health",
+              "A substance that smells unpleasant",
+              "Any liquid used at work",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-5",
+              question: "A hazardous substance is one that:",
+              options: [
+              "Has no effect unless swallowed",
+              "Can cause harm to health",
+              "Is only dangerous outside work",
+              "Is expensive to handle",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-5",
+              question: "A substance that cannot easily be seen may still be hazardous in the form of a:",
+              options: [
+              "Vapour",
+              "Brick",
+              "Tool",
+              "Cable",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-5",
+              question: "Which of the following is a possible form of a hazardous substance?",
+              options: [
+              "Liquid",
+              "Sound",
+              "Temperature",
+              "Light",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "6",
+          questions: [
+            {
+              id: "coshh-1-6",
+              question: "What is a risk assessment?",
+              options: [
+              "A list of staff qualifications",
+              "A process of identifying hazards and deciding controls",
+              "A stock-check form",
+              "A first-aid checklist",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-6",
+              question: "Which statement best explains a risk assessment?",
+              options: [
+              "A record of past accidents only",
+              "A process used to identify hazards and control risks",
+              "A cleaning rota",
+              "A list of emergency contacts",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-6",
+              question: "Which of the following is an example of a solid hazardous substance?",
+              options: [
+              "Powder",
+              "Gas",
+              "Mist",
+              "Steam",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-6",
+              question: "Which health effect may result from breathing in hazardous fumes over time?",
+              options: [
+              "Respiratory illness",
+              "Improved lung capacity",
+              "Better memory",
+              "Enhanced hearing",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "7",
+          questions: [
+            {
+              id: "coshh-1-7",
+              question: "Which of the following is a form that a hazardous substance can take?",
+              options: [
+              "Noise",
+              "Gas",
+              "Heat",
+              "Vibration",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-7",
+              question: "Which of the following is a liquid hazardous substance?",
+              options: [
+              "Bleach",
+              "Dust cloud",
+              "Vapour",
+              "Fume",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-3-7",
+              question: "Which short-term health effect may follow exposure to a hazardous substance?",
+              options: [
+              "Nausea",
+              "Improved circulation",
+              "Better eyesight",
+              "Increased strength",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-7",
+              question: "Which route of entry involves hazardous substances getting into cuts or punctures?",
+              options: [
+              "Ingestion",
+              "Injection",
+              "Absorption",
+              "Inhalation",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "8",
+          questions: [
+            {
+              id: "coshh-1-8",
+              question: "Which example shows a hazardous substance in solid form?",
+              options: [
+              "Vapour",
+              "Powder",
+              "Mist",
+              "Steam",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-8",
+              question: "Which long-term effect may follow repeated exposure to hazardous substances?",
+              options: [
+              "Cancer",
+              "Sunburn",
+              "Tooth decay",
+              "Improved lung function",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-3-8",
+              question: "Which effect is most associated with some corrosive substances?",
+              options: [
+              "Skin burns",
+              "Better grip",
+              "Improved alertness",
+              "Muscle growth",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-8",
+              question: "Eating food with contaminated hands may lead to:",
+              options: [
+              "Inhalation",
+              "Ingestion",
+              "Absorption",
+              "Elimination",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "9",
+          questions: [
+            {
+              id: "coshh-1-9",
+              question: "Which health effect may result from exposure to hazardous substances?",
+              options: [
+              "Improved breathing",
+              "Skin irritation",
+              "Better vision",
+              "Increased appetite",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-9",
+              question: "Exposure to hazardous substances may affect health by causing:",
+              options: [
+              "Respiratory conditions",
+              "Better stamina",
+              "Faster healing",
+              "Improved concentration",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-3-9",
+              question: "A hazardous substance entering through the skin is known as:",
+              options: [
+              "Inhalation",
+              "Ingestion",
+              "Absorption",
+              "Reflection",
+              ],
+              correctAnswer: 2,
+            },
+            {
+              id: "coshh-4-9",
+              question: "What should happen at the end of the risk assessment process?",
+              options: [
+              "Controls should be reviewed to ensure they remain effective",
+              "The assessment should be discarded",
+              "All substances should be removed automatically",
+              "PPE should always be increased",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "10",
+          questions: [
+            {
+              id: "coshh-1-10",
+              question: "Which is a route by which hazardous substances can enter the body?",
+              options: [
+              "Reflection",
+              "Inhalation",
+              "Hearing",
+              "Stretching",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-10",
+              question: "Swallowing a hazardous substance is known as:",
+              options: [
+              "Injection",
+              "Inhalation",
+              "Ingestion",
+              "Absorption",
+              ],
+              correctAnswer: 2,
+            },
+            {
+              id: "coshh-3-10",
+              question: "Breathing in harmful dust is an example of:",
+              options: [
+              "Ingestion",
+              "Injection",
+              "Inhalation",
+              "Absorption",
+              ],
+              correctAnswer: 2,
+            },
+            {
+              id: "coshh-4-10",
+              question: "Which is part of a standard risk assessment process?",
+              options: [
+              "Recording findings",
+              "Ignoring low-likelihood hazards",
+              "Avoiding consultation",
+              "Replacing all substances immediately",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "11",
+          questions: [
+            {
+              id: "coshh-1-11",
+              question: "If a contaminated sharp object pierces the skin, this is known as:",
+              options: [
+              "Absorption",
+              "Ingestion",
+              "Injection",
+              "Inhalation",
+              ],
+              correctAnswer: 2,
+            },
+            {
+              id: "coshh-2-11",
+              question: "What should happen after risks have been evaluated?",
+              options: [
+              "Findings should be recorded and controls implemented",
+              "The substance should always be banned",
+              "Labels should be removed",
+              "Staff should decide individually what to do",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-3-11",
+              question: "Which step comes before recording findings in a risk assessment?",
+              options: [
+              "Identify hazards and evaluate risks",
+              "Dispose of all substances",
+              "Train only new starters",
+              "Call the supplier",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-11",
+              question: "Risk assessments contribute to safety by:",
+              options: [
+              "Helping stop accidents before they happen",
+              "Replacing emergency procedures",
+              "Removing the need for labels",
+              "Focusing only on severe injuries after the event",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "12",
+          questions: [
+            {
+              id: "coshh-1-12",
+              question: "What is the first step in the risk assessment process?",
+              options: [
+              "Record findings",
+              "Review controls",
+              "Identify hazards",
+              "Buy PPE",
+              ],
+              correctAnswer: 2,
+            },
+            {
+              id: "coshh-2-12",
+              question: "Why should risk assessments be reviewed?",
+              options: [
+              "To make paperwork longer",
+              "To check that controls remain effective",
+              "To avoid training staff",
+              "To replace incident reporting",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-12",
+              question: "Why are risk assessments important in COSHH?",
+              options: [
+              "They remove the need for procedures",
+              "They help prevent harm by controlling exposure",
+              "They ensure all substances are banned",
+              "They replace labels",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-4-12",
+              question: "Which control measure is lowest in the hierarchy?",
+              options: [
+              "Elimination",
+              "Substitution",
+              "Engineering controls",
+              "PPE",
+              ],
+              correctAnswer: 3,
+            },
+          ],
+        },
+        {
+          ac: "13",
+          questions: [
+            {
+              id: "coshh-1-13",
+              question: "After identifying hazards, the next stage is to:",
+              options: [
+              "Ignore low-level risks",
+              "Evaluate the risks and decide controls",
+              "Dispose of all substances",
+              "Call emergency services",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-13",
+              question: "Risk assessments reduce accidents because they:",
+              options: [
+              "Delay action until an incident occurs",
+              "Help identify hazards before harm happens",
+              "Remove all responsibility from staff",
+              "Focus only on PPE",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-13",
+              question: "Risk assessments support safer work by:",
+              options: [
+              "Waiting for an accident before acting",
+              "Helping employers decide suitable controls",
+              "Focusing on cost only",
+              "Avoiding staff consultation",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-4-13",
+              question: "Changing the process so less hazardous substance is produced is an example of:",
+              options: [
+              "Engineering control",
+              "Ingestion control",
+              "First aid",
+              "Labelling only",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "14",
+          questions: [
+            {
+              id: "coshh-1-14",
+              question: "How do risk assessments help reduce ill-health at work?",
+              options: [
+              "By removing the need for training",
+              "By identifying hazards and applying control measures",
+              "By focusing only on major accidents",
+              "By replacing supervision",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-14",
+              question: "Which control comes before PPE in the hierarchy?",
+              options: [
+              "Substitution",
+              "Reporting",
+              "Compensation",
+              "Inspection only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-3-14",
+              question: "Which is an engineering control?",
+              options: [
+              "Wearing gloves",
+              "Fully enclosing a process",
+              "Reducing time spent on a task",
+              "Reading a notice",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-4-14",
+              question: "Which symbol indicates a substance hazardous to the environment?",
+              options: [
+              "Flame over circle",
+              "Dead tree and fish",
+              "Gas cylinder",
+              "Exclamation mark only",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "15",
+          questions: [
+            {
+              id: "coshh-1-15",
+              question: "What is the main aim of the risk control hierarchy?",
+              options: [
+              "To ensure PPE is always used first",
+              "To eliminate or minimise exposure",
+              "To avoid recording incidents",
+              "To speed up the task",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-15",
+              question: "Replacing a harmful chemical with a less harmful one is called:",
+              options: [
+              "Elimination",
+              "Substitution",
+              "Absorption",
+              "Isolation failure",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-15",
+              question: "Reducing the amount of time workers are exposed is an example of:",
+              options: [
+              "Administrative control",
+              "Elimination",
+              "Substitution",
+              "Acute toxicity",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-15",
+              question: "Which symbol is used for gas under pressure?",
+              options: [
+              "Gas cylinder",
+              "Skull and crossbones",
+              "Corrosion",
+              "Environment",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "16",
+          questions: [
+            {
+              id: "coshh-1-16",
+              question: "Which control measure sits highest in the hierarchy?",
+              options: [
+              "PPE",
+              "Administrative controls",
+              "Elimination",
+              "Training",
+              ],
+              correctAnswer: 2,
+            },
+            {
+              id: "coshh-2-16",
+              question: "Which symbol is used for substances that are flammable?",
+              options: [
+              "Flame",
+              "Corrosion",
+              "Dead tree and fish",
+              "Health hazard silhouette",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-3-16",
+              question: "Which COSHH symbol warns that a substance is corrosive?",
+              options: [
+              "Test tubes damaging a hand/surface",
+              "Skull and crossbones",
+              "Flame",
+              "Exploding bomb",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-16",
+              question: "Which type of information is especially useful for safe identification of a hazardous substance?",
+              options: [
+              "Labelling",
+              "Staff uniform colour",
+              "Delivery driver name",
+              "Room booking sheet",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "17",
+          questions: [
+            {
+              id: "coshh-1-17",
+              question: "Which COSHH symbol shows acute toxicity?",
+              options: [
+              "Flame",
+              "Skull and crossbones",
+              "Exclamation mark",
+              "Gas cylinder",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-17",
+              question: "Which symbol indicates a substance may cause serious longer-term health effects?",
+              options: [
+              "Gas cylinder",
+              "Serious health hazard silhouette",
+              "Exploding bomb",
+              "Flame over circle",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-17",
+              question: "What should labels on hazardous substances help workers do?",
+              options: [
+              "Recognise the substance and its hazards",
+              "Track payroll",
+              "Check holiday entitlement",
+              "Identify the cheapest supplier",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-17",
+              question: "Why should workers consult the Safety Data Sheet?",
+              options: [
+              "To check promotional offers",
+              "To understand hazards, precautions and emergency action",
+              "To compare suppliers only",
+              "To avoid reading labels",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "18",
+          questions: [
+            {
+              id: "coshh-1-18",
+              question: "Which source should be checked for safe storage, handling and disposal information?",
+              options: [
+              "Staff rota",
+              "Safety Data Sheet",
+              "Wage slip",
+              "Delivery note only",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-18",
+              question: "Which information source helps identify emergency measures and first aid?",
+              options: [
+              "Product advert",
+              "Safety Data Sheet",
+              "Delivery schedule",
+              "Staff noticeboard",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-18",
+              question: "For safe use of a hazardous substance, workers should refer to:",
+              options: [
+              "Social media comments",
+              "Labels and Safety Data Sheets",
+              "Verbal rumours only",
+              "Cleaning rota alone",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-4-18",
+              question: "Which procedure should be in place for hazardous substance incidents?",
+              options: [
+              "Emergency arrangements for spills and accidents",
+              "A rule to clean everything immediately",
+              "A policy to ignore near misses",
+              "A ban on all reporting",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "19",
+          questions: [
+            {
+              id: "coshh-1-19",
+              question: "What is the main purpose of a product label on a hazardous substance?",
+              options: [
+              "To advertise the brand",
+              "To identify hazards and key precautions",
+              "To show the price",
+              "To record staff signatures",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-19",
+              question: "What general procedure should be in place for spillages?",
+              options: [
+              "Staff improvise each time",
+              "Clear emergency procedures and reporting arrangements",
+              "Always mop it immediately without checking",
+              "Wait until the end of the shift",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-19",
+              question: "If there is an accident involving a hazardous substance, procedures should include:",
+              options: [
+              "Reporting and emergency response arrangements",
+              "Deleting all records",
+              "Waiting to see if symptoms develop",
+              "Continuing work as normal",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "coshh-4-19",
+              question: "Why should near misses involving hazardous substances be reported?",
+              options: [
+              "Because they show where controls may need improving",
+              "Because they always involve injury",
+              "Because they replace risk assessments",
+              "Because they reduce labelling needs",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "20",
+          questions: [
+            {
+              id: "coshh-1-20",
+              question: "What should happen first in an incident involving a hazardous substance?",
+              options: [
+              "Clean it up immediately without checking",
+              "Identify the substance and assess the risk",
+              "Restart work as quickly as possible",
+              "Dispose of all stock nearby",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-2-20",
+              question: "A near miss involving hazardous substances should be:",
+              options: [
+              "Ignored because nobody was hurt",
+              "Reported and dealt with under site procedures",
+              "Recorded only if a customer saw it",
+              "Left to the next shift",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-3-20",
+              question: "What is the main reason for having COSHH incident procedures?",
+              options: [
+              "To reduce stock levels",
+              "To make sure incidents are dealt with safely and promptly",
+              "To avoid all training",
+              "To stop labels being used",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "coshh-4-20",
+              question: "Which of the following is part of safe employee practice?",
+              options: [
+              "Following procedures for storage, handling and disposal",
+              "Mixing substances to save time",
+              "Removing labels after opening",
+              "Using damaged containers until empty",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+    ],
   },
 };

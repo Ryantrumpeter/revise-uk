@@ -1,0 +1,659 @@
+Question Bank 1
+
+Q1 [AC 1.1]
+Which of the following is an employer duty under COSHH?
+A. Leaving staff to decide their own controls
+B. Providing safe systems for handling hazardous substances
+C. Allowing substances to be stored anywhere
+D. Asking staff to buy their own PPE
+Answer: B
+
+Q2 [AC 1.1]
+What is an employee expected to do when working with hazardous substances?
+A. Ignore labels if the substance is familiar
+B. Follow training, instructions and control measures
+C. Decant substances into any available container
+D. Use personal judgement instead of procedure
+Answer: B
+
+Q3 [AC 1.2]
+A likely consequence of failing to meet COSHH duties is:
+A. Fewer workplace incidents
+B. Harm to health and possible legal action
+C. Reduced need for supervision
+D. Lower business costs
+Answer: B
+
+Q4 [AC 2.1]
+In workplace safety, what is meant by the term risk?
+A. A piece of safety equipment
+B. The likelihood that harm may occur
+C. The colour of a warning label
+D. The person carrying out the task
+Answer: B
+
+Q5 [AC 2.1]
+Which statement best defines a hazardous substance?
+A. Any substance that is expensive to replace
+B. A substance with the potential to cause harm to health
+C. A substance that smells unpleasant
+D. Any liquid used at work
+Answer: B
+
+Q6 [AC 2.1]
+What is a risk assessment?
+A. A list of staff qualifications
+B. A process of identifying hazards and deciding controls
+C. A stock-check form
+D. A first-aid checklist
+Answer: B
+
+Q7 [AC 2.2]
+Which of the following is a form that a hazardous substance can take?
+A. Noise
+B. Gas
+C. Heat
+D. Vibration
+Answer: B
+
+Q8 [AC 2.2]
+Which example shows a hazardous substance in solid form?
+A. Vapour
+B. Powder
+C. Mist
+D. Steam
+Answer: B
+
+Q9 [AC 2.3]
+Which health effect may result from exposure to hazardous substances?
+A. Improved breathing
+B. Skin irritation
+C. Better vision
+D. Increased appetite
+Answer: B
+
+Q10 [AC 2.4]
+Which is a route by which hazardous substances can enter the body?
+A. Reflection
+B. Inhalation
+C. Hearing
+D. Stretching
+Answer: B
+
+Q11 [AC 2.4]
+If a contaminated sharp object pierces the skin, this is known as:
+A. Absorption
+B. Ingestion
+C. Injection
+D. Inhalation
+Answer: C
+
+Q12 [AC 3.1]
+What is the first step in the risk assessment process?
+A. Record findings
+B. Review controls
+C. Identify hazards
+D. Buy PPE
+Answer: C
+
+Q13 [AC 3.1]
+After identifying hazards, the next stage is to:
+A. Ignore low-level risks
+B. Evaluate the risks and decide controls
+C. Dispose of all substances
+D. Call emergency services
+Answer: B
+
+Q14 [AC 3.2]
+How do risk assessments help reduce ill-health at work?
+A. By removing the need for training
+B. By identifying hazards and applying control measures
+C. By focusing only on major accidents
+D. By replacing supervision
+Answer: B
+
+Q15 [AC 3.3]
+What is the main aim of the risk control hierarchy?
+A. To ensure PPE is always used first
+B. To eliminate or minimise exposure
+C. To avoid recording incidents
+D. To speed up the task
+Answer: B
+
+Q16 [AC 3.3]
+Which control measure sits highest in the hierarchy?
+A. PPE
+B. Administrative controls
+C. Elimination
+D. Training
+Answer: C
+
+Q17 [AC 4.1]
+Which COSHH symbol shows acute toxicity?
+A. Flame
+B. Skull and crossbones
+C. Exclamation mark
+D. Gas cylinder
+Answer: B
+
+Q18 [AC 4.2]
+Which source should be checked for safe storage, handling and disposal information?
+A. Staff rota
+B. Safety Data Sheet
+C. Wage slip
+D. Delivery note only
+Answer: B
+
+Q19 [AC 4.2]
+What is the main purpose of a product label on a hazardous substance?
+A. To advertise the brand
+B. To identify hazards and key precautions
+C. To show the price
+D. To record staff signatures
+Answer: B
+
+Q20 [AC 4.3]
+What should happen first in an incident involving a hazardous substance?
+A. Clean it up immediately without checking
+B. Identify the substance and assess the risk
+C. Restart work as quickly as possible
+D. Dispose of all stock nearby
+Answer: B
+
+Answer key, Bank 1:
+1 B, 2 B, 3 B, 4 B, 5 B, 6 B, 7 B, 8 B, 9 B, 10 B, 11 C, 12 C, 13 B, 14 B, 15 B, 16 C, 17 B, 18 B, 19 B, 20 B
+
+Question Bank 2
+
+Q1 [AC 1.1]
+Which of the following is part of an employer’s COSHH duty?
+A. Providing information, training and instruction
+B. Letting workers invent their own procedures
+C. Removing all warning labels
+D. Storing substances without assessment
+Answer: A
+
+Q2 [AC 1.2]
+Ignoring COSHH duties could lead to:
+A. Better staff morale automatically
+B. Increased illness and enforcement action
+C. Fewer incidents being reported
+D. Less need for control measures
+Answer: B
+
+Q3 [AC 1.2]
+For an organisation, non-compliance with COSHH may result in:
+A. Lower claims and fewer complaints
+B. Damage to reputation and financial cost
+C. Reduced training needs
+D. Less paperwork
+Answer: B
+
+Q4 [AC 2.1]
+Which option best describes risk?
+A. A warning symbol
+B. The chance that a hazard will cause harm
+C. A type of chemical storage area
+D. A safe working method
+Answer: B
+
+Q5 [AC 2.1]
+A hazardous substance is one that:
+A. Has no effect unless swallowed
+B. Can cause harm to health
+C. Is only dangerous outside work
+D. Is expensive to handle
+Answer: B
+
+Q6 [AC 2.1]
+Which statement best explains a risk assessment?
+A. A record of past accidents only
+B. A process used to identify hazards and control risks
+C. A cleaning rota
+D. A list of emergency contacts
+Answer: B
+
+Q7 [AC 2.2]
+Which of the following is a liquid hazardous substance?
+A. Bleach
+B. Dust cloud
+C. Vapour
+D. Fume
+Answer: A
+
+Q8 [AC 2.3]
+Which long-term effect may follow repeated exposure to hazardous substances?
+A. Cancer
+B. Sunburn
+C. Tooth decay
+D. Improved lung function
+Answer: A
+
+Q9 [AC 2.3]
+Exposure to hazardous substances may affect health by causing:
+A. Respiratory conditions
+B. Better stamina
+C. Faster healing
+D. Improved concentration
+Answer: A
+
+Q10 [AC 2.4]
+Swallowing a hazardous substance is known as:
+A. Injection
+B. Inhalation
+C. Ingestion
+D. Absorption
+Answer: C
+
+Q11 [AC 3.1]
+What should happen after risks have been evaluated?
+A. Findings should be recorded and controls implemented
+B. The substance should always be banned
+C. Labels should be removed
+D. Staff should decide individually what to do
+Answer: A
+
+Q12 [AC 3.1]
+Why should risk assessments be reviewed?
+A. To make paperwork longer
+B. To check that controls remain effective
+C. To avoid training staff
+D. To replace incident reporting
+Answer: B
+
+Q13 [AC 3.2]
+Risk assessments reduce accidents because they:
+A. Delay action until an incident occurs
+B. help identify hazards before harm happens
+C. remove all responsibility from staff
+D. focus only on PPE
+Answer: B
+
+Q14 [AC 3.3]
+Which control comes before PPE in the hierarchy?
+A. Substitution
+B. Reporting
+C. Compensation
+D. Inspection only
+Answer: A
+
+Q15 [AC 3.3]
+Replacing a harmful chemical with a less harmful one is called:
+A. Elimination
+B. Substitution
+C. Absorption
+D. Isolation failure
+Answer: B
+
+Q16 [AC 4.1]
+Which symbol is used for substances that are flammable?
+A. Flame
+B. Corrosion
+C. Dead tree and fish
+D. Health hazard silhouette
+Answer: A
+
+Q17 [AC 4.1]
+Which symbol indicates a substance may cause serious longer-term health effects?
+A. Gas cylinder
+B. Serious health hazard silhouette
+C. Exploding bomb
+D. Flame over circle
+Answer: B
+
+Q18 [AC 4.2]
+Which information source helps identify emergency measures and first aid?
+A. Product advert
+B. Safety Data Sheet
+C. Delivery schedule
+D. Staff noticeboard
+Answer: B
+
+Q19 [AC 4.3]
+What general procedure should be in place for spillages?
+A. Staff improvise each time
+B. Clear emergency procedures and reporting arrangements
+C. Always mop it immediately without checking
+D. Wait until the end of the shift
+Answer: B
+
+Q20 [AC 4.3]
+A near miss involving hazardous substances should be:
+A. Ignored because nobody was hurt
+B. Reported and dealt with under site procedures
+C. Recorded only if a customer saw it
+D. Left to the next shift
+Answer: B
+
+Answer key, Bank 2:
+1 A, 2 B, 3 B, 4 B, 5 B, 6 B, 7 A, 8 A, 9 A, 10 C, 11 A, 12 B, 13 B, 14 A, 15 B, 16 A, 17 B, 18 B, 19 B, 20 B
+
+Question Bank 3
+
+Q1 [AC 1.1]
+What is an employee’s key responsibility under COSHH?
+A. Designing company policy
+B. Using control measures provided
+C. Buying all cleaning chemicals
+D. Writing the Safety Data Sheet
+Answer: B
+
+Q2 [AC 1.1]
+Which activity forms part of safe working with hazardous substances?
+A. Correct storage and disposal
+B. Reusing unlabelled containers
+C. Mixing unknown chemicals
+D. Leaving lids off for access
+Answer: A
+
+Q3 [AC 1.2]
+A likely outcome of poor COSHH compliance is:
+A. Reduced health risks
+B. Increased absence due to ill-health
+C. Less need for training
+D. Lower insurance concerns
+Answer: B
+
+Q4 [AC 2.1]
+Which term means anything with the potential to cause harm to health?
+A. Incident
+B. Hazardous substance
+C. Risk review
+D. Safe system
+Answer: B
+
+Q5 [AC 2.2]
+A substance that cannot easily be seen may still be hazardous in the form of a:
+A. Vapour
+B. Brick
+C. Tool
+D. Cable
+Answer: A
+
+Q6 [AC 2.2]
+Which of the following is an example of a solid hazardous substance?
+A. Powder
+B. Gas
+C. Mist
+D. Steam
+Answer: A
+
+Q7 [AC 2.3]
+Which short-term health effect may follow exposure to a hazardous substance?
+A. Nausea
+B. Improved circulation
+C. Better eyesight
+D. Increased strength
+Answer: A
+
+Q8 [AC 2.3]
+Which effect is most associated with some corrosive substances?
+A. Skin burns
+B. Better grip
+C. Improved alertness
+D. Muscle growth
+Answer: A
+
+Q9 [AC 2.4]
+A hazardous substance entering through the skin is known as:
+A. Inhalation
+B. Ingestion
+C. Absorption
+D. Reflection
+Answer: C
+
+Q10 [AC 2.4]
+Breathing in harmful dust is an example of:
+A. Ingestion
+B. Injection
+C. Inhalation
+D. Absorption
+Answer: C
+
+Q11 [AC 3.1]
+Which step comes before recording findings in a risk assessment?
+A. Identify hazards and evaluate risks
+B. Dispose of all substances
+C. Train only new starters
+D. Call the supplier
+Answer: A
+
+Q12 [AC 3.2]
+Why are risk assessments important in COSHH?
+A. They remove the need for procedures
+B. They help prevent harm by controlling exposure
+C. They ensure all substances are banned
+D. They replace labels
+Answer: B
+
+Q13 [AC 3.2]
+Risk assessments support safer work by:
+A. waiting for an accident before acting
+B. helping employers decide suitable controls
+C. focusing on cost only
+D. avoiding staff consultation
+Answer: B
+
+Q14 [AC 3.3]
+Which is an engineering control?
+A. Wearing gloves
+B. Fully enclosing a process
+C. Reducing time spent on a task
+D. Reading a notice
+Answer: B
+
+Q15 [AC 3.3]
+Reducing the amount of time workers are exposed is an example of:
+A. Administrative control
+B. Elimination
+C. Substitution
+D. Acute toxicity
+Answer: A
+
+Q16 [AC 4.1]
+Which COSHH symbol warns that a substance is corrosive?
+A. Test tubes damaging a hand/surface
+B. Skull and crossbones
+C. Flame
+D. Exploding bomb
+Answer: A
+
+Q17 [AC 4.2]
+What should labels on hazardous substances help workers do?
+A. Recognise the substance and its hazards
+B. Track payroll
+C. Check holiday entitlement
+D. Identify the cheapest supplier
+Answer: A
+
+Q18 [AC 4.2]
+For safe use of a hazardous substance, workers should refer to:
+A. Social media comments
+B. Labels and Safety Data Sheets
+C. Verbal rumours only
+D. Cleaning rota alone
+Answer: B
+
+Q19 [AC 4.3]
+If there is an accident involving a hazardous substance, procedures should include:
+A. Reporting and emergency response arrangements
+B. Deleting all records
+C. Waiting to see if symptoms develop
+D. Continuing work as normal
+Answer: A
+
+Q20 [AC 4.3]
+What is the main reason for having COSHH incident procedures?
+A. To reduce stock levels
+B. To make sure incidents are dealt with safely and promptly
+C. To avoid all training
+D. To stop labels being used
+Answer: B
+
+Answer key, Bank 3:
+1 B, 2 A, 3 B, 4 B, 5 A, 6 A, 7 A, 8 A, 9 C, 10 C, 11 A, 12 B, 13 B, 14 B, 15 A, 16 A, 17 A, 18 B, 19 A, 20 B
+
+Question Bank 4
+
+Q1 [AC 1.1]
+Which of the following is part of safe employer practice under COSHH?
+A. Assessing risks from hazardous substances
+B. Using unmarked containers
+C. Leaving disposal methods unclear
+D. Avoiding all staff instruction
+Answer: A
+
+Q2 [AC 1.2]
+Which consequence may follow if COSHH duties are not met?
+A. Fewer legal concerns
+B. Increased claims and prosecutions
+C. Better staff retention automatically
+D. Lower need for supervision
+Answer: B
+
+Q3 [AC 2.1]
+In health and safety terms, risk assessment means:
+A. a process for identifying hazards and evaluating risks
+B. a monthly chemical order form
+C. a list of cleaning products
+D. a type of warning sign
+Answer: A
+
+Q4 [AC 2.2]
+Which option is an example of a hazardous substance in gaseous form?
+A. Vapour
+B. Paste
+C. Granules
+D. Gel
+Answer: A
+
+Q5 [AC 2.2]
+Which of the following is a possible form of a hazardous substance?
+A. Liquid
+B. Sound
+C. Temperature
+D. Light
+Answer: A
+
+Q6 [AC 2.3]
+Which health effect may result from breathing in hazardous fumes over time?
+A. Respiratory illness
+B. Improved lung capacity
+C. Better memory
+D. Enhanced hearing
+Answer: A
+
+Q7 [AC 2.4]
+Which route of entry involves hazardous substances getting into cuts or punctures?
+A. Ingestion
+B. Injection
+C. Absorption
+D. Inhalation
+Answer: B
+
+Q8 [AC 2.4]
+Eating food with contaminated hands may lead to:
+A. Inhalation
+B. Ingestion
+C. Absorption
+D. Elimination
+Answer: B
+
+Q9 [AC 3.1]
+What should happen at the end of the risk assessment process?
+A. Controls should be reviewed to ensure they remain effective
+B. The assessment should be discarded
+C. All substances should be removed automatically
+D. PPE should always be increased
+Answer: A
+
+Q10 [AC 3.1]
+Which is part of a standard risk assessment process?
+A. Recording findings
+B. Ignoring low-likelihood hazards
+C. Avoiding consultation
+D. Replacing all substances immediately
+Answer: A
+
+Q11 [AC 3.2]
+Risk assessments contribute to safety by:
+A. helping stop accidents before they happen
+B. replacing emergency procedures
+C. removing the need for labels
+D. focusing only on severe injuries after the event
+Answer: A
+
+Q12 [AC 3.3]
+Which control measure is lowest in the hierarchy?
+A. Elimination
+B. Substitution
+C. Engineering controls
+D. PPE
+Answer: D
+
+Q13 [AC 3.3]
+Changing the process so less hazardous substance is produced is an example of:
+A. Engineering control
+B. Ingestion control
+C. First aid
+D. Labelling only
+Answer: A
+
+Q14 [AC 4.1]
+Which symbol indicates a substance hazardous to the environment?
+A. Flame over circle
+B. Dead tree and fish
+C. Gas cylinder
+D. Exclamation mark only
+Answer: B
+
+Q15 [AC 4.1]
+Which symbol is used for gas under pressure?
+A. Gas cylinder
+B. Skull and crossbones
+C. Corrosion
+D. Environment
+Answer: A
+
+Q16 [AC 4.2]
+Which type of information is especially useful for safe identification of a hazardous substance?
+A. Labelling
+B. Staff uniform colour
+C. Delivery driver name
+D. Room booking sheet
+Answer: A
+
+Q17 [AC 4.2]
+Why should workers consult the Safety Data Sheet?
+A. To check promotional offers
+B. To understand hazards, precautions and emergency action
+C. To compare suppliers only
+D. To avoid reading labels
+Answer: B
+
+Q18 [AC 4.3]
+Which procedure should be in place for hazardous substance incidents?
+A. Emergency arrangements for spills and accidents
+B. A rule to clean everything immediately
+C. A policy to ignore near misses
+D. A ban on all reporting
+Answer: A
+
+Q19 [AC 4.3]
+Why should near misses involving hazardous substances be reported?
+A. Because they show where controls may need improving
+B. Because they always involve injury
+C. Because they replace risk assessments
+D. Because they reduce labelling needs
+Answer: A
+
+Q20 [AC 1.1]
+Which of the following is part of safe employee practice?
+A. Following procedures for storage, handling and disposal
+B. Mixing substances to save time
+C. Removing labels after opening
+D. Using damaged containers until empty
+Answer: A
+
+Answer key, Bank 4:
+1 A, 2 B, 3 A, 4 A, 5 A, 6 A, 7 B, 8 B, 9 A, 10 A, 11 A, 12 D, 13 A, 14 B, 15 A, 16 A, 17 B, 18 A, 19 A, 20 A
