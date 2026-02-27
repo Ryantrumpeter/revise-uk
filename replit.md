@@ -78,6 +78,8 @@ context/
 - Daily exam limit: 5 exams/day for free users, popup shown when limit reached
 - Tester account (ryantrumpeter@icloud.com) bypasses all restrictions silently
 - API: `GET /api/exams/today-count` returns count, isTester, isPremium
+- Exam Predictor card (premium only) on bank selection: average score, predicted grade (Distinction/Merit/Pass/Fail), and trend arrow
+- API: `GET /api/predictions` returns per-topic predictions (premium/tester only)
 
 ## Exam Rules (apply to all topics)
 

@@ -119,6 +119,15 @@ const fireworkStyles = StyleSheet.create({
   },
 });
 
+interface TopicPrediction {
+  topicId: string;
+  subjectId: string;
+  averageScore: number;
+  examsTaken: number;
+  predictedGrade: string;
+  trend: "improving" | "declining" | "stable";
+}
+
 interface RecentScore {
   subject_id: string;
   topic_id: string;
@@ -176,10 +185,21 @@ export default function PracticeScreen() {
     staleTime: 5000,
   });
 
+  const { data: predictions } = useQuery<TopicPrediction[]>({
+    queryKey: ["/api/predictions"],
+    queryFn: getQueryFn({ on401: "returnNull" }),
+    staleTime: 30000,
+    enabled: todayData?.isPremium || todayData?.isTester || false,
+  });
+
   const isTester = todayData?.isTester ?? false;
   const isPremiumUser = todayData?.isPremium ?? false;
   const todayExamCount = todayData?.count ?? 0;
   const canAccessLocked = isPremiumUser || isTester;
+  const topicPrediction = useMemo(() => {
+    if (!predictions) return null;
+    return predictions.find((p) => p.subjectId === subjectId && p.topicId === topicId) ?? null;
+  }, [predictions, subjectId, topicId]);
   const FREE_DAILY_LIMIT = 5;
 
   const [selectedBank, setSelectedBank] = useState<number | null>(hasBanks ? null : 0);
@@ -277,6 +297,7 @@ export default function PracticeScreen() {
           queryClient.invalidateQueries({ queryKey: ["/api/stats"] });
           queryClient.invalidateQueries({ queryKey: ["/api/scores"] });
           queryClient.invalidateQueries({ queryKey: ["/api/exams/today-count"] });
+          queryClient.invalidateQueries({ queryKey: ["/api/predictions"] });
         })
         .catch(console.error);
     }
@@ -484,6 +505,74 @@ export default function PracticeScreen() {
               Each bank contains {questionsPerBank} unique questions. Complete all {bankCount} banks to cover every question.
             </Text>
           </View>
+
+          {topicPrediction && (isPremiumUser || isTester) && (
+            <View style={[styles.predictorCard, { backgroundColor: isDark ? "#1A2744" : "#FFFFFF", borderColor: isDark ? "#D4A84340" : "#D4A84330" }]}>
+              <View style={styles.predictorHeader}>
+                <View style={[styles.predictorIconWrap, { backgroundColor: "#D4A84318" }]}>
+                  <Ionicons name="analytics" size={20} color="#D4A843" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.predictorLabel, { color: "#D4A843", fontFamily: "Outfit_600SemiBold" }]}>
+                    Exam Predictor
+                  </Text>
+                  <Text style={[styles.predictorExams, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Based on {topicPrediction.examsTaken} exam{topicPrediction.examsTaken !== 1 ? "s" : ""}
+                  </Text>
+                </View>
+                <View style={[styles.predictorBadge, {
+                  backgroundColor: topicPrediction.predictedGrade === "Distinction" ? "#D4A84320" :
+                    topicPrediction.predictedGrade === "Merit" ? "#2CB67D20" :
+                    topicPrediction.predictedGrade === "Pass" ? "#3B82F620" : "#E54D4D20",
+                }]}>
+                  <Ionicons name="star" size={12} color="#D4A843" style={{ marginRight: 3 }} />
+                  <Text style={[styles.predictorBadgeText, {
+                    color: "#D4A843",
+                    fontFamily: "Outfit_700Bold",
+                  }]}>
+                    PREMIUM
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.predictorStats}>
+                <View style={styles.predictorStatItem}>
+                  <Text style={[styles.predictorStatValue, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>
+                    {topicPrediction.averageScore}%
+                  </Text>
+                  <Text style={[styles.predictorStatLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Average
+                  </Text>
+                </View>
+                <View style={[styles.predictorDivider, { backgroundColor: isDark ? colors.border : "#E0E8F0" }]} />
+                <View style={styles.predictorStatItem}>
+                  <Text style={[styles.predictorStatValue, {
+                    color: topicPrediction.predictedGrade === "Distinction" ? "#D4A843" :
+                      topicPrediction.predictedGrade === "Merit" ? "#2CB67D" :
+                      topicPrediction.predictedGrade === "Pass" ? "#3B82F6" : "#E54D4D",
+                    fontFamily: "Outfit_700Bold",
+                  }]}>
+                    {topicPrediction.predictedGrade}
+                  </Text>
+                  <Text style={[styles.predictorStatLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Predicted
+                  </Text>
+                </View>
+                <View style={[styles.predictorDivider, { backgroundColor: isDark ? colors.border : "#E0E8F0" }]} />
+                <View style={styles.predictorStatItem}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
+                    <Ionicons
+                      name={topicPrediction.trend === "improving" ? "trending-up" : topicPrediction.trend === "declining" ? "trending-down" : "remove"}
+                      size={18}
+                      color={topicPrediction.trend === "improving" ? "#2CB67D" : topicPrediction.trend === "declining" ? "#E54D4D" : colors.textSecondary}
+                    />
+                  </View>
+                  <Text style={[styles.predictorStatLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Trend
+                  </Text>
+                </View>
+              </View>
+            </View>
+          )}
 
           <View style={styles.bankList}>
             {Array.from({ length: bankCount }, (_, i) => {
@@ -1725,6 +1814,62 @@ const styles = StyleSheet.create({
   bankCardText: { flex: 1 },
   bankCardTitle: { fontSize: 16, marginBottom: 2 },
   bankCardDesc: { fontSize: 13 },
+  predictorCard: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 16,
+    marginBottom: 16,
+  },
+  predictorHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 14,
+  },
+  predictorIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  predictorLabel: {
+    fontSize: 15,
+  },
+  predictorExams: {
+    fontSize: 12,
+    marginTop: 1,
+  },
+  predictorBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+  },
+  predictorBadgeText: {
+    fontSize: 9,
+    letterSpacing: 0.5,
+  },
+  predictorStats: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  predictorStatItem: {
+    flex: 1,
+    alignItems: "center",
+    gap: 4,
+  },
+  predictorStatValue: {
+    fontSize: 18,
+  },
+  predictorStatLabel: {
+    fontSize: 11,
+  },
+  predictorDivider: {
+    width: 1,
+    height: 32,
+  },
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.65)",

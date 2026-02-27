@@ -14,6 +14,7 @@ import {
   updatePremiumStatus,
   updateProfileImage,
   getTodayExamCount,
+  getTopicPredictions,
 } from "./storage";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -187,6 +188,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (err) {
       console.error("Scores error:", err);
       return res.status(500).json({ message: "Failed to fetch scores" });
+    }
+  });
+
+  app.get("/api/predictions", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const user = await getUserById(req.session.userId);
+      const isTester = user && TESTER_EMAILS.includes(user.email.toLowerCase());
+      if (!user?.is_premium && !isTester) {
+        return res.status(403).json({ message: "Premium feature" });
+      }
+      const predictions = await getTopicPredictions(req.session.userId);
+      return res.json(predictions);
+    } catch (err) {
+      console.error("Predictions error:", err);
+      return res.status(500).json({ message: "Failed to fetch predictions" });
     }
   });
 

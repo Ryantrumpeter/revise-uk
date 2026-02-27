@@ -170,6 +170,67 @@ async function initExamResultsTable() {
 
 initExamResultsTable().catch(console.error);
 
+export interface TopicPrediction {
+  topicId: string;
+  subjectId: string;
+  averageScore: number;
+  examsTaken: number;
+  predictedGrade: string;
+  trend: "improving" | "declining" | "stable";
+}
+
+export async function getTopicPredictions(userId: number): Promise<TopicPrediction[]> {
+  const result = await pool.query(
+    `SELECT subject_id, topic_id, score, total, completed_at
+     FROM exam_results
+     WHERE user_id = $1
+     ORDER BY completed_at ASC`,
+    [userId]
+  );
+
+  const grouped: Record<string, { score: number; total: number; completed_at: string }[]> = {};
+  for (const row of result.rows) {
+    const key = `${row.subject_id}:${row.topic_id}`;
+    if (!grouped[key]) grouped[key] = [];
+    grouped[key].push(row);
+  }
+
+  const predictions: TopicPrediction[] = [];
+  for (const [key, exams] of Object.entries(grouped)) {
+    const [subjectId, topicId] = key.split(":");
+    const percentages = exams.map((e) => (e.score / e.total) * 100);
+    const avg = percentages.reduce((a, b) => a + b, 0) / percentages.length;
+
+    let trend: "improving" | "declining" | "stable" = "stable";
+    if (percentages.length >= 3) {
+      const recent = percentages.slice(-3);
+      const earlier = percentages.slice(-6, -3);
+      if (earlier.length > 0) {
+        const recentAvg = recent.reduce((a, b) => a + b, 0) / recent.length;
+        const earlierAvg = earlier.reduce((a, b) => a + b, 0) / earlier.length;
+        if (recentAvg - earlierAvg > 3) trend = "improving";
+        else if (earlierAvg - recentAvg > 3) trend = "declining";
+      }
+    }
+
+    let predictedGrade = "Fail";
+    if (avg >= 90) predictedGrade = "Distinction";
+    else if (avg >= 80) predictedGrade = "Merit";
+    else if (avg >= 70) predictedGrade = "Pass";
+
+    predictions.push({
+      topicId,
+      subjectId,
+      averageScore: Math.round(avg * 10) / 10,
+      examsTaken: exams.length,
+      predictedGrade,
+      trend,
+    });
+  }
+
+  return predictions;
+}
+
 export async function getTodayExamCount(userId: number): Promise<number> {
   const result = await pool.query(
     `SELECT COUNT(*) AS count FROM exam_results 
