@@ -570,6 +570,40 @@ export default function ProfileScreen() {
             </TouchableOpacity>
           )}
 
+          <View style={[styles.accessibilitySection, { backgroundColor: isDark ? colors.card : "#FFFFFF", borderColor: isDark ? colors.border : "#E0E8F0" }]}>
+            <View style={styles.accessibilityHeader}>
+              <Ionicons name="accessibility" size={18} color={colors.accent} />
+              <Text style={[styles.accessibilityTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                Accessibility
+              </Text>
+            </View>
+            <TouchableOpacity
+              style={styles.accessibilityRow}
+              onPress={async () => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                const newVal = !isDyslexicFont;
+                setDyslexicFont(newVal);
+                try {
+                  await apiRequest("POST", "/api/accessibility/dyslexic", { isDyslexic: newVal });
+                  await refreshUser();
+                } catch {}
+              }}
+              activeOpacity={0.7}
+            >
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[styles.accessibilityLabel, { color: colors.text, fontFamily: "Outfit_500Medium" }]}>
+                  Dyslexia-friendly mode
+                </Text>
+                <Text style={[styles.accessibilityDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                  OpenDyslexic font + larger text
+                </Text>
+              </View>
+              <View style={[styles.toggle, { backgroundColor: isDyslexicFont ? "#2CB67D" : isDark ? "#2A3548" : "#D1D5DB" }]}>
+                <View style={[styles.toggleKnob, { transform: [{ translateX: isDyslexicFont ? 18 : 2 }] }]} />
+              </View>
+            </TouchableOpacity>
+          </View>
+
           <Text
             style={[
               styles.sectionTitle,
@@ -718,40 +752,6 @@ export default function ProfileScreen() {
               })}
             </>
           )}
-
-          <View style={[styles.accessibilitySection, { backgroundColor: isDark ? colors.card : "#FFFFFF", borderColor: isDark ? colors.border : "#E0E8F0" }]}>
-            <View style={styles.accessibilityHeader}>
-              <Ionicons name="accessibility" size={18} color={colors.accent} />
-              <Text style={[styles.accessibilityTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
-                Accessibility
-              </Text>
-            </View>
-            <TouchableOpacity
-              style={styles.accessibilityRow}
-              onPress={async () => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                const newVal = !isDyslexicFont;
-                setDyslexicFont(newVal);
-                try {
-                  await apiRequest("POST", "/api/accessibility/dyslexic", { isDyslexic: newVal });
-                  await refreshUser();
-                } catch {}
-              }}
-              activeOpacity={0.7}
-            >
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[styles.accessibilityLabel, { color: colors.text, fontFamily: "Outfit_500Medium" }]}>
-                  Dyslexia-friendly mode
-                </Text>
-                <Text style={[styles.accessibilityDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
-                  OpenDyslexic font + larger text
-                </Text>
-              </View>
-              <View style={[styles.toggle, { backgroundColor: isDyslexicFont ? "#2CB67D" : isDark ? "#2A3548" : "#D1D5DB" }]}>
-                <View style={[styles.toggleKnob, { transform: [{ translateX: isDyslexicFont ? 18 : 2 }] }]} />
-              </View>
-            </TouchableOpacity>
-          </View>
 
           <TouchableOpacity
             style={[
