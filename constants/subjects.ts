@@ -38,9 +38,7 @@ export const SUBJECTS: Subject[] = [
     lightColor: "#FDF2E9",
     description: "",
     topics: [
-      { id: "operatives", title: "Operatives Test", questionCount: 50, icon: "construct-outline" },
-      { id: "specialists", title: "Specialists Test", questionCount: 50, icon: "build-outline" },
-      { id: "managers", title: "Managers and Professionals Test", questionCount: 50, icon: "briefcase-outline" },
+      { id: "operatives", title: "Operatives Test", questionCount: 200, icon: "construct-outline" },
     ],
   },
   {
