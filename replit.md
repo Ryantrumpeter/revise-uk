@@ -97,7 +97,7 @@ context/
 ## Subjects
 
 ### Construction (blue #2A6FDB)
-- Level 1 Award in Health and Safety within a Construction Environment (200 questions, 4 banks of 50, AC-grouped)
+- Level 1 Health and Safety within a Construction Environment (200 questions, 4 banks of 50, AC-grouped)
 
 ### CITB (CSCS Card) Preparation (orange #E67E22)
 - Operatives Test (300 questions, 6 banks of 50, AC-grouped)
@@ -108,10 +108,10 @@ context/
 - Level 2 Risk Assessment (40 questions, 2 banks of 20, AC-grouped)
 
 ### First Aid (green #2CB67D)
-- Level 3 Award in Emergency First Aid at Work - EFAW (20 questions)
-- Level 3 Award in Emergency Paediatric First Aid - EPFA (20 questions)
-- Level 3 Award in First Aid at Work - FAW (20 questions)
-- Level 3 Award in Paediatric First Aid - PFA (20 questions)
+- Level 3 Emergency First Aid at Work - EFAW (80 questions, 4 banks of 20, AC-grouped)
+- Level 3 Emergency Paediatric First Aid - EPFA (80 questions, 4 banks of 20, AC-grouped)
+- Level 3 First Aid at Work - FAW (160 questions, 4 banks of 40, AC-grouped)
+- Level 3 Paediatric First Aid - PFA (160 questions, 4 banks of 40, AC-grouped)
 
 ### Water Safety (sky blue #0EA5E9)
 - Level 3 UK National Pool Lifeguard (200 questions, 4 banks of 50, AC-grouped)

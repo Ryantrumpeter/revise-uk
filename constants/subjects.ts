@@ -26,7 +26,7 @@ export const SUBJECTS: Subject[] = [
     lightColor: "#EBF2FF",
     description: "",
     topics: [
-      { id: "hscon", title: "Level 1 Award in Health and Safety within a Construction Environment", questionCount: 200, icon: "shield-checkmark-outline" },
+      { id: "hscon", title: "Level 1 Health and Safety within a Construction Environment", questionCount: 200, icon: "shield-checkmark-outline" },
     ],
   },
   {
@@ -64,10 +64,10 @@ export const SUBJECTS: Subject[] = [
     lightColor: "#E6FAF4",
     description: "",
     topics: [
-      { id: "efaw", title: "Level 3 Award in Emergency First Aid at Work (EFAW)", questionCount: 80, icon: "flash-outline" },
-      { id: "epfa", title: "Level 3 Award in Emergency Paediatric First Aid (EPFA)", questionCount: 80, icon: "alert-circle-outline" },
-      { id: "faw", title: "Level 3 Award in First Aid at Work (FAW)", questionCount: 160, icon: "medkit-outline" },
-      { id: "pfa", title: "Level 3 Award in Paediatric First Aid (PFA)", questionCount: 160, icon: "happy-outline" },
+      { id: "efaw", title: "Level 3 Emergency First Aid at Work (EFAW)", questionCount: 80, icon: "flash-outline" },
+      { id: "epfa", title: "Level 3 Emergency Paediatric First Aid (EPFA)", questionCount: 80, icon: "alert-circle-outline" },
+      { id: "faw", title: "Level 3 First Aid at Work (FAW)", questionCount: 160, icon: "medkit-outline" },
+      { id: "pfa", title: "Level 3 Paediatric First Aid (PFA)", questionCount: 160, icon: "happy-outline" },
     ],
   },
   {
