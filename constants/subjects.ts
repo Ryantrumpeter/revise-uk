@@ -53,6 +53,7 @@ export const SUBJECTS: Subject[] = [
       { id: "manual-handling", title: "Level 2 Manual Handling", questionCount: 80, icon: "body-outline" },
       { id: "coshh", title: "Level 2 COSHH", questionCount: 80, icon: "flask-outline" },
       { id: "risk-assessment", title: "Level 2 Risk Assessment", questionCount: 40, icon: "analytics-outline" },
+      { id: "retrofit", title: "Level 2 Retrofit", questionCount: 200, icon: "home-outline" },
     ],
   },
   {
