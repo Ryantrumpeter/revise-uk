@@ -70,4 +70,16 @@ export const SUBJECTS: Subject[] = [
       { id: "pfa", title: "Level 3 Award in Paediatric First Aid (PFA)", questionCount: 160, icon: "happy-outline" },
     ],
   },
+  {
+    id: "water-safety",
+    name: "Water Safety",
+    icon: "water-outline",
+    iconSet: "ion",
+    color: "#0EA5E9",
+    lightColor: "#E0F2FE",
+    description: "",
+    topics: [
+      { id: "pool-lifeguard", title: "Level 3 UK National Pool Lifeguard", questionCount: 200, icon: "water-outline" },
+    ],
+  },
 ];

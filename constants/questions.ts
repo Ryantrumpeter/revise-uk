@@ -14498,4 +14498,2458 @@ export const QUESTION_BANK: QuestionBank = {
         },
     ],
   },
+  "water-safety": {
+    "pool-lifeguard": [
+        {
+          ac: "1.1",
+          questions: [
+            {
+              id: "pl-1-1",
+              question: "What is one of the lifeguard’s main responsibilities?",
+              options: [
+              "Selling memberships",
+              "Accident prevention",
+              "Repairing plant equipment",
+              "Setting pool prices",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-1-2",
+              question: "Professionalism as a lifeguard may include:",
+              options: [
+              "Punctuality and correct uniform",
+              "Ignoring customers",
+              "Avoiding team communication",
+              "Leaving poolside without cover",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-1-3",
+              question: "Teamwork is important for lifeguards because it:",
+              options: [
+              "Helps maintain safe and smooth pool operation",
+              "Removes the need for supervision",
+              "Allows lifeguards to ignore customers",
+              "Replaces the EAP",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-1-4",
+              question: "Which statement best reflects one of the core responsibilities of a pool lifeguard?",
+              options: [
+              "Setting ticket prices",
+              "Preventing accidents before they happen",
+              "Servicing filtration equipment",
+              "Writing payroll reports",
+              ],
+              correctAnswer: 1,
+            },
+          ],
+        },
+        {
+          ac: "2.1",
+          questions: [
+            {
+              id: "pl-2-1",
+              question: "Which of the following would usually be included in the Normal Operating Plan?",
+              options: [
+              "A customer’s holiday details",
+              "Lifeguard duties and responsibilities",
+              "Payroll procedures",
+              "Staff uniform sizes",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-2-2",
+              question: "Which topic would normally sit within the NOP?",
+              options: [
+              "Safe systems of work",
+              "Employee mortgage advice",
+              "Supplier birthdays",
+              "Holiday booking forms",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-2-3",
+              question: "Which NOP area would help a lifeguard understand daily work instructions?",
+              options: [
+              "Detailed work instructions",
+              "Staff holiday forms",
+              "Wage records",
+              "Catering menu",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-2-4",
+              question: "Which topic would normally be included in the Normal Operating Plan?",
+              options: [
+              "Lifeguard duties and responsibilities",
+              "Staff holiday destinations",
+              "Membership direct debits",
+              "Retail stock levels",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "2.2",
+          questions: [
+            {
+              id: "pl-3-1",
+              question: "Which incident would normally be covered by the Emergency Action Plan?",
+              options: [
+              "A routine stock check",
+              "Discovery of a casualty in the water",
+              "Staff rota changes",
+              "Lost property enquiries",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-3-2",
+              question: "Which of the following may be included in an EAP?",
+              options: [
+              "Fire and evacuation",
+              "Payroll deadlines",
+              "Shift swaps",
+              "Reception sales targets",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-3-3",
+              question: "Which contamination incident may be covered by the EAP?",
+              options: [
+              "Faecal contamination",
+              "Lost goggles",
+              "Wet towel on a chair",
+              "Empty first aid box checklist",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-3-4",
+              question: "Which of the following would usually be covered in the Emergency Action Plan?",
+              options: [
+              "A serious injury to a member of the public",
+              "A timetable request for swimming lessons",
+              "End-of-day cleaning rota only",
+              "Café pricing changes",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "2.3",
+          questions: [
+            {
+              id: "pl-4-1",
+              question: "Which policy area may affect the role of a lifeguard?",
+              options: [
+              "Equality and diversity",
+              "Mortgage policy",
+              "Vehicle taxation",
+              "Pension contributions",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-4-2",
+              question: "Which other policy can influence lifeguard practice?",
+              options: [
+              "Waste management policy",
+              "Car leasing policy",
+              "Staff discount policy",
+              "Uniform laundry policy",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-4-3",
+              question: "Which policy principle may affect lifeguard decision-making?",
+              options: [
+              "Environmental policy",
+              "Mortgage repayment policy",
+              "Private holiday policy",
+              "Sales bonus policy",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-4-4",
+              question: "Which policy principle may directly affect how a lifeguard treats pool users?",
+              options: [
+              "Equality and diversity",
+              "Car parking permits",
+              "Payroll processing",
+              "Uniform laundry schedule",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "3.1",
+          questions: [
+            {
+              id: "pl-5-1",
+              question: "Under health and safety law, an employer should:",
+              options: [
+              "Leave safety decisions entirely to staff",
+              "Provide a safe working environment",
+              "Ignore minor hazards",
+              "Avoid staff training",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-5-2",
+              question: "An employer’s duty of care includes:",
+              options: [
+              "Providing information, instruction and support for safety",
+              "Leaving all hazards unmanaged",
+              "Allowing unsafe equipment to remain in use",
+              "Preventing staff from reporting issues",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-5-3",
+              question: "Employers have responsibility to:",
+              options: [
+              "Provide safe equipment and safe systems",
+              "Avoid maintenance checks",
+              "Leave training optional for all staff",
+              "Ignore near misses",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-5-4",
+              question: "Under health and safety law, an employer is expected to:",
+              options: [
+              "Provide a safe place of work",
+              "Leave all safety decisions to staff",
+              "Avoid formal training",
+              "Ignore minor defects",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "3.2",
+          questions: [
+            {
+              id: "pl-6-1",
+              question: "Which is a key employee responsibility?",
+              options: [
+              "Setting admission prices",
+              "Taking reasonable care for health and safety",
+              "Rewriting the NOP alone",
+              "Approving pool design changes",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-6-2",
+              question: "Under health and safety law, employees must:",
+              options: [
+              "Take reasonable care and cooperate with safety arrangements",
+              "Rewrite legislation",
+              "Inspect chemicals without training",
+              "Approve risk assessments for the whole site",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-6-3",
+              question: "Employees should report:",
+              options: [
+              "Hazards and defects affecting safety",
+              "Only customer compliments",
+              "Only staffing issues unrelated to safety",
+              "Pool temperature preferences",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-6-4",
+              question: "Which action is part of an employee’s responsibility?",
+              options: [
+              "Taking reasonable care of themselves and others",
+              "Rewriting legal guidance",
+              "Setting pool capacity limits alone",
+              "Approving all emergency procedures",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "3.3",
+          questions: [
+            {
+              id: "pl-7-1",
+              question: "The Management of Health and Safety at Work Regulations require employers to consider:",
+              options: [
+              "Marketing plans only",
+              "Risk assessment, capability and training",
+              "Social media activity",
+              "Membership targets",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-7-2",
+              question: "The Management Regulations are relevant because they cover:",
+              options: [
+              "Staff social events",
+              "Risk assessment and staff capability",
+              "Advertising campaigns",
+              "Building insurance only",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-7-3",
+              question: "Training is relevant under the Management Regulations because staff must be:",
+              options: [
+              "Competent for their role",
+              "Able to swim the fastest",
+              "Responsible for all legal interpretation",
+              "Free to ignore procedures",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-7-4",
+              question: "The Management of Health and Safety at Work Regulations are relevant because they require attention to:",
+              options: [
+              "Risk assessment, staff capability and training",
+              "Customer advertising campaigns",
+              "Retail sales targets",
+              "Water temperature preferences only",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "3.4",
+          questions: [
+            {
+              id: "pl-8-1",
+              question: "Swimming pool guidance is relevant because it helps operators:",
+              options: [
+              "Increase retail sales",
+              "Maintain safe supervision standards",
+              "Reduce water use only",
+              "Change lesson prices",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-8-2",
+              question: "HSE swimming pool guidance is important because it supports:",
+              options: [
+              "Safe operation and supervision",
+              "Only customer complaints handling",
+              "Retail display layout",
+              "Swimwear sales",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-8-3",
+              question: "BS EN 15288 guidance is relevant to pools because it covers:",
+              options: [
+              "Safety requirements for design and operation",
+              "Social media marketing",
+              "Café opening times",
+              "Payroll compliance",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-8-4",
+              question: "Why is recognised swimming pool guidance important to pool operators?",
+              options: [
+              "It supports safe operation and supervision",
+              "It replaces all local procedures",
+              "It is only used for pool design marketing",
+              "It applies only to outdoor beaches",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "4.1",
+          questions: [
+            {
+              id: "pl-9-1",
+              question: "Which pool feature may create a hazard if not managed correctly?",
+              options: [
+              "Noticeboard",
+              "Starting blocks",
+              "Reception desk",
+              "Vending machine",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-9-2",
+              question: "Which item could become hazardous if damaged or badly positioned?",
+              options: [
+              "Lane rope",
+              "Noticeboard pin",
+              "Office mug",
+              "Reception lamp",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-9-3",
+              question: "Which feature may create a hazard if operated incorrectly?",
+              options: [
+              "Movable floor",
+              "Staff noticeboard",
+              "Office shelf",
+              "Vending machine sign",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-9-4",
+              question: "Which pool item may present a hazard if incorrectly used or poorly maintained?",
+              options: [
+              "Pool steps",
+              "Reception leaflet",
+              "Staff noticeboard",
+              "Office computer",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "4.2",
+          questions: [
+            {
+              id: "pl-10-1",
+              question: "Before opening the pool, a visual safety check should include:",
+              options: [
+              "Checking water quality",
+              "Counting café sales",
+              "Reviewing marketing leaflets",
+              "Ordering uniforms",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-10-2",
+              question: "A pre-opening visual safety check should include inspection of:",
+              options: [
+              "Safety equipment and alarms",
+              "Café chairs only",
+              "Car park markings only",
+              "Staff lockers only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-10-3",
+              question: "Which is part of a pre-opening visual check?",
+              options: [
+              "Looking for hazards on poolside",
+              "Counting locker keys only",
+              "Reviewing staff appraisals",
+              "Updating the café menu",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-10-4",
+              question: "A visual safety check before opening should include:",
+              options: [
+              "Checking safety equipment and alarms",
+              "Counting café stock",
+              "Reviewing staff payslips",
+              "Ordering stationery",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "4.3",
+          questions: [
+            {
+              id: "pl-11-1",
+              question: "Why are cleaning duties important in a pool environment?",
+              options: [
+              "They replace supervision",
+              "They help reduce slips and contamination risks",
+              "They increase admissions",
+              "They remove the need for signage",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-11-2",
+              question: "Cleaning duties support pool safety because they help:",
+              options: [
+              "Prevent slips and maintain hygiene",
+              "Reduce the need for rescue equipment",
+              "Remove the need for risk assessment",
+              "Increase noise levels",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-11-3",
+              question: "Cleaning duties matter because they help keep:",
+              options: [
+              "The environment hygienic and serviceable",
+              "Membership fees low",
+              "Marketing posters bright",
+              "Office paperwork brief",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-11-4",
+              question: "Why are cleaning duties important in pool safety?",
+              options: [
+              "They help reduce hygiene and slip risks",
+              "They replace the need for supervision",
+              "They remove the need for PPE",
+              "They guarantee no incidents",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "4.4",
+          questions: [
+            {
+              id: "pl-12-1",
+              question: "When handling pool chemicals, suitable PPE is important because it:",
+              options: [
+              "Improves staff appearance",
+              "Helps protect against chemical exposure",
+              "Replaces safe storage",
+              "Makes chemicals weaker",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-12-2",
+              question: "PPE for using pool chemicals may include:",
+              options: [
+              "Suitable gloves and eye protection",
+              "Whistle and stopwatch",
+              "Flip-flops and shorts only",
+              "Towel and goggles for swimming",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-12-3",
+              question: "PPE requirements when using chemicals are important to:",
+              options: [
+              "Reduce exposure to harmful substances",
+              "Improve lifeguard rotation",
+              "Replace emergency procedures",
+              "Increase customer satisfaction scores only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-12-4",
+              question: "Why is suitable PPE needed when handling chemicals?",
+              options: [
+              "To reduce exposure to hazardous substances",
+              "To replace safe storage procedures",
+              "To make chemicals easier to carry only",
+              "To avoid using labels",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.1",
+          questions: [
+            {
+              id: "pl-13-1",
+              question: "Which supervision technique helps a lifeguard systematically observe bathers?",
+              options: [
+              "Scanning",
+              "Filing",
+              "Stock rotation",
+              "Chlorination",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-13-2",
+              question: "Zoning in pool supervision means:",
+              options: [
+              "Dividing responsibility into defined areas",
+              "Closing the pool at intervals",
+              "Increasing water temperature",
+              "Recording all accidents",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-13-3",
+              question: "Passing on vital information during supervision is important because it:",
+              options: [
+              "Supports continuity of safety cover",
+              "Replaces scanning",
+              "Is only for customer service",
+              "Removes the need for zones",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-13-4",
+              question: "Which method of supervision involves systematically watching the water and bathers?",
+              options: [
+              "Scanning",
+              "Filing",
+              "Filtering",
+              "Recording",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.2",
+          questions: [
+            {
+              id: "pl-14-1",
+              question: "One advantage of swimming pool technology is that it can:",
+              options: [
+              "Replace all lifeguards",
+              "Support monitoring and safety systems",
+              "Remove the need for training",
+              "Eliminate all hazards",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-14-2",
+              question: "One advantage of pool technology is that it can:",
+              options: [
+              "Assist with alarm systems and monitoring",
+              "Replace legal duties",
+              "Remove the need for lifeguard rotation",
+              "Guarantee zero incidents",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-14-3",
+              question: "Which is an example of swimming pool technology?",
+              options: [
+              "Alarm and communication systems",
+              "Lost property label",
+              "Staff rota board",
+              "Café till receipt",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-14-4",
+              question: "One benefit of swimming pool technology is that it can:",
+              options: [
+              "Support safety monitoring",
+              "Eliminate the need for lifeguards",
+              "Remove all hazards",
+              "Replace communication between staff",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.3",
+          questions: [
+            {
+              id: "pl-15-1",
+              question: "Which is a common swimming pool hazard?",
+              options: [
+              "Poolside running",
+              "Locked office drawer",
+              "Completed timetable",
+              "Dry noticeboard",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-15-2",
+              question: "Which environment may create particular pool hazards?",
+              options: [
+              "Free-form leisure pool",
+              "Locked office",
+              "Empty classroom",
+              "Dry store room",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-15-3",
+              question: "Which hazard is associated with certain pool designs?",
+              options: [
+              "Diving pit risk",
+              "Office stationery",
+              "Dry corridor carpet",
+              "Staff room kettle",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-15-4",
+              question: "Which of the following is a common swimming pool hazard?",
+              options: [
+              "Running on poolside",
+              "Quiet office work",
+              "Folded towels on a shelf",
+              "Completed attendance sheets",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.4",
+          questions: [
+            {
+              id: "pl-16-1",
+              question: "Lane swimming may require different supervision from a play session because:",
+              options: [
+              "The activities create different risks",
+              "Lifeguards prefer lane swimming",
+              "It is always quieter",
+              "It removes the need for zoning",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-16-2",
+              question: "Which activity may require altered supervision methods because of participant movement and behaviour?",
+              options: [
+              "Play session",
+              "Staff briefing",
+              "Stock order",
+              "Reception handover",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-16-3",
+              question: "Which feature may require a specific supervision method because users move quickly through it?",
+              options: [
+              "Water slide or flume",
+              "Reception desk",
+              "Changing room bench",
+              "Office door",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-16-4",
+              question: "Why may supervision methods differ between lane swimming and a play session?",
+              options: [
+              "The activities create different risks and behaviours",
+              "Lane swimming needs no supervision",
+              "Play sessions are always quieter",
+              "Pool depth becomes irrelevant",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.5",
+          questions: [
+            {
+              id: "pl-17-1",
+              question: "Lifeguard numbers may need to increase during:",
+              options: [
+              "A quiet pool closure",
+              "An inflatable session",
+              "A staff meeting",
+              "Routine filing",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-17-2",
+              question: "What could affect the number of lifeguards needed?",
+              options: [
+              "Type of activity being supervised",
+              "Staff favourite shift",
+              "Café menu",
+              "Reception opening time",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-17-3",
+              question: "Lifeguard numbers may change because of:",
+              options: [
+              "Pool features and activity type",
+              "Poster design",
+              "Cleaning chemical brand only",
+              "Staff birthdays",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-17-4",
+              question: "Which factor may affect how many lifeguards are needed?",
+              options: [
+              "The type of activity taking place",
+              "The colour of staff uniform",
+              "Reception opening hours only",
+              "The age of the building only",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.6",
+          questions: [
+            {
+              id: "pl-18-1",
+              question: "Which factor could significantly reduce a lifeguard’s field of vision?",
+              options: [
+              "Good lighting",
+              "Glare from windows",
+              "Empty poolside bins",
+              "Quiet reception music",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-18-2",
+              question: "Which condition may reduce visibility through the water?",
+              options: [
+              "Poor water clarity",
+              "Correct signage",
+              "Empty bins",
+              "Quiet music",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-18-3",
+              question: "Which factor may make it harder to see casualties below the surface?",
+              options: [
+              "Bathers and activity levels",
+              "Staff shoes",
+              "Reception noise",
+              "Noticeboard wording",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-18-4",
+              question: "Which factor could significantly reduce a lifeguard’s field of vision?",
+              options: [
+              "Glare on the water surface",
+              "Clear signage",
+              "A tidy plant room",
+              "A full first aid kit",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.7",
+          questions: [
+            {
+              id: "pl-19-1",
+              question: "A key purpose of lifeguard rotation is to:",
+              options: [
+              "Help maintain concentration and vigilance",
+              "Give customers directions to reception",
+              "Reduce chemical checks",
+              "Replace team communication",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-19-2",
+              question: "Lifeguard rotation helps by:",
+              options: [
+              "Reducing fatigue and maintaining alertness",
+              "Avoiding all communication",
+              "Replacing NOP training",
+              "Increasing crowding",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-19-3",
+              question: "The principle of rotation is linked to:",
+              options: [
+              "Maintaining concentration over time",
+              "Selling more sessions",
+              "Completing payroll on time",
+              "Reducing cleaning duties",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-19-4",
+              question: "Lifeguard rotations are used mainly to:",
+              options: [
+              "Maintain concentration and alertness",
+              "Avoid customer contact",
+              "Reduce communication between staff",
+              "Replace zoning",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.8",
+          questions: [
+            {
+              id: "pl-20-1",
+              question: "A lifeguard may be required to supervise which type of zone?",
+              options: [
+              "Shared zone",
+              "Retail zone",
+              "Finance zone",
+              "Social zone",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-20-2",
+              question: "When might a shared zone be used?",
+              options: [
+              "When supervision responsibility is split across a larger or changing area",
+              "Only when the pool is empty",
+              "Only in reception",
+              "Only during staff breaks",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-20-3",
+              question: "An individual zone is one that:",
+              options: [
+              "Is supervised by a single lifeguard",
+              "Covers only dry-side areas",
+              "Is closed to bathers",
+              "Belongs to reception staff",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-20-4",
+              question: "A lifeguard supervising a designated section alone is working in a:",
+              options: [
+              "Specific individual zone",
+              "Dry-side admin zone",
+              "Shared retail zone",
+              "Maintenance zone",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "7.1",
+          questions: [
+            {
+              id: "pl-21-1",
+              question: "Which is a key component of effective customer communication?",
+              options: [
+              "Clear instructions",
+              "Raised voice at all times",
+              "Technical jargon only",
+              "Silence",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-21-2",
+              question: "Active listening in customer communication means:",
+              options: [
+              "Paying attention and responding appropriately",
+              "Interrupting quickly",
+              "Speaking over the customer",
+              "Ignoring questions",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-21-3",
+              question: "Open questions can be useful in customer communication because they:",
+              options: [
+              "Help gather fuller information",
+              "Prevent customers from speaking",
+              "Replace all whistle signals",
+              "Always shorten conversations",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-21-4",
+              question: "Which is a key feature of effective communication with customers?",
+              options: [
+              "Clear and confident instructions",
+              "Ignoring questions during busy periods",
+              "Technical language only",
+              "Avoiding eye contact completely",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "7.2",
+          questions: [
+            {
+              id: "pl-22-1",
+              question: "Which is a recognised communication method for lifeguards?",
+              options: [
+              "Hand signals",
+              "Personal email",
+              "Newsletter design",
+              "Social media posting",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-22-2",
+              question: "Which item can be used as a customer communication method?",
+              options: [
+              "Whistle",
+              "Mop bucket",
+              "Membership card",
+              "Chlorine drum",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-22-3",
+              question: "Which communication method may be used to attract immediate attention?",
+              options: [
+              "Whistle signal",
+              "Payslip",
+              "Maintenance log",
+              "Pool timetable",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-22-4",
+              question: "Which method can a lifeguard use to communicate quickly on poolside?",
+              options: [
+              "Whistle signal",
+              "Payroll form",
+              "Purchase order",
+              "Membership invoice",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "7.3",
+          questions: [
+            {
+              id: "pl-23-1",
+              question: "When providing customer feedback, a lifeguard should:",
+              options: [
+              "Remain calm and professional",
+              "Ignore the customer",
+              "Blame another team member",
+              "Use sarcasm",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-23-2",
+              question: "When responding to customer feedback, a lifeguard should:",
+              options: [
+              "Listen and respond professionally",
+              "Argue immediately",
+              "Walk away",
+              "Mock the concern",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-23-3",
+              question: "The role of a lifeguard in customer feedback includes:",
+              options: [
+              "Providing clear, respectful information",
+              "Ignoring complaints entirely",
+              "Offering legal advice",
+              "Blaming the customer",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-23-4",
+              question: "When giving feedback to a customer, a lifeguard should be:",
+              options: [
+              "Professional and respectful",
+              "Sarcastic and abrupt",
+              "Dismissive if busy",
+              "Silent unless challenged",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "2.2",
+          questions: [
+            {
+              id: "pl-24-1",
+              question: "Early intervention means:",
+              options: [
+              "Waiting for an emergency to become serious",
+              "Proactively dealing with risks before they worsen",
+              "Avoiding communication with customers",
+              "Leaving minor issues to reception",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-24-2",
+              question: "The principle of early intervention is important because it can:",
+              options: [
+              "Prevent a situation from developing into an emergency",
+              "Eliminate all need for rescue skills",
+              "Replace supervision techniques",
+              "Avoid customer communication",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-24-3",
+              question: "Early intervention in a pool context could involve:",
+              options: [
+              "Challenging risky behaviour before an incident occurs",
+              "Waiting until a rescue is needed",
+              "Leaving supervision to technology only",
+              "Closing the pool after every warning",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-24-4",
+              question: "In pool emergencies, early intervention means:",
+              options: [
+              "Acting before a developing situation becomes more serious",
+              "Waiting until a rescue is unavoidable",
+              "Avoiding all verbal warnings",
+              "Allowing poor behaviour to continue",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.1",
+          questions: [
+            {
+              id: "pl-25-1",
+              question: "One responsibility of a lifeguard acting as a first aider is to:",
+              options: [
+              "Dispense prescription medicine",
+              "Provide appropriate first aid within training",
+              "Diagnose medical conditions",
+              "Ignore minor incidents",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-25-2",
+              question: "A first aider’s role includes:",
+              options: [
+              "Summoning appropriate assistance when needed",
+              "Offering prescription drugs",
+              "Diagnosing illnesses independently",
+              "Ignoring post-incident stress",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-25-3",
+              question: "Which is part of the first aider role?",
+              options: [
+              "Prioritising treatment appropriately",
+              "Prescribing antibiotics",
+              "Ignoring infection control",
+              "Guaranteeing casualty recovery",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-25-4",
+              question: "Which is one of the first aider responsibilities of a pool lifeguard?",
+              options: [
+              "Prioritising treatment within their training",
+              "Diagnosing complex illnesses",
+              "Prescribing medication",
+              "Ignoring post-incident stress",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.2",
+          questions: [
+            {
+              id: "pl-26-1",
+              question: "For an unconscious casualty, consent to first aid is usually:",
+              options: [
+              "Not needed under any circumstances",
+              "Implied",
+              "Given only by a friend",
+              "Delayed until recovery",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-26-2",
+              question: "Consent should be considered:",
+              options: [
+              "Only once at the end of treatment",
+              "On a continual basis when providing first aid",
+              "Only if paperwork is available",
+              "Only for minor injuries",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-26-3",
+              question: "If a conscious casualty refuses help, the first aider should generally:",
+              options: [
+              "Respect the refusal where appropriate and monitor the situation",
+              "Force treatment",
+              "Leave without speaking",
+              "Start CPR",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-26-4",
+              question: "When treating an unresponsive casualty, consent is normally:",
+              options: [
+              "Implied",
+              "Unnecessary in all first aid cases",
+              "Given only by a manager",
+              "Delayed until the casualty wakes",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.3",
+          questions: [
+            {
+              id: "pl-27-1",
+              question: "Which action helps minimise the risk of infection?",
+              options: [
+              "Wearing gloves where appropriate",
+              "Reusing dressings",
+              "Leaving sharps on poolside",
+              "Avoiding hand hygiene",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-27-2",
+              question: "Which is the safest way to dispose of a used needle?",
+              options: [
+              "In a sharps container",
+              "In a standard bin",
+              "In a towel",
+              "In a paper bag",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-27-3",
+              question: "Which item helps reduce cross-infection during rescue breaths?",
+              options: [
+              "Pocket mask",
+              "Towel",
+              "Stopwatch",
+              "Float",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-27-4",
+              question: "Which measure helps minimise risk of cross infection?",
+              options: [
+              "Using gloves and good hygiene practice",
+              "Reusing dressings if clean-looking",
+              "Leaving sharps on poolside briefly",
+              "Sharing pocket masks between casualties without cleaning",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "1.4",
+          questions: [
+            {
+              id: "pl-28-1",
+              question: "Why is accurate recording of accidents, incidents or near misses important?",
+              options: [
+              "To update café stock",
+              "To support investigation and prevention",
+              "To advertise services",
+              "To increase lesson numbers",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-28-2",
+              question: "Recording accidents accurately is important because it helps:",
+              options: [
+              "Prevent reoccurrence and support investigation",
+              "Reduce the need for treatment",
+              "Increase sales figures",
+              "Replace witness statements",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-28-3",
+              question: "Accident and incident records are useful because they:",
+              options: [
+              "Provide an accurate account of what happened",
+              "Replace witness evidence in all cases",
+              "Remove the need for debriefing",
+              "Are only for customer complaints",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-28-4",
+              question: "Why is it important to record accidents, incidents and near misses?",
+              options: [
+              "To support review and future prevention",
+              "To replace first aid treatment",
+              "To avoid speaking to witnesses",
+              "To increase customer numbers",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "3.6",
+          questions: [
+            {
+              id: "pl-29-1",
+              question: "During a seizure, appropriate first aid includes:",
+              options: [
+              "Restraining the casualty",
+              "Protecting the head and timing the seizure",
+              "Putting something in the mouth",
+              "Giving food immediately",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-29-2",
+              question: "What should a first aider avoid doing during a seizure?",
+              options: [
+              "Timing the seizure",
+              "Restraining the casualty",
+              "Protecting the head",
+              "Removing nearby hazards",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-29-3",
+              question: "After a seizure has stopped, the casualty should be:",
+              options: [
+              "Monitored and given appropriate aftercare",
+              "Forced to stand up immediately",
+              "Given food while unconscious",
+              "Left alone without assessment",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-29-4",
+              question: "If a casualty is having a seizure, the first aider should:",
+              options: [
+              "Protect them from injury and monitor the episode",
+              "Hold them down firmly",
+              "Put an object in their mouth",
+              "Force them to stand quickly afterwards",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "3.7",
+          questions: [
+            {
+              id: "pl-30-1",
+              question: "CPR should be started when a casualty is unresponsive and:",
+              options: [
+              "Breathing normally",
+              "Not breathing normally",
+              "Talking clearly",
+              "Has a minor cut",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-30-2",
+              question: "Which breathing pattern may indicate the need for CPR?",
+              options: [
+              "Normal calm breathing",
+              "Infrequent slow gasps",
+              "Regular deep breathing",
+              "Mild panting after exercise only",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-30-3",
+              question: "Which statement about CPR is correct?",
+              options: [
+              "Agonal gasps are not normal breathing",
+              "CPR is only for drowning casualties",
+              "CPR should wait for a doctor",
+              "CPR is not needed if the casualty is unresponsive",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-30-4",
+              question: "CPR should be given when a casualty is unresponsive and:",
+              options: [
+              "Not breathing normally",
+              "Sitting up and speaking",
+              "Bleeding slightly from a graze",
+              "Asking for water",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.1",
+          questions: [
+            {
+              id: "pl-31-1",
+              question: "External bleeding is life-threatening when it is:",
+              options: [
+              "Minor and already stopped",
+              "Severe or uncontrolled",
+              "From a small graze only",
+              "Dry and sealed",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-31-2",
+              question: "Blood spurting from a wound suggests:",
+              options: [
+              "Minor bleeding",
+              "Potential life-threatening bleeding",
+              "No need for urgency",
+              "A healed wound",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-31-3",
+              question: "What makes external bleeding particularly dangerous?",
+              options: [
+              "It may lead to shock from blood loss",
+              "It always stops quickly",
+              "It improves circulation",
+              "It never needs urgent attention",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-31-4",
+              question: "Which type of external bleeding is most likely to be life threatening?",
+              options: [
+              "Severe uncontrolled bleeding",
+              "A small, sealed cut",
+              "Slight oozing from a graze",
+              "A fading bruise",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "6.1",
+          questions: [
+            {
+              id: "pl-32-1",
+              question: "Which is appropriate first aid for a minor graze?",
+              options: [
+              "Clean and apply a suitable dressing",
+              "Apply a hot pack immediately",
+              "Ignore it",
+              "Use chemical cleaner only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-32-2",
+              question: "Appropriate first aid for a nosebleed usually includes:",
+              options: [
+              "Leaning forward and pinching the soft part of the nose",
+              "Leaning back and swallowing blood",
+              "Lying flat with legs raised",
+              "Applying heat to the neck",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-32-3",
+              question: "First aid for a small splinter may involve:",
+              options: [
+              "Safe removal if appropriate and cleaning the area",
+              "Cutting the skin open",
+              "Ignoring pain or redness",
+              "Applying a hot compress only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-32-4",
+              question: "What is appropriate first aid for a small cut?",
+              options: [
+              "Clean it and apply a suitable dressing",
+              "Encourage the casualty to ignore it",
+              "Apply heat immediately",
+              "Immerse it in pool water",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "8.1",
+          questions: [
+            {
+              id: "pl-33-1",
+              question: "When taking a casualty history, which information is useful?",
+              options: [
+              "Favourite colour",
+              "Medication and allergies",
+              "Income details",
+              "Car registration",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-33-2",
+              question: "Which mnemonic helps gather casualty history information?",
+              options: [
+              "SAMPLE",
+              "PASS",
+              "SAFE",
+              "RICE",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-33-3",
+              question: "In casualty history taking, the “A” in SAMPLE stands for:",
+              options: [
+              "Allergies",
+              "Age only",
+              "Address",
+              "Activity session booked",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-33-4",
+              question: "Which information is useful when gathering a casualty history?",
+              options: [
+              "Medication currently being taken",
+              "Favourite swimming stroke",
+              "Locker number only",
+              "Membership type",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "10.1",
+          questions: [
+            {
+              id: "pl-34-1",
+              question: "Which is a possible sign of a head injury?",
+              options: [
+              "Dilated pupil",
+              "Itchy arm",
+              "Sneezing",
+              "Mild thirst",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-34-2",
+              question: "Which may indicate a suspected spinal injury?",
+              options: [
+              "Pain or loss of movement after trauma",
+              "Mild cough",
+              "Sneezing only",
+              "Bruise to the hand",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-34-3",
+              question: "Which is a recognised sign that may suggest stroke rather than a minor injury?",
+              options: [
+              "Facial weakness",
+              "Small graze",
+              "Mild muscle ache",
+              "Sore toe",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-34-4",
+              question: "Which may indicate a suspected spinal injury?",
+              options: [
+              "Pain and loss of movement after trauma",
+              "Mild thirst after exercise",
+              "Dry skin on the hand",
+              "Small bruise on the shin",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "10.2",
+          questions: [
+            {
+              id: "pl-35-1",
+              question: "For a suspected serious head injury, a lifeguard should:",
+              options: [
+              "Encourage the casualty to walk around",
+              "Keep head, neck and body aligned and seek urgent help",
+              "Give food and drink",
+              "Apply a heat pack",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-35-2",
+              question: "For a suspected head injury, a lifeguard should seek urgent help if the casualty:",
+              options: [
+              "Has serious symptoms such as confusion or reduced consciousness",
+              "Has a small paper cut",
+              "Is hungry",
+              "Wants to stand up quickly",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-35-3",
+              question: "For a suspected head injury, the casualty should generally be:",
+              options: [
+              "Monitored carefully and urgent help sought if serious symptoms are present",
+              "Given food immediately",
+              "Encouraged to dive back in",
+              "Forced to keep walking",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-35-4",
+              question: "First aid for a suspected head injury should include:",
+              options: [
+              "Monitoring carefully and seeking urgent help if needed",
+              "Giving food straight away",
+              "Encouraging the casualty to continue activity",
+              "Applying a hot pack to the head",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "11.1",
+          questions: [
+            {
+              id: "pl-36-1",
+              question: "With a suspected penetrating chest injury, appropriate first aid includes:",
+              options: [
+              "Giving the casualty a drink",
+              "Helping them into a suitable position and seeking urgent help",
+              "Pressing hard directly into the wound with both hands",
+              "Asking them to lie flat with legs raised",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-36-2",
+              question: "For suspected fractured ribs, first aid may include:",
+              options: [
+              "Supporting the casualty in a comfortable position and seeking help",
+              "Forcing deep breaths",
+              "Applying abdominal thrusts",
+              "Giving food immediately",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-36-3",
+              question: "In a suspected penetrating chest injury, the first aider should:",
+              options: [
+              "Seek urgent help and manage the casualty carefully",
+              "Push hard into the wound cavity",
+              "Give a hot drink",
+              "Apply a tourniquet to the chest",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-36-4",
+              question: "For a suspected fractured rib injury, the casualty should usually be:",
+              options: [
+              "Helped into a comfortable position and monitored",
+              "Forced to lie flat with legs raised",
+              "Given abdominal thrusts",
+              "Sent back into the water",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "12.1",
+          questions: [
+            {
+              id: "pl-37-1",
+              question: "The severity of a burn can be affected by:",
+              options: [
+              "The casualty’s shoe size",
+              "Depth and size of the burn",
+              "Their favourite drink",
+              "Time of pool opening",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-37-2",
+              question: "Which factor can make a burn more severe?",
+              options: [
+              "Cause of the burn, such as electricity or chemicals",
+              "Colour of the casualty’s clothing only",
+              "Pool timetable",
+              "Room number",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-37-3",
+              question: "Which factor affects burn severity?",
+              options: [
+              "Area of body affected",
+              "Lifeguard rota",
+              "Pool admission policy",
+              "Casualty’s haircut",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-37-4",
+              question: "Which factor can affect the severity of a burn?",
+              options: [
+              "The depth and size of the burn",
+              "The casualty’s shoe size",
+              "Pool timetable",
+              "Lifeguard rota",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "12.2",
+          questions: [
+            {
+              id: "pl-38-1",
+              question: "For a thermal burn, first aid should usually include:",
+              options: [
+              "Cooling the burn with cool running water",
+              "Applying butter",
+              "Bursting blisters",
+              "Covering with cotton wool",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-38-2",
+              question: "For a chemical burn to the skin, first aid generally includes:",
+              options: [
+              "Safe irrigation and following emergency procedures",
+              "Applying cream immediately",
+              "Covering with ice",
+              "Brushing with a towel",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-38-3",
+              question: "Which burn type is specifically included in this unit content?",
+              options: [
+              "Electrical burn",
+              "Friction from paper only",
+              "Minor shaving rash",
+              "Bruising from impact",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-38-4",
+              question: "What is a correct first aid response for a burn caused by heat?",
+              options: [
+              "Cool the area with cool running water",
+              "Apply butter to the burn",
+              "Burst any blisters",
+              "Cover tightly with adhesive tape",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "13.1",
+          questions: [
+            {
+              id: "pl-39-1",
+              question: "If a casualty has a chemical eye injury, first aid should include:",
+              options: [
+              "Immediate irrigation with clean water",
+              "Rubbing the eye",
+              "Using a dry dressing only",
+              "Waiting for symptoms to settle",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-39-2",
+              question: "If an object is embedded in the eye, the first aider should:",
+              options: [
+              "Leave it in place and seek medical help",
+              "Remove it with fingers",
+              "Ask the casualty to rub the eye",
+              "Apply heat",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-39-3",
+              question: "For dust in the eye, first aid may include:",
+              options: [
+              "Irrigation if appropriate and avoiding rubbing",
+              "Using tweezers inside the eye",
+              "Applying a heat pack",
+              "Pressing firmly on the eyeball",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-39-4",
+              question: "If a casualty has an embedded object in the eye, the first aider should:",
+              options: [
+              "Leave it in place and seek medical help",
+              "Remove it immediately with fingers",
+              "Ask the casualty to rub the eye",
+              "Apply pressure directly over the eyeball",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "14.1",
+          questions: [
+            {
+              id: "pl-40-1",
+              question: "Which route can poison take to enter the body?",
+              options: [
+              "Inhalation",
+              "Rotation",
+              "Reflection",
+              "Echo",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-40-2",
+              question: "Which route of poisoning involves swallowing a harmful substance?",
+              options: [
+              "Ingestion",
+              "Injection",
+              "Absorption",
+              "Inhalation",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-40-3",
+              question: "Which poisoning route involves substance entry through the skin?",
+              options: [
+              "Absorption",
+              "Rotation",
+              "Dilution",
+              "Compression",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-40-4",
+              question: "Which is a route by which poison may enter the body?",
+              options: [
+              "Ingestion",
+              "Rotation",
+              "Reflection",
+              "Compression",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "14.2",
+          questions: [
+            {
+              id: "pl-41-1",
+              question: "If sudden poisoning is suspected, the first aider should:",
+              options: [
+              "Encourage vomiting immediately",
+              "Seek urgent medical help and follow safe first aid practice",
+              "Give the casualty food",
+              "Ignore the substance involved",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-41-2",
+              question: "In sudden poisoning, why is identifying the substance important?",
+              options: [
+              "It helps emergency responders provide appropriate advice and treatment",
+              "It replaces first aid",
+              "It reduces the need to monitor the casualty",
+              "It is only for insurance",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-41-3",
+              question: "What should a lifeguard avoid in suspected poisoning unless specifically instructed by professionals?",
+              options: [
+              "Inducing vomiting",
+              "Monitoring the casualty",
+              "Calling 999/112 when necessary",
+              "Checking what was taken",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-41-4",
+              question: "In a case of suspected sudden poisoning, the first aider should:",
+              options: [
+              "Seek urgent help and follow safe first aid practice",
+              "Encourage vomiting immediately",
+              "Give the casualty food without assessment",
+              "Ignore what substance was involved",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "15.1",
+          questions: [
+            {
+              id: "pl-42-1",
+              question: "Which is a common sign of anaphylaxis?",
+              options: [
+              "Swelling of the airway",
+              "Mild thirst only",
+              "Sore knee",
+              "Dry hair",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-42-2",
+              question: "Which is a common trigger for anaphylaxis?",
+              options: [
+              "Certain foods or insect stings",
+              "Minor bruising",
+              "Cold water only",
+              "A cut finger",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-42-3",
+              question: "Which symptom may occur in anaphylaxis?",
+              options: [
+              "Difficulty breathing",
+              "Minor bruise only",
+              "Tired legs after exercise",
+              "Tooth sensitivity",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-42-4",
+              question: "Which is a recognised sign of anaphylaxis?",
+              options: [
+              "Breathing difficulty and swelling",
+              "A mild bruise only",
+              "Muscle cramp after exercise",
+              "Dry lips after swimming",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "15.2",
+          questions: [
+            {
+              id: "pl-43-1",
+              question: "Appropriate first aid for anaphylaxis includes:",
+              options: [
+              "Assisting with an adrenaline auto-injector if available and seeking urgent help",
+              "Giving a sugary drink first",
+              "Asking the casualty to exercise",
+              "Applying ice to both hands only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-43-2",
+              question: "After assisting with an adrenaline auto-injector, the lifeguard should:",
+              options: [
+              "Seek urgent medical assistance and monitor the casualty",
+              "Leave the casualty alone",
+              "Give them hot food",
+              "Encourage vigorous exercise",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-43-3",
+              question: "A casualty with anaphylaxis may need to be:",
+              options: [
+              "Laid or sat in the most appropriate position and closely monitored while urgent help is arranged",
+              "Sent home alone",
+              "Given a heat pack",
+              "Encouraged to swim slowly",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-43-4",
+              question: "Appropriate first aid for a casualty with suspected anaphylaxis includes:",
+              options: [
+              "Urgent medical help and assistance with an auto-injector if available",
+              "Telling them to continue normal activity",
+              "Giving them a hot drink first",
+              "Leaving them unattended to recover",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "16.1",
+          questions: [
+            {
+              id: "pl-44-1",
+              question: "Which group lists major illnesses included in this unit?",
+              options: [
+              "Stroke, asthma attack and heart attack",
+              "Toothache, sunburn and cramp",
+              "Sprain, bruise and cut",
+              "Hay fever, rash and blisters",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-44-2",
+              question: "Which sign may suggest hypoglycaemia?",
+              options: [
+              "Confusion and trembling",
+              "Broken bone and bruising",
+              "Headache after suncream",
+              "Mild itching only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-44-3",
+              question: "Which major illness may present with chest pain?",
+              options: [
+              "Heart attack",
+              "Small cut",
+              "Sprain",
+              "Nosebleed",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-44-4",
+              question: "Which of the following is a major illness covered in this unit?",
+              options: [
+              "Stroke",
+              "Small splinter",
+              "Minor graze",
+              "Simple bruise",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "16.2",
+          questions: [
+            {
+              id: "pl-45-1",
+              question: "If a casualty is having an asthma attack, a lifeguard should:",
+              options: [
+              "Lie them flat and give food",
+              "Help them use their reliever inhaler as appropriate and monitor",
+              "Make them run to improve breathing",
+              "Give a heat pack",
+              ],
+              correctAnswer: 1,
+            },
+            {
+              id: "pl-45-2",
+              question: "If a casualty is having a diabetic emergency and is conscious, a lifeguard may:",
+              options: [
+              "Give a sugary drink if appropriate",
+              "Force them to stand",
+              "Give a diet drink only",
+              "Ignore the symptoms",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-45-3",
+              question: "With suspected stroke, first aid should include:",
+              options: [
+              "Calling 999/112, keeping the casualty comfortable and monitoring",
+              "Giving sugary food immediately",
+              "Telling them to continue swimming",
+              "Applying a bandage to the arm",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-45-4",
+              question: "If a casualty is having an asthma attack, the lifeguard should:",
+              options: [
+              "Help them use their reliever inhaler if appropriate and monitor them",
+              "Make them lie flat immediately",
+              "Give them food first",
+              "Ask them to hold their breath",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "17.1",
+          questions: [
+            {
+              id: "pl-46-1",
+              question: "For a casualty who is hyperventilating, first aid should include:",
+              options: [
+              "Reassuring them and encouraging control of breathing",
+              "Forcing them into a paper bag",
+              "Giving abdominal thrusts",
+              "Cooling a burn",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-46-2",
+              question: "Which approach is appropriate for hyperventilation?",
+              options: [
+              "Calm reassurance and coaching slower breathing",
+              "Restraining the casualty",
+              "Giving burns treatment",
+              "Forcing water into the mouth",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-46-3",
+              question: "Hyperventilation can often be helped by:",
+              options: [
+              "Calm reassurance in a safe environment",
+              "Shouting instructions repeatedly",
+              "Cooling a burn",
+              "Forcing the casualty to lie face down",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-46-4",
+              question: "What is an appropriate first aid response for hyperventilation?",
+              options: [
+              "Reassure the casualty and encourage controlled breathing",
+              "Force them into strenuous exercise",
+              "Treat for choking in every case",
+              "Apply a bandage to the chest",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "18.1",
+          questions: [
+            {
+              id: "pl-47-1",
+              question: "A casualty with suspected hypothermia should be:",
+              options: [
+              "Moved to a warm place and kept warm",
+              "Placed under a cold shower",
+              "Given ice packs",
+              "Left in wet clothes",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-47-2",
+              question: "A casualty with heat exhaustion should generally be:",
+              options: [
+              "Moved to a cool place and cooled appropriately",
+              "Wrapped in thick blankets",
+              "Left in direct sun",
+              "Given hot soup first",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-47-3",
+              question: "For suspected heat exhaustion, appropriate care may include:",
+              options: [
+              "Cooling, rest and fluids if appropriate",
+              "Heavy blankets and hot drinks first",
+              "Immediate vigorous exercise",
+              "Keeping the casualty in the sun",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-47-4",
+              question: "A casualty with suspected hypothermia should be:",
+              options: [
+              "Moved somewhere warm and protected from further heat loss",
+              "Left in wet clothing",
+              "Placed in cold water",
+              "Encouraged to run to warm up",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "2.2",
+          questions: [
+            {
+              id: "pl-48-1",
+              question: "Which event is most likely to trigger Emergency Action Plan procedures?",
+              options: [
+              "A bomb threat or building lockdown",
+              "A routine swim lesson booking",
+              "A staff lunch break",
+              "A timetable update",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-48-2",
+              question: "Which NOP topic helps control who may enter and use the pool?",
+              options: [
+              "Admissions policy",
+              "Staff birthdays",
+              "Payroll access",
+              "Car parking permit list",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-48-3",
+              question: "Which practice supports effective scanning?",
+              options: [
+              "Continuous observation pattern with concentration maintained",
+              "Looking only at the deepest point",
+              "Watching one swimmer for the whole shift",
+              "Talking constantly to colleagues",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-48-4",
+              question: "Which additional event may be included in an Emergency Action Plan?",
+              options: [
+              "Toxic gas emission or chemical spill",
+              "Staff uniform order",
+              "Lost locker key",
+              "Swim lesson booking issue",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "5.4",
+          questions: [
+            {
+              id: "pl-49-1",
+              question: "Which activity may need different supervision because equipment changes the risk profile?",
+              options: [
+              "Inflatable session",
+              "Staff induction",
+              "Café cleaning",
+              "Membership sales",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-49-2",
+              question: "Which combination could reduce a lifeguard’s field of vision?",
+              options: [
+              "Reflection and turbulence",
+              "Good lighting and clear water",
+              "Empty pool and bright signage",
+              "Quiet reception and clean office",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-49-3",
+              question: "Which activity is likely to need different supervision because participants may bunch together unpredictably?",
+              options: [
+              "Wave session",
+              "Empty training lane",
+              "Staff meeting",
+              "Quiet office work",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-49-4",
+              question: "Which activity may require altered supervision because users and equipment create additional moving hazards?",
+              options: [
+              "Inflatable session",
+              "Closed pool inspection",
+              "Office filing session",
+              "Staff lunch break",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+        {
+          ac: "16.1",
+          questions: [
+            {
+              id: "pl-50-1",
+              question: "Which sign is strongly associated with stroke?",
+              options: [
+              "Facial weakness and slurred speech",
+              "Itchy ankle and sneezing",
+              "Earache and hiccups",
+              "Bruising to the shin",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-50-2",
+              question: "If a casualty is showing signs of heart attack, first aid includes:",
+              options: [
+              "Helping them rest in a comfortable position and calling 999/112",
+              "Giving food immediately",
+              "Making them swim slowly",
+              "Applying a cold shower",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-50-3",
+              question: "Which of the following may trigger anaphylaxis?",
+              options: [
+              "Medication",
+              "Small bruise",
+              "Mild cramp",
+              "Cold towel only",
+              ],
+              correctAnswer: 0,
+            },
+            {
+              id: "pl-50-4",
+              question: "Which symptom is strongly linked with stroke?",
+              options: [
+              "Facial droop with arm weakness",
+              "Sore thumb after writing",
+              "Mild sunburn on shoulders",
+              "Ankle stiffness after walking",
+              ],
+              correctAnswer: 0,
+            },
+          ],
+        },
+    ],
+  },
 };

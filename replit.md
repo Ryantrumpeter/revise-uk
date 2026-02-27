@@ -109,6 +109,9 @@ context/
 - Level 3 Award in First Aid at Work - FAW (20 questions)
 - Level 3 Award in Paediatric First Aid - PFA (20 questions)
 
+### Water Safety (sky blue #0EA5E9)
+- Level 3 UK National Pool Lifeguard (200 questions, 4 banks of 50, AC-grouped)
+
 ## User Preferences
 
 - Always prompt the user for the qualification level (e.g., Level 2, Level 3) if not provided when adding a new topic
