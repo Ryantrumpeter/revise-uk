@@ -8,6 +8,9 @@ import {
   useColorScheme,
   Platform,
   Alert,
+  Animated,
+  Dimensions,
+  Modal,
 } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,6 +23,101 @@ import * as Haptics from "expo-haptics";
 import * as Speech from "expo-speech";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/query-client";
 import { useQuery } from "@tanstack/react-query";
+
+const SCREEN_WIDTH = Dimensions.get("window").width;
+const SCREEN_HEIGHT = Dimensions.get("window").height;
+
+const FIREWORK_COLORS: Record<string, string[]> = {
+  gold: ["#FFD700", "#FFC107", "#FFAB00", "#D4A843", "#F5C518", "#E6B800"],
+  silver: ["#C0C0C0", "#D8D8D8", "#A9A9A9", "#E8E8E8", "#B0B0B0", "#CFCFCF"],
+  bronze: ["#CD7F32", "#B87333", "#A0522D", "#D2691E", "#CC7722", "#C8864A"],
+};
+
+function FireworksOverlay({ tier, duration = 5000 }: { tier: "gold" | "silver" | "bronze"; duration?: number }) {
+  const particleCount = 60;
+  const burstCount = 5;
+  const colors = FIREWORK_COLORS[tier];
+  const [visible, setVisible] = useState(true);
+
+  const particles = useRef(
+    Array.from({ length: burstCount }, (_, burstIdx) => {
+      const cx = 0.15 + Math.random() * 0.7;
+      const cy = 0.15 + Math.random() * 0.45;
+      return Array.from({ length: particleCount / burstCount }, () => {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 40 + Math.random() * 120;
+        return {
+          startX: cx * SCREEN_WIDTH,
+          startY: cy * SCREEN_HEIGHT,
+          dx: Math.cos(angle) * dist,
+          dy: Math.sin(angle) * dist + 30,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 3 + Math.random() * 5,
+          delay: burstIdx * 800 + Math.random() * 200,
+          anim: new Animated.Value(0),
+          opacity: new Animated.Value(0),
+        };
+      });
+    }).flat()
+  ).current;
+
+  useEffect(() => {
+    const anims = particles.map((p) =>
+      Animated.sequence([
+        Animated.delay(p.delay),
+        Animated.parallel([
+          Animated.timing(p.opacity, { toValue: 1, duration: 100, useNativeDriver: false }),
+          Animated.timing(p.anim, { toValue: 1, duration: 1200, useNativeDriver: false }),
+        ]),
+        Animated.timing(p.opacity, { toValue: 0, duration: 600, useNativeDriver: false }),
+      ])
+    );
+    const composite = Animated.parallel(anims);
+    composite.start();
+    const timer = setTimeout(() => setVisible(false), duration);
+    return () => {
+      composite.stop();
+      clearTimeout(timer);
+    };
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <View style={fireworkStyles.overlay} pointerEvents="none">
+      {particles.map((p, i) => (
+        <Animated.View
+          key={i}
+          style={[
+            fireworkStyles.particle,
+            {
+              width: p.size,
+              height: p.size,
+              borderRadius: p.size / 2,
+              backgroundColor: p.color,
+              opacity: p.opacity,
+              left: p.anim.interpolate({ inputRange: [0, 1], outputRange: [p.startX, p.startX + p.dx] }),
+              top: p.anim.interpolate({ inputRange: [0, 1], outputRange: [p.startY, p.startY + p.dy] }),
+              transform: [
+                { scale: p.anim.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1.2, 0.6] }) },
+              ],
+            },
+          ]}
+        />
+      ))}
+    </View>
+  );
+}
+
+const fireworkStyles = StyleSheet.create({
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1000,
+  },
+  particle: {
+    position: "absolute",
+  },
+});
 
 interface RecentScore {
   subject_id: string;
@@ -87,6 +185,8 @@ export default function PracticeScreen() {
   const [adCountdown, setAdCountdown] = useState(5);
   const [hasShownIntro, setHasShownIntro] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [showEncourageModal, setShowEncourageModal] = useState(false);
+  const encourageShown = useRef(false);
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
@@ -162,6 +262,29 @@ export default function PracticeScreen() {
         .catch(console.error);
     }
   }, [showSummary, score, questions.length, subjectId, topicId, selectedBank, hasBanks]);
+
+  const exactPercentage = useMemo(() => {
+    if (questions.length === 0) return 0;
+    return (score / questions.length) * 100;
+  }, [score, questions.length]);
+
+  const fireworksTier = useMemo(() => {
+    if (!showSummary || questions.length === 0) return null;
+    if (score === questions.length) return "gold" as const;
+    if (exactPercentage >= 95) return "silver" as const;
+    if (exactPercentage >= 80) return "bronze" as const;
+    return null;
+  }, [showSummary, score, questions.length, exactPercentage]);
+
+  useEffect(() => {
+    if (showSummary && questions.length > 0 && !encourageShown.current) {
+      encourageShown.current = true;
+      if (exactPercentage < 80) {
+        const timer = setTimeout(() => setShowEncourageModal(true), 400);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [showSummary, score, questions.length, exactPercentage]);
 
   const handleSelectAnswer = useCallback(
     (optionIndex: number) => {
@@ -249,6 +372,8 @@ export default function PracticeScreen() {
     setAdCountdown(5);
     setHasShownIntro(false);
     resultSaved.current = false;
+    encourageShown.current = false;
+    setShowEncourageModal(false);
     if (hasBanks) setSelectedBank(null);
   }, [hasBanks]);
 
@@ -493,8 +618,52 @@ export default function PracticeScreen() {
     const percentage = Math.round((score / questions.length) * 100);
     const passed = percentage >= 70;
 
+    const isPerfect = score === questions.length;
+    const tierLabel = isPerfect ? "Gold" : exactPercentage >= 95 ? "Silver" : exactPercentage >= 80 ? "Bronze" : null;
+    const tierColor = isPerfect ? "#FFD700" : exactPercentage >= 95 ? "#C0C0C0" : exactPercentage >= 80 ? "#CD7F32" : null;
+    const scoreCircleColor = tierColor || (passed ? "#2CB67D" : "#E54D4D");
+    const summaryMessage = isPerfect
+      ? "Perfect Score!"
+      : exactPercentage >= 95
+        ? "Outstanding!"
+        : exactPercentage >= 80
+          ? "Great Work!"
+          : passed
+            ? "Well Done!"
+            : "Keep Practising";
+
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
+        {fireworksTier && <FireworksOverlay tier={fireworksTier} />}
+        <Modal
+          visible={showEncourageModal}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setShowEncourageModal(false)}
+        >
+          <View style={celebStyles.modalOverlay}>
+            <View style={[celebStyles.modalCard, { backgroundColor: isDark ? "#1A2744" : "#FFFFFF" }]}>
+              <View style={celebStyles.modalIconWrap}>
+                <Ionicons name="fitness-outline" size={40} color={colors.accent} />
+              </View>
+              <Text style={[celebStyles.modalTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>
+                Keep Going!
+              </Text>
+              <Text style={[celebStyles.modalBody, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                You scored {percentage}% this time. Keep practising and you'll see your scores improve. Every attempt brings you closer to success!
+              </Text>
+              <TouchableOpacity
+                style={[celebStyles.modalBtn, { backgroundColor: colors.accent }]}
+                onPress={() => setShowEncourageModal(false)}
+                activeOpacity={0.8}
+              >
+                <Text style={[celebStyles.modalBtnText, { fontFamily: "Outfit_600SemiBold" }]}>
+                  Got It
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
         {isDark && (
           <LinearGradient
             colors={["#132040", "#0A1628"]}
@@ -516,7 +685,7 @@ export default function PracticeScreen() {
               style={[
                 styles.scoreCircle,
                 {
-                  borderColor: passed ? "#2CB67D" : "#E54D4D",
+                  borderColor: scoreCircleColor,
                   backgroundColor: isDark ? colors.card : "#F8FAFB",
                 },
               ]}
@@ -525,7 +694,7 @@ export default function PracticeScreen() {
                 style={[
                   styles.scorePercent,
                   {
-                    color: passed ? "#2CB67D" : "#E54D4D",
+                    color: scoreCircleColor,
                     fontFamily: "Outfit_800ExtraBold",
                   },
                 ]}
@@ -533,10 +702,18 @@ export default function PracticeScreen() {
                 {percentage}%
               </Text>
             </View>
+            {tierLabel && (
+              <View style={[celebStyles.tierBadge, { backgroundColor: `${tierColor}20`, borderColor: `${tierColor}40` }]}>
+                <Ionicons name="trophy" size={14} color={tierColor!} />
+                <Text style={[celebStyles.tierBadgeText, { color: tierColor!, fontFamily: "Outfit_700Bold" }]}>
+                  {tierLabel}
+                </Text>
+              </View>
+            )}
             <Text
               style={[styles.summaryTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}
             >
-              {passed ? "Well Done!" : "Keep Practising"}
+              {summaryMessage}
             </Text>
             <Text
               style={[
@@ -1315,4 +1492,64 @@ const styles = StyleSheet.create({
   bankCardText: { flex: 1 },
   bankCardTitle: { fontSize: 16, marginBottom: 2 },
   bankCardDesc: { fontSize: 13 },
+});
+
+const celebStyles = StyleSheet.create({
+  tierBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    marginBottom: 8,
+  },
+  tierBadgeText: {
+    fontSize: 14,
+    letterSpacing: 0.5,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.6)",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 32,
+  },
+  modalCard: {
+    width: "100%",
+    borderRadius: 20,
+    padding: 28,
+    alignItems: "center",
+    gap: 12,
+  },
+  modalIconWrap: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: "#D4A84315",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 4,
+  },
+  modalTitle: {
+    fontSize: 22,
+    letterSpacing: -0.3,
+  },
+  modalBody: {
+    fontSize: 15,
+    lineHeight: 22,
+    textAlign: "center",
+  },
+  modalBtn: {
+    width: "100%",
+    paddingVertical: 14,
+    borderRadius: 14,
+    alignItems: "center",
+    marginTop: 8,
+  },
+  modalBtnText: {
+    fontSize: 15,
+    color: "#FFFFFF",
+  },
 });
