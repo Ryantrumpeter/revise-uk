@@ -27,6 +27,16 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled;
 }
 
+function shuffleOptions(q: Question): Question {
+  const correctOption = q.options[q.correctAnswer];
+  const shuffledOptions = shuffleArray([...q.options]);
+  return {
+    ...q,
+    options: shuffledOptions,
+    correctAnswer: shuffledOptions.indexOf(correctOption),
+  };
+}
+
 function isACGrouped(data: TopicQuestions): data is ACGroup[] {
   return data.length > 0 && "ac" in data[0] && "questions" in data[0];
 }
@@ -64,11 +74,10 @@ export function getShuffledQuestions(subjectId: string, topicId: string, bankInd
     const selected: Question[] = [];
     for (const group of data) {
       if (bankIndex !== undefined && bankIndex < group.questions.length) {
-        const q = group.questions[bankIndex];
-        selected.push({ ...q, options: [...q.options] });
+        selected.push(shuffleOptions(group.questions[bankIndex]));
       } else {
         const randomIndex = Math.floor(Math.random() * group.questions.length);
-        selected.push({ ...group.questions[randomIndex], options: [...group.questions[randomIndex].options] });
+        selected.push(shuffleOptions(group.questions[randomIndex]));
       }
     }
     const meta = TOPIC_META[`${subjectId}:${topicId}`];
@@ -80,10 +89,7 @@ export function getShuffledQuestions(subjectId: string, topicId: string, bankInd
     return shuffled;
   }
 
-  return shuffleArray((data as Question[]).map((q) => ({
-    ...q,
-    options: [...q.options],
-  })));
+  return shuffleArray((data as Question[]).map((q) => shuffleOptions(q)));
 }
 
 export const QUESTION_BANK: QuestionBank = {
