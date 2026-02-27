@@ -262,8 +262,7 @@ export default function HomeScreen() {
               style={[
                 styles.profileBtn,
                 {
-                  backgroundColor: isDark ? colors.card : "#FFFFFF",
-                  borderColor: isDark ? colors.border : "#E8EDF5",
+                  backgroundColor: "#2CB67D",
                 },
               ]}
               onPress={() => {
@@ -273,7 +272,7 @@ export default function HomeScreen() {
               activeOpacity={0.7}
               testID="profile-btn"
             >
-              <Ionicons name="person-outline" size={18} color={colors.accent} />
+              <Ionicons name="person" size={18} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
         </Animated.View>
@@ -581,7 +580,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
   },
   appName: { fontSize: 26, lineHeight: 30, letterSpacing: -0.5 },
   appTagline: { fontSize: 12, letterSpacing: 0.3, marginTop: 1 },
