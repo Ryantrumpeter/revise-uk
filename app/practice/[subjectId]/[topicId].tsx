@@ -506,7 +506,7 @@ export default function PracticeScreen() {
             </Text>
           </View>
 
-          {topicPrediction && (isPremiumUser || isTester) && (
+          {topicPrediction && (isPremiumUser || isTester) ? (
             <View style={[styles.predictorCard, { backgroundColor: isDark ? "#1A2744" : "#FFFFFF", borderColor: isDark ? "#D4A84340" : "#D4A84330" }]}>
               <View style={styles.predictorHeader}>
                 <View style={[styles.predictorIconWrap, { backgroundColor: "#D4A84318" }]}>
@@ -572,7 +572,69 @@ export default function PracticeScreen() {
                 </View>
               </View>
             </View>
-          )}
+          ) : !isPremiumUser && !isTester ? (
+            <TouchableOpacity
+              style={[styles.predictorCard, { backgroundColor: isDark ? "#1A2744" : "#FFFFFF", borderColor: isDark ? "#D4A84340" : "#D4A84330" }]}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+              }}
+              activeOpacity={0.7}
+            >
+              <View style={styles.predictorHeader}>
+                <View style={[styles.predictorIconWrap, { backgroundColor: "#D4A84318" }]}>
+                  <Ionicons name="analytics" size={20} color="#D4A843" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.predictorLabel, { color: "#D4A843", fontFamily: "Outfit_600SemiBold" }]}>
+                    Exam Predictor
+                  </Text>
+                  <Text style={[styles.predictorExams, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Predict your exam grade
+                  </Text>
+                </View>
+                <View style={[styles.predictorBadge, { backgroundColor: "#D4A84320" }]}>
+                  <Ionicons name="lock-closed" size={11} color="#D4A843" style={{ marginRight: 3 }} />
+                  <Text style={[styles.predictorBadgeText, { color: "#D4A843", fontFamily: "Outfit_700Bold" }]}>
+                    PREMIUM
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.predictorStats}>
+                <View style={styles.predictorStatItem}>
+                  <Text style={[styles.predictorStatValue, { color: isDark ? "#ffffff30" : "#00000020", fontFamily: "Outfit_700Bold" }]}>
+                    — %
+                  </Text>
+                  <Text style={[styles.predictorStatLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Average
+                  </Text>
+                </View>
+                <View style={[styles.predictorDivider, { backgroundColor: isDark ? colors.border : "#E0E8F0" }]} />
+                <View style={styles.predictorStatItem}>
+                  <Text style={[styles.predictorStatValue, { color: isDark ? "#ffffff30" : "#00000020", fontFamily: "Outfit_700Bold" }]}>
+                    —
+                  </Text>
+                  <Text style={[styles.predictorStatLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Predicted
+                  </Text>
+                </View>
+                <View style={[styles.predictorDivider, { backgroundColor: isDark ? colors.border : "#E0E8F0" }]} />
+                <View style={styles.predictorStatItem}>
+                  <Ionicons name="remove" size={18} color={isDark ? "#ffffff30" : "#00000020"} />
+                  <Text style={[styles.predictorStatLabel, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Trend
+                  </Text>
+                </View>
+              </View>
+              <View style={[styles.predictorUpgradeRow, { borderTopColor: isDark ? colors.border : "#E0E8F0" }]}>
+                <Ionicons name="star" size={14} color="#D4A843" />
+                <Text style={[styles.predictorUpgradeText, { color: "#D4A843", fontFamily: "Outfit_500Medium" }]}>
+                  Upgrade to unlock your predicted grade
+                </Text>
+                <Ionicons name="chevron-forward" size={14} color="#D4A843" />
+              </View>
+            </TouchableOpacity>
+          ) : null}
 
           <View style={styles.bankList}>
             {Array.from({ length: bankCount }, (_, i) => {
@@ -1869,6 +1931,18 @@ const styles = StyleSheet.create({
   predictorDivider: {
     width: 1,
     height: 32,
+  },
+  predictorUpgradeRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginTop: 14,
+    paddingTop: 12,
+    borderTopWidth: 1,
+  },
+  predictorUpgradeText: {
+    flex: 1,
+    fontSize: 13,
   },
   modalOverlay: {
     flex: 1,
