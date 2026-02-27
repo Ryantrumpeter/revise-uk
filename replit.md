@@ -74,6 +74,10 @@ context/
 - Premium screen (`/premium`) with feature list and pricing plans (12-month and 1-month)
 - Premium database fields: `is_premium` (boolean), `premium_expires_at` (timestamptz) on users table
 - API: `GET /api/profile`, `POST /api/premium/activate`, `POST /api/premium/restore`
+- Monetization: Banks 1-2 free, banks 3+ locked with "Pay to Unlock" label and paywall modal (£1.99/bank, £4.99/month, £19.99/year)
+- Daily exam limit: 5 exams/day for free users, popup shown when limit reached
+- Tester account (ryantrumpeter@icloud.com) bypasses all restrictions silently
+- API: `GET /api/exams/today-count` returns count, isTester, isPremium
 
 ## Exam Rules (apply to all topics)
 

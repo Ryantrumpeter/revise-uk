@@ -170,6 +170,15 @@ async function initExamResultsTable() {
 
 initExamResultsTable().catch(console.error);
 
+export async function getTodayExamCount(userId: number): Promise<number> {
+  const result = await pool.query(
+    `SELECT COUNT(*) AS count FROM exam_results 
+     WHERE user_id = $1 AND completed_at >= CURRENT_DATE`,
+    [userId]
+  );
+  return parseInt(result.rows[0].count) || 0;
+}
+
 export async function saveExamResult(
   userId: number,
   subjectId: string,

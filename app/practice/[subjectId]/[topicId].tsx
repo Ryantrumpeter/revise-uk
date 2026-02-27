@@ -170,7 +170,21 @@ export default function PracticeScreen() {
     return map;
   }, [allScores, subjectId, topicId]);
 
+  const { data: todayData } = useQuery<{ count: number; isTester: boolean; isPremium: boolean }>({
+    queryKey: ["/api/exams/today-count"],
+    queryFn: getQueryFn({ on401: "returnNull" }),
+    staleTime: 5000,
+  });
+
+  const isTester = todayData?.isTester ?? false;
+  const isPremiumUser = todayData?.isPremium ?? false;
+  const todayExamCount = todayData?.count ?? 0;
+  const canAccessLocked = isPremiumUser || isTester;
+  const FREE_DAILY_LIMIT = 5;
+
   const [selectedBank, setSelectedBank] = useState<number | null>(hasBanks ? null : 0);
+  const [showPaywall, setShowPaywall] = useState(false);
+  const [showDailyLimit, setShowDailyLimit] = useState(false);
 
   const questions = useMemo(
     () => selectedBank !== null ? getShuffledQuestions(subjectId!, topicId!, hasBanks ? selectedBank : undefined) : [],
@@ -194,13 +208,17 @@ export default function PracticeScreen() {
   useEffect(() => {
     if (questions.length > 0 && !hasShownIntro) {
       setHasShownIntro(true);
+      if (!isPremiumUser && !isTester && todayExamCount >= FREE_DAILY_LIMIT && !hasBanks) {
+        setShowDailyLimit(true);
+        return;
+      }
       Alert.alert(
         "Before You Begin",
         "You must answer all questions before submitting your exam.",
         [{ text: "OK" }]
       );
     }
-  }, [questions.length, hasShownIntro]);
+  }, [questions.length, hasShownIntro, isPremiumUser, isTester, todayExamCount]);
 
   const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(selectedAnswers).length;
@@ -258,6 +276,7 @@ export default function PracticeScreen() {
         .then(() => {
           queryClient.invalidateQueries({ queryKey: ["/api/stats"] });
           queryClient.invalidateQueries({ queryKey: ["/api/scores"] });
+          queryClient.invalidateQueries({ queryKey: ["/api/exams/today-count"] });
         })
         .catch(console.error);
     }
@@ -410,13 +429,22 @@ export default function PracticeScreen() {
 
   const handleSelectBank = useCallback((bankIdx: number) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    const isLockedBank = bankIdx >= 2;
+    if (isLockedBank && !canAccessLocked) {
+      setShowPaywall(true);
+      return;
+    }
+    if (!isPremiumUser && !isTester && todayExamCount >= FREE_DAILY_LIMIT) {
+      setShowDailyLimit(true);
+      return;
+    }
     setSelectedBank(bankIdx);
     setCurrentIndex(0);
     setSelectedAnswers({});
     setFlaggedQuestions(new Set());
     setShowSummary(false);
     setHasShownIntro(false);
-  }, []);
+  }, [canAccessLocked, isPremiumUser, isTester, todayExamCount]);
 
   if (hasBanks && selectedBank === null) {
     return (
@@ -458,59 +486,71 @@ export default function PracticeScreen() {
           </View>
 
           <View style={styles.bankList}>
-            {Array.from({ length: bankCount }, (_, i) => (
-              <TouchableOpacity
-                key={i}
-                style={[
-                  styles.bankCard,
-                  {
-                    backgroundColor: isDark ? colors.card : "#FFFFFF",
-                    borderColor: isDark ? colors.border : "#E0E8F0",
-                  },
-                ]}
-                onPress={() => handleSelectBank(i)}
-                activeOpacity={0.7}
-              >
-                <View style={[styles.bankIconWrap, { backgroundColor: `${subjectColor}22` }]}>
-                  <Text style={[styles.bankIconText, { color: subjectColor, fontFamily: "Outfit_700Bold" }]}>
-                    {i + 1}
-                  </Text>
-                </View>
-                <View style={styles.bankCardText}>
-                  <Text
-                    style={[styles.bankCardTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}
-                  >
-                    Question Bank {i + 1}
-                  </Text>
-                  <Text
-                    style={[styles.bankCardDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}
-                  >
-                    {questionsPerBank} questions
-                  </Text>
-                </View>
-                {bankScoreMap[i] !== undefined && (
-                  <View style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: 18,
-                    borderWidth: 2.5,
-                    borderColor: bankScoreMap[i] === 100 ? colors.accent : "#2CB67D",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: bankScoreMap[i] === 100 ? `${colors.accent}20` : "transparent",
-                  }}>
-                    <Text style={{
-                      fontSize: 11,
-                      fontFamily: "Outfit_700Bold",
-                      color: bankScoreMap[i] === 100 ? colors.accent : "#2CB67D",
-                    }}>
-                      {bankScoreMap[i]}%
+            {Array.from({ length: bankCount }, (_, i) => {
+              const isLocked = i >= 2 && !canAccessLocked;
+              return (
+                <TouchableOpacity
+                  key={i}
+                  style={[
+                    styles.bankCard,
+                    {
+                      backgroundColor: isDark ? colors.card : "#FFFFFF",
+                      borderColor: isLocked ? (isDark ? "#3A2A10" : "#E8D8B0") : (isDark ? colors.border : "#E0E8F0"),
+                      opacity: isLocked ? 0.85 : 1,
+                    },
+                  ]}
+                  onPress={() => handleSelectBank(i)}
+                  activeOpacity={0.7}
+                >
+                  <View style={[styles.bankIconWrap, { backgroundColor: isLocked ? "#D4A84322" : `${subjectColor}22` }]}>
+                    {isLocked ? (
+                      <Ionicons name="lock-closed" size={18} color="#D4A843" />
+                    ) : (
+                      <Text style={[styles.bankIconText, { color: subjectColor, fontFamily: "Outfit_700Bold" }]}>
+                        {i + 1}
+                      </Text>
+                    )}
+                  </View>
+                  <View style={styles.bankCardText}>
+                    <Text
+                      style={[styles.bankCardTitle, { color: isLocked ? colors.textSecondary : colors.text, fontFamily: "Outfit_600SemiBold" }]}
+                    >
+                      Question Bank {i + 1}
+                    </Text>
+                    <Text
+                      style={[styles.bankCardDesc, { color: isLocked ? "#D4A843" : colors.textSecondary, fontFamily: isLocked ? "Outfit_500Medium" : "Outfit_400Regular" }]}
+                    >
+                      {isLocked ? "Pay to Unlock" : `${questionsPerBank} questions`}
                     </Text>
                   </View>
-                )}
-                <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
-              </TouchableOpacity>
-            ))}
+                  {!isLocked && bankScoreMap[i] !== undefined && (
+                    <View style={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: 18,
+                      borderWidth: 2.5,
+                      borderColor: bankScoreMap[i] === 100 ? colors.accent : "#2CB67D",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      backgroundColor: bankScoreMap[i] === 100 ? `${colors.accent}20` : "transparent",
+                    }}>
+                      <Text style={{
+                        fontSize: 11,
+                        fontFamily: "Outfit_700Bold",
+                        color: bankScoreMap[i] === 100 ? colors.accent : "#2CB67D",
+                      }}>
+                        {bankScoreMap[i]}%
+                      </Text>
+                    </View>
+                  )}
+                  {isLocked ? (
+                    <Ionicons name="lock-closed" size={16} color="#D4A843" />
+                  ) : (
+                    <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
+                  )}
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </ScrollView>
 
@@ -539,6 +579,148 @@ export default function PracticeScreen() {
             </Text>
           </View>
         </View>
+
+        <Modal visible={showPaywall} transparent animationType="fade">
+          <View style={styles.modalOverlay}>
+            <View style={[styles.paywallModal, { backgroundColor: isDark ? "#1A2744" : "#FFFFFF" }]}>
+              <View style={styles.paywallHeader}>
+                <View style={[styles.paywallIconWrap, { backgroundColor: "#D4A84322" }]}>
+                  <Ionicons name="lock-open" size={28} color="#D4A843" />
+                </View>
+                <Text style={[styles.paywallTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>
+                  Unlock More Banks
+                </Text>
+                <Text style={[styles.paywallDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                  Question Banks 3 and above require a subscription or one-time purchase to access.
+                </Text>
+              </View>
+
+              <TouchableOpacity
+                style={[styles.paywallOption, { backgroundColor: isDark ? colors.card : "#F8F9FB", borderColor: isDark ? colors.border : "#E0E8F0" }]}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  setShowPaywall(false);
+                  Alert.alert("Coming Soon", "In-app purchases will be available soon.", [{ text: "Got It" }]);
+                }}
+                activeOpacity={0.7}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.paywallOptionTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                    Unlock This Bank
+                  </Text>
+                  <Text style={[styles.paywallOptionDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    One-time purchase for this bank
+                  </Text>
+                </View>
+                <Text style={[styles.paywallPrice, { color: "#D4A843", fontFamily: "Outfit_700Bold" }]}>£1.99</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.paywallOption, { backgroundColor: isDark ? "#2A2010" : "#FEF5DC", borderColor: "#D4A843" }]}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  setShowPaywall(false);
+                  Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+                }}
+                activeOpacity={0.7}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.paywallOptionTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                    Monthly Pass
+                  </Text>
+                  <Text style={[styles.paywallOptionDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Unlock all banks + unlimited exams
+                  </Text>
+                </View>
+                <Text style={[styles.paywallPrice, { color: "#D4A843", fontFamily: "Outfit_700Bold" }]}>£4.99/mo</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.paywallOption, { backgroundColor: isDark ? "#2A2010" : "#FEF5DC", borderColor: "#D4A843" }]}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  setShowPaywall(false);
+                  Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+                }}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.bestValueBadge]}>
+                  <Text style={[styles.bestValueText, { fontFamily: "Outfit_700Bold" }]}>Best Value</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.paywallOptionTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                    Annual Pass
+                  </Text>
+                  <Text style={[styles.paywallOptionDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Unlock everything for a full year
+                  </Text>
+                </View>
+                <Text style={[styles.paywallPrice, { color: "#D4A843", fontFamily: "Outfit_700Bold" }]}>£19.99/yr</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.paywallDismiss, { borderColor: isDark ? colors.border : "#E0E8F0" }]}
+                onPress={() => setShowPaywall(false)}
+                activeOpacity={0.7}
+              >
+                <Text style={[styles.paywallDismissText, { color: colors.textSecondary, fontFamily: "Outfit_500Medium" }]}>
+                  Maybe Later
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
+
+        <Modal visible={showDailyLimit} transparent animationType="fade">
+          <View style={styles.modalOverlay}>
+            <View style={[styles.paywallModal, { backgroundColor: isDark ? "#1A2744" : "#FFFFFF" }]}>
+              <View style={styles.paywallHeader}>
+                <View style={[styles.paywallIconWrap, { backgroundColor: "#E54D4D22" }]}>
+                  <Ionicons name="time" size={28} color="#E54D4D" />
+                </View>
+                <Text style={[styles.paywallTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>
+                  Daily Limit Reached
+                </Text>
+                <Text style={[styles.paywallDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                  You've completed {FREE_DAILY_LIMIT} free exams today. Come back tomorrow for more, or upgrade for unlimited access.
+                </Text>
+              </View>
+
+              <TouchableOpacity
+                style={[styles.paywallOption, { backgroundColor: isDark ? "#2A2010" : "#FEF5DC", borderColor: "#D4A843" }]}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  setShowDailyLimit(false);
+                  Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+                }}
+                activeOpacity={0.7}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.paywallOptionTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                    Go Premium
+                  </Text>
+                  <Text style={[styles.paywallOptionDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                    Unlimited exams, all banks unlocked
+                  </Text>
+                </View>
+                <Ionicons name="star" size={20} color="#D4A843" />
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.paywallDismiss, { borderColor: isDark ? colors.border : "#E0E8F0" }]}
+                onPress={() => {
+                  setShowDailyLimit(false);
+                  handleExit();
+                }}
+                activeOpacity={0.7}
+              >
+                <Text style={[styles.paywallDismissText, { color: colors.textSecondary, fontFamily: "Outfit_500Medium" }]}>
+                  Come Back Tomorrow
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
       </View>
     );
   }
@@ -1195,6 +1377,57 @@ export default function PracticeScreen() {
           </Text>
         </View>
       </View>
+
+      <Modal visible={showDailyLimit} transparent animationType="fade">
+        <View style={styles.modalOverlay}>
+          <View style={[styles.paywallModal, { backgroundColor: isDark ? "#1A2744" : "#FFFFFF" }]}>
+            <View style={styles.paywallHeader}>
+              <View style={[styles.paywallIconWrap, { backgroundColor: "#E54D4D22" }]}>
+                <Ionicons name="time" size={28} color="#E54D4D" />
+              </View>
+              <Text style={[styles.paywallTitle, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>
+                Daily Limit Reached
+              </Text>
+              <Text style={[styles.paywallDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                You've completed {FREE_DAILY_LIMIT} free exams today. Come back tomorrow for more, or upgrade for unlimited access.
+              </Text>
+            </View>
+
+            <TouchableOpacity
+              style={[styles.paywallOption, { backgroundColor: isDark ? "#2A2010" : "#FEF5DC", borderColor: "#D4A843" }]}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                setShowDailyLimit(false);
+                Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+              }}
+              activeOpacity={0.7}
+            >
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.paywallOptionTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                  Go Premium
+                </Text>
+                <Text style={[styles.paywallOptionDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                  Unlimited exams, all banks unlocked
+                </Text>
+              </View>
+              <Ionicons name="star" size={20} color="#D4A843" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.paywallDismiss, { borderColor: isDark ? colors.border : "#E0E8F0" }]}
+              onPress={() => {
+                setShowDailyLimit(false);
+                handleExit();
+              }}
+              activeOpacity={0.7}
+            >
+              <Text style={[styles.paywallDismissText, { color: colors.textSecondary, fontFamily: "Outfit_500Medium" }]}>
+                Come Back Tomorrow
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -1492,6 +1725,82 @@ const styles = StyleSheet.create({
   bankCardText: { flex: 1 },
   bankCardTitle: { fontSize: 16, marginBottom: 2 },
   bankCardDesc: { fontSize: 13 },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.65)",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 24,
+  },
+  paywallModal: {
+    width: "100%",
+    borderRadius: 24,
+    padding: 24,
+    gap: 12,
+  },
+  paywallHeader: {
+    alignItems: "center",
+    marginBottom: 8,
+    gap: 8,
+  },
+  paywallIconWrap: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 4,
+  },
+  paywallTitle: {
+    fontSize: 22,
+    letterSpacing: -0.3,
+  },
+  paywallDesc: {
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: "center",
+  },
+  paywallOption: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 16,
+    borderRadius: 14,
+    borderWidth: 1,
+    gap: 12,
+  },
+  paywallOptionTitle: {
+    fontSize: 15,
+    marginBottom: 2,
+  },
+  paywallOptionDesc: {
+    fontSize: 12,
+  },
+  paywallPrice: {
+    fontSize: 16,
+  },
+  paywallDismiss: {
+    alignItems: "center",
+    paddingVertical: 14,
+    borderRadius: 14,
+    borderWidth: 1,
+    marginTop: 4,
+  },
+  paywallDismissText: {
+    fontSize: 14,
+  },
+  bestValueBadge: {
+    position: "absolute",
+    top: -8,
+    right: 12,
+    backgroundColor: "#D4A843",
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 8,
+  },
+  bestValueText: {
+    fontSize: 10,
+    color: "#FFFFFF",
+  },
 });
 
 const celebStyles = StyleSheet.create({

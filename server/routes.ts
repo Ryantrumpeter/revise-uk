@@ -13,9 +13,12 @@ import {
   getProfileData,
   updatePremiumStatus,
   updateProfileImage,
+  getTodayExamCount,
 } from "./storage";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+const TESTER_EMAILS = ["ryantrumpeter@icloud.com"];
 
 declare module "express-session" {
   interface SessionData {
@@ -132,6 +135,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!subjectId || !topicId || score === undefined || !total) {
         return res.status(400).json({ message: "Missing required fields" });
       }
+      const user = await getUserById(req.session.userId);
+      if (!user) {
+        return res.status(401).json({ message: "User not found" });
+      }
+      const isTester = TESTER_EMAILS.includes(user.email.toLowerCase());
+      if (!user.is_premium && !isTester) {
+        if (bankIndex !== null && bankIndex >= 2) {
+          return res.status(403).json({ message: "Bank locked — upgrade to access" });
+        }
+        const todayCount = await getTodayExamCount(req.session.userId);
+        if (todayCount >= 5) {
+          return res.status(429).json({ message: "Daily exam limit reached" });
+        }
+      }
       const result = await saveExamResult(
         req.session.userId,
         subjectId,
@@ -170,6 +187,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (err) {
       console.error("Scores error:", err);
       return res.status(500).json({ message: "Failed to fetch scores" });
+    }
+  });
+
+  app.get("/api/exams/today-count", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const count = await getTodayExamCount(req.session.userId);
+      const user = await getUserById(req.session.userId);
+      const isTester = user && TESTER_EMAILS.includes(user.email.toLowerCase());
+      return res.json({
+        count,
+        isTester: !!isTester,
+        isPremium: user?.is_premium ?? false,
+      });
+    } catch (err) {
+      console.error("Today count error:", err);
+      return res.status(500).json({ message: "Failed to fetch exam count" });
     }
   });
 
