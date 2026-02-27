@@ -360,7 +360,7 @@ export default function ProfileScreen() {
               </View>
               {isPremium && (
                 <View style={styles.premiumBadgeAvatar}>
-                  <Ionicons name="star" size={10} color="#FFFFFF" />
+                  <Ionicons name="shield-checkmark" size={14} color="#FFFFFF" />
                 </View>
               )}
             </TouchableOpacity>
@@ -520,6 +520,53 @@ export default function ProfileScreen() {
               )}
             </TouchableOpacity>
           </View>
+
+          {isPremium && (
+            <TouchableOpacity
+              style={[
+                styles.appIconCard,
+                {
+                  backgroundColor: isDark ? colors.card : "#FFFFFF",
+                  borderColor: isDark ? colors.border : "#E8EDF5",
+                },
+              ]}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                Alert.alert(
+                  "Gold App Icon",
+                  "The exclusive gold app icon will be available when the app is downloaded from the App Store or Google Play.",
+                  [{ text: "Got It" }]
+                );
+              }}
+              activeOpacity={0.7}
+            >
+              <Image
+                source={require("@/assets/images/icon-gold.png")}
+                style={styles.appIconPreview}
+              />
+              <View style={{ flex: 1 }}>
+                <Text
+                  style={[
+                    styles.appIconTitle,
+                    { color: "#D4A843", fontFamily: "Outfit_700Bold" },
+                  ]}
+                >
+                  Gold App Icon
+                </Text>
+                <Text
+                  style={[
+                    styles.appIconSub,
+                    { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
+                  ]}
+                >
+                  Exclusive premium app icon
+                </Text>
+              </View>
+              <View style={[styles.appIconBadge, { backgroundColor: "#D4A84322" }]}>
+                <Ionicons name="star" size={14} color="#D4A843" />
+              </View>
+            </TouchableOpacity>
+          )}
 
           <Text
             style={[
@@ -755,6 +802,29 @@ const styles = StyleSheet.create({
   loadingWrap: { flex: 1, alignItems: "center", justifyContent: "center" },
   errorText: { fontSize: 15 },
   scrollContent: { paddingHorizontal: 20 },
+  appIconCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 14,
+    marginBottom: 24,
+    gap: 14,
+  },
+  appIconPreview: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+  },
+  appIconTitle: { fontSize: 15, marginBottom: 2 },
+  appIconSub: { fontSize: 12 },
+  appIconBadge: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   avatarSection: { alignItems: "center", marginBottom: 24, marginTop: 8 },
   avatarCircle: {
     width: 80,
@@ -784,14 +854,16 @@ const styles = StyleSheet.create({
   },
   premiumBadgeAvatar: {
     position: "absolute",
-    top: -2,
-    right: -2,
-    width: 22,
-    height: 22,
-    borderRadius: 11,
+    top: -4,
+    right: -4,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     backgroundColor: "#D4A843",
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
   },
   userName: { fontSize: 22, marginBottom: 4 },
   userEmail: { fontSize: 14, marginBottom: 4 },
