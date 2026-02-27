@@ -16,6 +16,7 @@ import {
 } from "@expo-google-fonts/outfit";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { AccessibilityProvider } from "@/context/AccessibilityContext";
+import { areRemindersEnabled, scheduleReminders } from "@/lib/notifications";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -76,6 +77,12 @@ export default function RootLayout() {
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded]);
+
+  useEffect(() => {
+    areRemindersEnabled().then((enabled) => {
+      if (enabled) scheduleReminders();
+    });
+  }, []);
 
   if (!fontsLoaded) return null;
 

@@ -118,6 +118,17 @@ context/
 ### Water Safety (sky blue #0EA5E9)
 - Level 3 UK National Pool Lifeguard (200 questions, 4 banks of 50, AC-grouped)
 
+## Notifications
+
+- Local scheduled notifications via expo-notifications (no server needed)
+- Two daily motivational reminders: 8am morning and 6pm evening
+- 10 unique morning messages and 10 unique evening messages, randomly rotated on each app launch
+- Permission requested during onboarding (step 2, after accessibility) and togglable in profile
+- Toggle in profile's Accessibility section (gold toggle for notifications, green for dyslexia)
+- AsyncStorage persistence with OS permission sync — if user revokes in device settings, toggle auto-disables
+- Targeted cancellation by notification ID (morning-reminder, evening-reminder) — doesn't affect other notifications
+- lib/notifications.ts contains all notification logic
+
 ## User Preferences
 
 - Always prompt the user for the qualification level (e.g., Level 2, Level 3) if not provided when adding a new topic

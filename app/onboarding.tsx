@@ -7,6 +7,7 @@ import {
   useColorScheme,
   Platform,
   ActivityIndicator,
+  Alert,
 } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -17,6 +18,10 @@ import * as Haptics from "expo-haptics";
 import { apiRequest } from "@/lib/query-client";
 import { useAuth } from "@/context/AuthContext";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import {
+  requestNotificationPermission,
+  scheduleReminders,
+} from "@/lib/notifications";
 
 export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
@@ -26,12 +31,13 @@ export default function OnboardingScreen() {
   const { refreshUser } = useAuth();
   const { setDyslexicFont } = useAccessibility();
 
+  const [step, setStep] = useState<"accessibility" | "notifications">("accessibility");
   const [isLoading, setIsLoading] = useState(false);
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
 
-  const handleChoice = async (isDyslexic: boolean) => {
+  const handleAccessibilityChoice = async (isDyslexic: boolean) => {
     setIsLoading(true);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
@@ -40,13 +46,138 @@ export default function OnboardingScreen() {
         setDyslexicFont(true);
       }
       await refreshUser();
-      router.replace("/");
+      setStep("notifications");
     } catch {
-      router.replace("/");
+      setStep("notifications");
     } finally {
       setIsLoading(false);
     }
   };
+
+  const handleEnableNotifications = async () => {
+    setIsLoading(true);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    try {
+      const granted = await requestNotificationPermission();
+      if (granted) {
+        await scheduleReminders();
+        router.replace("/");
+      } else {
+        Alert.alert(
+          "Notifications Blocked",
+          "You can enable notifications later in your device settings or in your profile.",
+          [{ text: "OK", onPress: () => router.replace("/") }]
+        );
+      }
+    } catch {
+      router.replace("/");
+    }
+    setIsLoading(false);
+  };
+
+  const handleSkipNotifications = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    router.replace("/");
+  };
+
+  if (step === "notifications") {
+    return (
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        {isDark && (
+          <LinearGradient
+            colors={["#132040", "#0A1628"]}
+            style={StyleSheet.absoluteFill}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+          />
+        )}
+
+        <View
+          style={[
+            styles.content,
+            { paddingTop: topPad + 40, paddingBottom: bottomPad + 24 },
+          ]}
+        >
+          <View style={styles.topSection}>
+            <View style={[styles.iconCircle, { backgroundColor: isDark ? "#1E3A5F" : "#EBF2FF" }]}>
+              <Ionicons name="notifications" size={40} color="#D4A843" />
+            </View>
+
+            <Text style={[styles.title, { color: colors.text, fontFamily: "Outfit_700Bold" }]}>
+              Stay Motivated
+            </Text>
+
+            <Text style={[styles.description, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+              Get daily motivational reminders to keep your revision on track and smash your exams.
+            </Text>
+
+            <View style={styles.featureList}>
+              <View style={styles.featureRow}>
+                <View style={[styles.featureDot, { backgroundColor: "#D4A843" }]} />
+                <Text style={[styles.featureText, { color: colors.text, fontFamily: "Outfit_400Regular" }]}>
+                  Morning motivation at 8am
+                </Text>
+              </View>
+              <View style={styles.featureRow}>
+                <View style={[styles.featureDot, { backgroundColor: "#D4A843" }]} />
+                <Text style={[styles.featureText, { color: colors.text, fontFamily: "Outfit_400Regular" }]}>
+                  Evening reminder at 6pm
+                </Text>
+              </View>
+              <View style={styles.featureRow}>
+                <View style={[styles.featureDot, { backgroundColor: "#D4A843" }]} />
+                <Text style={[styles.featureText, { color: colors.text, fontFamily: "Outfit_400Regular" }]}>
+                  Inspirational messages to keep you going
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.buttonSection}>
+            <TouchableOpacity
+              onPress={handleEnableNotifications}
+              activeOpacity={0.9}
+              style={styles.yesBtn}
+              disabled={isLoading}
+            >
+              <LinearGradient
+                colors={["#D4A843", "#B8922F"]}
+                style={styles.btnGradient}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+              >
+                {isLoading ? (
+                  <ActivityIndicator color="#FFF" />
+                ) : (
+                  <>
+                    <Ionicons name="notifications" size={20} color="#FFF" />
+                    <Text style={[styles.btnText, { fontFamily: "Outfit_700Bold" }]}>
+                      Enable Reminders
+                    </Text>
+                  </>
+                )}
+              </LinearGradient>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={handleSkipNotifications}
+              activeOpacity={0.7}
+              style={[styles.noBtn, { backgroundColor: isDark ? colors.card : "#F0F4FA", borderColor: isDark ? colors.border : "#E0E8F0" }]}
+              disabled={isLoading}
+            >
+              <Text style={[styles.noBtnText, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
+                Maybe later
+              </Text>
+            </TouchableOpacity>
+
+            <Text style={[styles.note, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+              You can change this anytime in your profile settings.
+            </Text>
+          </View>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -102,7 +233,7 @@ export default function OnboardingScreen() {
 
         <View style={styles.buttonSection}>
           <TouchableOpacity
-            onPress={() => handleChoice(true)}
+            onPress={() => handleAccessibilityChoice(true)}
             activeOpacity={0.9}
             style={styles.yesBtn}
             disabled={isLoading}
@@ -127,7 +258,7 @@ export default function OnboardingScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => handleChoice(false)}
+            onPress={() => handleAccessibilityChoice(false)}
             activeOpacity={0.7}
             style={[styles.noBtn, { backgroundColor: isDark ? colors.card : "#F0F4FA", borderColor: isDark ? colors.border : "#E0E8F0" }]}
             disabled={isLoading}

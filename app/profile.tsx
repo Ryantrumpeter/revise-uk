@@ -23,6 +23,12 @@ import { useAuth } from "@/context/AuthContext";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import * as Haptics from "expo-haptics";
 import * as ImagePicker from "expo-image-picker";
+import {
+  areRemindersEnabled,
+  scheduleReminders,
+  cancelReminders,
+  requestNotificationPermission,
+} from "@/lib/notifications";
 
 interface ProfileUser {
   id: number;
@@ -145,6 +151,11 @@ export default function ProfileScreen() {
   const colors = Colors[isDark ? "dark" : "light"];
   const { user: authUser, logout, refreshUser } = useAuth();
   const { isDyslexicFont, setDyslexicFont } = useAccessibility();
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+
+  React.useEffect(() => {
+    areRemindersEnabled().then(setNotificationsEnabled);
+  }, []);
 
   const { data: profile, isLoading } = useQuery<ProfileData>({
     queryKey: ["/api/profile"],
@@ -602,6 +613,38 @@ export default function ProfileScreen() {
                 <View style={[styles.toggleKnob, { transform: [{ translateX: isDyslexicFont ? 18 : 2 }] }]} />
               </View>
             </TouchableOpacity>
+            <View style={[styles.accessibilityDivider, { backgroundColor: isDark ? colors.border : "#EEF2F8" }]} />
+            <TouchableOpacity
+              style={styles.accessibilityRow}
+              onPress={async () => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                if (notificationsEnabled) {
+                  await cancelReminders();
+                  setNotificationsEnabled(false);
+                } else {
+                  const granted = await requestNotificationPermission();
+                  if (granted) {
+                    await scheduleReminders();
+                    setNotificationsEnabled(true);
+                  } else {
+                    Alert.alert("Notifications Disabled", "Please enable notifications in your device settings to receive daily reminders.");
+                  }
+                }
+              }}
+              activeOpacity={0.7}
+            >
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[styles.accessibilityLabel, { color: colors.text, fontFamily: "Outfit_500Medium" }]}>
+                  Daily reminders
+                </Text>
+                <Text style={[styles.accessibilityDesc, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
+                  Motivational reminders at 8am & 6pm
+                </Text>
+              </View>
+              <View style={[styles.toggle, { backgroundColor: notificationsEnabled ? "#D4A843" : isDark ? "#2A3548" : "#D1D5DB" }]}>
+                <View style={[styles.toggleKnob, { transform: [{ translateX: notificationsEnabled ? 18 : 2 }] }]} />
+              </View>
+            </TouchableOpacity>
           </View>
 
           <Text
@@ -1001,6 +1044,10 @@ const styles = StyleSheet.create({
     padding: 16,
     marginTop: 20,
     gap: 12,
+  },
+  accessibilityDivider: {
+    height: 1,
+    marginVertical: 2,
   },
   accessibilityHeader: {
     flexDirection: "row",
