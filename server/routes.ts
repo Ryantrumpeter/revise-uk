@@ -12,6 +12,7 @@ import {
   saveSubjectSuggestion,
   getProfileData,
   updatePremiumStatus,
+  updateProfileImage,
 } from "./storage";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -274,6 +275,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (err) {
       console.error("Profile error:", err);
       return res.status(500).json({ message: "Failed to fetch profile" });
+    }
+  });
+
+  app.post("/api/profile/image", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      const { image } = req.body;
+      if (image && image.length > 4 * 1024 * 1024) {
+        return res.status(400).json({ message: "Image too large. Please choose a smaller photo." });
+      }
+      const user = await updateProfileImage(req.session.userId, image || null);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      return res.json({ profile_image: user.profile_image });
+    } catch (err) {
+      console.error("Profile image error:", err);
+      return res.status(500).json({ message: "Failed to update profile image" });
     }
   });
 

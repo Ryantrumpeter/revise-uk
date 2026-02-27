@@ -9,6 +9,7 @@ export interface User {
   email: string;
   is_premium: boolean;
   premium_expires_at: Date | null;
+  profile_image: string | null;
   created_at: Date;
 }
 
@@ -23,7 +24,7 @@ export async function createUser(input: CreateUserInput): Promise<User> {
   const result = await pool.query(
     `INSERT INTO users (name, email, password_hash)
      VALUES ($1, $2, $3)
-     RETURNING id, name, email, is_premium, premium_expires_at, created_at`,
+     RETURNING id, name, email, is_premium, premium_expires_at, profile_image, created_at`,
     [input.name, input.email.toLowerCase().trim(), passwordHash]
   );
   return result.rows[0];
@@ -33,7 +34,7 @@ export async function getUserByEmail(
   email: string
 ): Promise<(User & { password_hash: string }) | null> {
   const result = await pool.query(
-    `SELECT id, name, email, password_hash, is_premium, premium_expires_at, created_at FROM users WHERE email = $1`,
+    `SELECT id, name, email, password_hash, is_premium, premium_expires_at, profile_image, created_at FROM users WHERE email = $1`,
     [email.toLowerCase().trim()]
   );
   return result.rows[0] || null;
@@ -41,7 +42,7 @@ export async function getUserByEmail(
 
 export async function getUserById(id: number): Promise<User | null> {
   const result = await pool.query(
-    `SELECT id, name, email, is_premium, premium_expires_at, created_at FROM users WHERE id = $1`,
+    `SELECT id, name, email, is_premium, premium_expires_at, profile_image, created_at FROM users WHERE id = $1`,
     [id]
   );
   const user = result.rows[0] || null;
@@ -61,8 +62,17 @@ export async function getUserById(id: number): Promise<User | null> {
 export async function updatePremiumStatus(userId: number, isPremium: boolean, expiresAt: Date | null): Promise<User | null> {
   const result = await pool.query(
     `UPDATE users SET is_premium = $2, premium_expires_at = $3 WHERE id = $1
-     RETURNING id, name, email, is_premium, premium_expires_at, created_at`,
+     RETURNING id, name, email, is_premium, premium_expires_at, profile_image, created_at`,
     [userId, isPremium, expiresAt]
+  );
+  return result.rows[0] || null;
+}
+
+export async function updateProfileImage(userId: number, imageData: string | null): Promise<User | null> {
+  const result = await pool.query(
+    `UPDATE users SET profile_image = $2 WHERE id = $1
+     RETURNING id, name, email, is_premium, premium_expires_at, profile_image, created_at`,
+    [userId, imageData]
   );
   return result.rows[0] || null;
 }
@@ -137,6 +147,7 @@ async function initPremiumColumns() {
   await pool.query(`
     ALTER TABLE users ADD COLUMN IF NOT EXISTS is_premium BOOLEAN NOT NULL DEFAULT FALSE;
     ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_expires_at TIMESTAMPTZ;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_image TEXT;
   `);
 }
 

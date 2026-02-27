@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -9,6 +9,7 @@ import {
   Platform,
   Alert,
   ActivityIndicator,
+  Image,
 } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,6 +21,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { getQueryFn, apiRequest, queryClient } from "@/lib/query-client";
 import { useAuth } from "@/context/AuthContext";
 import * as Haptics from "expo-haptics";
+import * as ImagePicker from "expo-image-picker";
 
 interface ProfileUser {
   id: number;
@@ -27,6 +29,7 @@ interface ProfileUser {
   email: string;
   is_premium: boolean;
   premium_expires_at: string | null;
+  profile_image: string | null;
   created_at: string;
 }
 
@@ -185,6 +188,74 @@ export default function ProfileScreen() {
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
 
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  const imageMutation = useMutation({
+    mutationFn: async (imageBase64: string | null) => {
+      const res = await apiRequest("POST", "/api/profile/image", { image: imageBase64 });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+    },
+    onError: () => {
+      Alert.alert("Error", "Failed to update profile picture. Please try again.");
+    },
+    onSettled: () => {
+      setUploadingImage(false);
+    },
+  });
+
+  const handlePickImage = async () => {
+    if (!profile) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+
+    const hasImage = !!profile.user.profile_image;
+
+    if (Platform.OS === "web") {
+      await pickFromLibrary();
+      return;
+    }
+
+    Alert.alert("Profile Picture", "Update your profile picture", 
+      hasImage
+        ? [
+            { text: "Choose Photo", onPress: () => pickFromLibrary() },
+            { text: "Remove Photo", style: "destructive", onPress: () => {
+              setUploadingImage(true);
+              imageMutation.mutate(null);
+            }},
+            { text: "Cancel", style: "cancel" },
+          ]
+        : [
+            { text: "Choose Photo", onPress: () => pickFromLibrary() },
+            { text: "Cancel", style: "cancel" },
+          ]
+    );
+  };
+
+  const pickFromLibrary = async () => {
+    if (Platform.OS !== "web") {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (status !== "granted") {
+        Alert.alert("Permission Required", "Please allow access to your photo library to set a profile picture.");
+        return;
+      }
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.5,
+      base64: true,
+    });
+    if (!result.canceled && result.assets[0]?.base64) {
+      setUploadingImage(true);
+      const base64 = `data:image/jpeg;base64,${result.assets[0].base64}`;
+      imageMutation.mutate(base64);
+    }
+  };
+
   const isPremium = profile?.user.is_premium ?? false;
   const premiumExpiry = profile?.user.premium_expires_at;
 
@@ -249,7 +320,10 @@ export default function ProfileScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.avatarSection}>
-            <View
+            <TouchableOpacity
+              onPress={handlePickImage}
+              activeOpacity={0.8}
+              disabled={uploadingImage}
               style={[
                 styles.avatarCircle,
                 {
@@ -259,25 +333,37 @@ export default function ProfileScreen() {
                 },
               ]}
             >
-              <Text
-                style={[
-                  styles.avatarText,
-                  { color: colors.accent, fontFamily: "Outfit_700Bold" },
-                ]}
-              >
-                {profile.user.name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")
-                  .toUpperCase()
-                  .slice(0, 2)}
-              </Text>
+              {uploadingImage ? (
+                <ActivityIndicator size="small" color={colors.accent} />
+              ) : profile.user.profile_image ? (
+                <Image
+                  source={{ uri: profile.user.profile_image }}
+                  style={styles.avatarImage}
+                />
+              ) : (
+                <Text
+                  style={[
+                    styles.avatarText,
+                    { color: colors.accent, fontFamily: "Outfit_700Bold" },
+                  ]}
+                >
+                  {profile.user.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .toUpperCase()
+                    .slice(0, 2)}
+                </Text>
+              )}
+              <View style={[styles.cameraBtn, { backgroundColor: colors.accent }]}>
+                <Ionicons name="camera" size={12} color="#FFFFFF" />
+              </View>
               {isPremium && (
                 <View style={styles.premiumBadgeAvatar}>
                   <Ionicons name="star" size={10} color="#FFFFFF" />
                 </View>
               )}
-            </View>
+            </TouchableOpacity>
             <Text
               style={[
                 styles.userName,
@@ -679,9 +765,26 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   avatarText: { fontSize: 28 },
+  avatarImage: {
+    width: 78,
+    height: 78,
+    borderRadius: 39,
+  },
+  cameraBtn: {
+    position: "absolute",
+    bottom: 0,
+    right: 0,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+  },
   premiumBadgeAvatar: {
     position: "absolute",
-    bottom: -2,
+    top: -2,
     right: -2,
     width: 22,
     height: 22,
