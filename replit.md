@@ -115,6 +115,7 @@ context/
 ## User Preferences
 
 - Always prompt the user for the qualification level (e.g., Level 2, Level 3) if not provided when adding a new topic
+- Always ensure correct answers are evenly distributed across A, B, C, D (25% each) when adding new questions or topics
 
 ## Design Rules
 
