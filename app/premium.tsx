@@ -210,7 +210,7 @@ export default function PremiumScreen() {
                 { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
               ]}
             >
-              £1.67/month · Save 58%
+              £1.67/month · Save 67%
             </Text>
           </View>
         </TouchableOpacity>
@@ -242,7 +242,7 @@ export default function PremiumScreen() {
                 { color: colors.text, fontFamily: "Outfit_800ExtraBold" },
               ]}
             >
-              £3.99
+              £4.99
             </Text>
             <Text
               style={[
