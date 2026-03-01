@@ -7,7 +7,7 @@ channel = "stable-24_05"
 [deployment]
 deploymentTarget = "autoscale"
 run = ["bash", "-c", "NODE_ENV=production node server_dist/index.js"]
-build = ["echo", "done"]
+build = ["sh", "-c", "bash -c echo 'Build complete'"]
 
 [[ports]]
 localPort = 5000
