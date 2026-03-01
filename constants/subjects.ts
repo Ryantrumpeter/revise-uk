@@ -20,8 +20,8 @@ export const SUBJECTS: Subject[] = [
   {
     id: "construction",
     name: "Construction",
-    icon: "hard-hat",
-    iconSet: "mci",
+    icon: "construct-outline",
+    iconSet: "ion",
     color: "#2A6FDB",
     lightColor: "#EBF2FF",
     description: "",
