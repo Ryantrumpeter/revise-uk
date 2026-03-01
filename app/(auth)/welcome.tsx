@@ -224,10 +224,7 @@ const styles = StyleSheet.create({
   primaryBtn: {
     borderRadius: 16,
     overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
+    boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.2)",
     elevation: 6,
   },
   primaryBtnGradient: {

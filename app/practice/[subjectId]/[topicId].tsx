@@ -85,7 +85,7 @@ function FireworksOverlay({ tier, duration = 5000 }: { tier: "gold" | "silver" |
   if (!visible) return null;
 
   return (
-    <View style={fireworkStyles.overlay} pointerEvents="none">
+    <View style={[fireworkStyles.overlay, { pointerEvents: "none" }]}>
       {particles.map((p, i) => (
         <Animated.View
           key={i}
