@@ -149,7 +149,7 @@ context/
 ## App Store Readiness
 
 - **eas.json**: EAS Build config with development, preview (APK/simulator), and production (AAB/iOS) profiles
-- **app.json**: Android versionCode, iOS buildNumber, permissions (NOTIFICATIONS, INTERNET, ACCESS_NETWORK_STATE, CAMERA, READ_MEDIA_IMAGES), package com.reviseuk.app
+- **app.json**: Android versionCode, iOS buildNumber, permissions (NOTIFICATIONS, INTERNET, ACCESS_NETWORK_STATE, CAMERA, READ_MEDIA_IMAGES), package app.replit.reviseuk
 - **Privacy Policy**: In-app screen at /privacy-policy (app/privacy-policy.tsx) + web page at backend /privacy-policy
 - **Terms of Service**: In-app screen at /terms (app/terms.tsx) + web page at backend /terms
 - **Legal section**: Visible in profile screen with links to both Privacy Policy and Terms
