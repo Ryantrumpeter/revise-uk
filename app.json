@@ -15,7 +15,12 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.reviseuk.app"
+      "bundleIdentifier": "com.reviseuk.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Revise UK needs access to your camera to set a profile photo.",
+        "NSPhotoLibraryUsageDescription": "Revise UK needs access to your photo library to set a profile photo."
+      }
     },
     "android": {
       "package": "com.reviseuk.app",
@@ -29,7 +34,9 @@
       "permissions": [
         "NOTIFICATIONS",
         "INTERNET",
-        "ACCESS_NETWORK_STATE"
+        "ACCESS_NETWORK_STATE",
+        "CAMERA",
+        "READ_MEDIA_IMAGES"
       ]
     },
     "web": {
@@ -43,7 +50,14 @@
         }
       ],
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Revise UK needs access to your photo library to set a profile photo.",
+          "cameraPermission": "Revise UK needs access to your camera to set a profile photo."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

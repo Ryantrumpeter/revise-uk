@@ -796,6 +796,60 @@ export default function ProfileScreen() {
             </>
           )}
 
+          <View
+            style={[
+              styles.legalSection,
+              {
+                backgroundColor: isDark ? colors.card : "#F0F4FA",
+                borderColor: isDark ? colors.border : "#E8EDF5",
+              },
+            ]}
+          >
+            <Text
+              style={[
+                styles.legalSectionTitle,
+                { color: colors.textSecondary, fontFamily: "Outfit_600SemiBold" },
+              ]}
+            >
+              Legal
+            </Text>
+            <TouchableOpacity
+              style={styles.legalRow}
+              onPress={() => router.push("/privacy-policy")}
+              activeOpacity={0.7}
+              testID="privacy-policy-btn"
+            >
+              <Ionicons name="shield-checkmark-outline" size={20} color="#D4A843" />
+              <Text
+                style={[
+                  styles.legalRowText,
+                  { color: colors.text, fontFamily: "Outfit_500Medium" },
+                ]}
+              >
+                Privacy Policy
+              </Text>
+              <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+            </TouchableOpacity>
+            <View style={[styles.legalDivider, { backgroundColor: isDark ? colors.border : "#E8EDF5" }]} />
+            <TouchableOpacity
+              style={styles.legalRow}
+              onPress={() => router.push("/terms")}
+              activeOpacity={0.7}
+              testID="terms-btn"
+            >
+              <Ionicons name="document-text-outline" size={20} color="#D4A843" />
+              <Text
+                style={[
+                  styles.legalRowText,
+                  { color: colors.text, fontFamily: "Outfit_500Medium" },
+                ]}
+              >
+                Terms of Service
+              </Text>
+              <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+            </TouchableOpacity>
+          </View>
+
           <TouchableOpacity
             style={[
               styles.logoutBtn,
@@ -818,6 +872,15 @@ export default function ProfileScreen() {
               Sign Out
             </Text>
           </TouchableOpacity>
+
+          <Text
+            style={[
+              styles.versionText,
+              { color: colors.textSecondary },
+            ]}
+          >
+            Revise UK v1.0.0
+          </Text>
         </ScrollView>
       )}
 
@@ -1084,6 +1147,38 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 2,
     elevation: 2,
+  },
+  legalSection: {
+    marginTop: 20,
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 16,
+  },
+  legalSectionTitle: {
+    fontSize: 13,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+    marginBottom: 12,
+  },
+  legalRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 10,
+  },
+  legalRowText: {
+    flex: 1,
+    fontSize: 15,
+  },
+  legalDivider: {
+    height: 1,
+    marginVertical: 2,
+  },
+  versionText: {
+    fontSize: 12,
+    textAlign: "center",
+    marginTop: 12,
+    marginBottom: 8,
   },
   logoutBtn: {
     flexDirection: "row",

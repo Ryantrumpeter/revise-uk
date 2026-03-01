@@ -144,13 +144,21 @@ context/
 - Session cookies: secure: false for Replit proxy compatibility
 - Ad banner placeholder at bottom of every screen
 
-## Google Play Store
+## App Store Readiness
 
-- **eas.json**: EAS Build config with development, preview (APK), and production (AAB) profiles
-- **app.json**: Android versionCode, permissions (NOTIFICATIONS, INTERNET, ACCESS_NETWORK_STATE), package com.reviseuk.app
-- **Privacy policy**: Served at /privacy-policy on the backend
-- To build: `eas build --platform android` (run locally after downloading project)
-- To submit: `eas submit --platform android` (requires Google service account key)
+- **eas.json**: EAS Build config with development, preview (APK/simulator), and production (AAB/iOS) profiles
+- **app.json**: Android versionCode, iOS buildNumber, permissions (NOTIFICATIONS, INTERNET, ACCESS_NETWORK_STATE, CAMERA, READ_MEDIA_IMAGES), package com.reviseuk.app
+- **Privacy Policy**: In-app screen at /privacy-policy (app/privacy-policy.tsx) + web page at backend /privacy-policy
+- **Terms of Service**: In-app screen at /terms (app/terms.tsx) + web page at backend /terms
+- **Legal section**: Visible in profile screen with links to both Privacy Policy and Terms
+- **Version display**: "Revise UK v1.0.0" shown at bottom of profile
+- iOS infoPlist: Camera and photo library usage descriptions
+- expo-image-picker plugin: Camera and photo permissions configured
+- To build Android: `eas build --platform android`
+- To build iOS: `eas build --platform ios`
+- To submit: `eas submit --platform android` or `eas submit --platform ios`
+- **Note**: app.json extra.eas.projectId and owner must be filled in after running `eas build:configure`
+- **Note**: eas.json submit.production.ios fields (appleId, ascAppId, appleTeamId) must be filled for App Store submission
 
 ## Workflows
 
