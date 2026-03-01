@@ -24,6 +24,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import * as Haptics from "expo-haptics";
 import * as ImagePicker from "expo-image-picker";
+import { restorePurchases as restoreRevenueCatPurchases } from "@/lib/purchases";
 import {
   areRemindersEnabled,
   scheduleReminders,
@@ -166,17 +167,21 @@ export default function ProfileScreen() {
 
   const restoreMutation = useMutation({
     mutationFn: async () => {
-      const res = await apiRequest("POST", "/api/premium/restore");
-      return res.json();
+      const result = await restoreRevenueCatPurchases();
+      if (result.isPremium) {
+        await apiRequest("POST", "/api/premium/activate", { months: 12 });
+      }
+      return result;
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/exams/today-count"] });
       if (data.restored) {
-        Alert.alert("Restored", "Your premium membership has been restored.");
+        Alert.alert("Restored", "Your purchases have been restored successfully.");
       } else {
         Alert.alert(
           "No Purchase Found",
-          "No active premium membership was found for this account."
+          "No active subscription or purchases were found for this account."
         );
       }
     },

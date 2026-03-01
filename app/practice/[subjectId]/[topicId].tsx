@@ -26,6 +26,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAccessibility } from "@/context/AccessibilityContext";
 import AdBanner from "@/components/AdBanner";
 import { showInterstitialAd } from "@/lib/interstitial-ad";
+import { purchaseBank, purchaseSubscription, getBankProductId } from "@/lib/purchases";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const SCREEN_HEIGHT = Dimensions.get("window").height;
@@ -209,6 +210,8 @@ export default function PracticeScreen() {
   const [selectedBank, setSelectedBank] = useState<number | null>(hasBanks ? null : 0);
   const [showPaywall, setShowPaywall] = useState(false);
   const [showDailyLimit, setShowDailyLimit] = useState(false);
+  const [paywallBankIndex, setPaywallBankIndex] = useState<number>(0);
+  const [purchaseLoading, setPurchaseLoading] = useState(false);
 
   const questions = useMemo(
     () => selectedBank !== null ? getShuffledQuestions(subjectId!, topicId!, hasBanks ? selectedBank : undefined) : [],
@@ -480,6 +483,7 @@ export default function PracticeScreen() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     const isLockedBank = bankIdx >= 2;
     if (isLockedBank && !canAccessLocked) {
+      setPaywallBankIndex(bankIdx);
       setShowPaywall(true);
       return;
     }
@@ -605,7 +609,7 @@ export default function PracticeScreen() {
               style={[styles.predictorCard, { backgroundColor: isDark ? "#1A2744" : "#FFFFFF", borderColor: isDark ? "#D4A84340" : "#D4A84330" }]}
               onPress={() => {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-                Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+                router.push("/premium");
               }}
               activeOpacity={0.7}
             >
@@ -752,12 +756,19 @@ export default function PracticeScreen() {
 
               <TouchableOpacity
                 style={[styles.paywallOption, { backgroundColor: isDark ? colors.card : "#F8F9FB", borderColor: isDark ? colors.border : "#E0E8F0" }]}
-                onPress={() => {
+                onPress={async () => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-                  setShowPaywall(false);
-                  Alert.alert("Coming Soon", "In-app purchases will be available soon.", [{ text: "Got It" }]);
+                  setPurchaseLoading(true);
+                  const success = await purchaseBank(topicId!, paywallBankIndex);
+                  setPurchaseLoading(false);
+                  if (success) {
+                    setShowPaywall(false);
+                    queryClient.invalidateQueries({ queryKey: ["/api/exams/today-count"] });
+                    handleSelectBank(paywallBankIndex);
+                  }
                 }}
                 activeOpacity={0.7}
+                disabled={purchaseLoading}
               >
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.paywallOptionTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
@@ -772,12 +783,20 @@ export default function PracticeScreen() {
 
               <TouchableOpacity
                 style={[styles.paywallOption, { backgroundColor: isDark ? "#2A2010" : "#FEF5DC", borderColor: "#D4A843" }]}
-                onPress={() => {
+                onPress={async () => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-                  setShowPaywall(false);
-                  Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+                  setPurchaseLoading(true);
+                  const success = await purchaseSubscription("monthly");
+                  setPurchaseLoading(false);
+                  if (success) {
+                    await apiRequest("POST", "/api/premium/activate", { months: 1 });
+                    queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+                    queryClient.invalidateQueries({ queryKey: ["/api/exams/today-count"] });
+                    setShowPaywall(false);
+                  }
                 }}
                 activeOpacity={0.7}
+                disabled={purchaseLoading}
               >
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.paywallOptionTitle, { color: colors.text, fontFamily: "Outfit_600SemiBold" }]}>
@@ -792,12 +811,20 @@ export default function PracticeScreen() {
 
               <TouchableOpacity
                 style={[styles.paywallOption, { backgroundColor: isDark ? "#2A2010" : "#FEF5DC", borderColor: "#D4A843" }]}
-                onPress={() => {
+                onPress={async () => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-                  setShowPaywall(false);
-                  Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+                  setPurchaseLoading(true);
+                  const success = await purchaseSubscription("yearly");
+                  setPurchaseLoading(false);
+                  if (success) {
+                    await apiRequest("POST", "/api/premium/activate", { months: 12 });
+                    queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+                    queryClient.invalidateQueries({ queryKey: ["/api/exams/today-count"] });
+                    setShowPaywall(false);
+                  }
                 }}
                 activeOpacity={0.7}
+                disabled={purchaseLoading}
               >
                 <View style={[styles.bestValueBadge]}>
                   <Text style={[styles.bestValueText, { fontFamily: "Outfit_700Bold" }]}>Best Value</Text>
@@ -846,7 +873,7 @@ export default function PracticeScreen() {
                 onPress={() => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                   setShowDailyLimit(false);
-                  Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+                  router.push("/premium");
                 }}
                 activeOpacity={0.7}
               >
@@ -1527,7 +1554,7 @@ export default function PracticeScreen() {
               onPress={() => {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                 setShowDailyLimit(false);
-                Alert.alert("Coming Soon", "Subscription plans will be available soon.", [{ text: "Got It" }]);
+                router.push("/premium");
               }}
               activeOpacity={0.7}
             >

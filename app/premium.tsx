@@ -9,6 +9,7 @@ import {
   Platform,
   Alert,
   Modal,
+  ActivityIndicator,
 } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -16,6 +17,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
+import { purchaseSubscription } from "@/lib/purchases";
+import { apiRequest } from "@/lib/query-client";
+import { queryClient } from "@/lib/query-client";
 
 const FEATURES = [
   { icon: "ban-outline", title: "Remove All Ads", desc: "Enjoy an ad-free experience across the entire app" },
@@ -33,11 +37,24 @@ export default function PremiumScreen() {
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
 
-  const [showComingSoon, setShowComingSoon] = useState(false);
+  const [purchasing, setPurchasing] = useState(false);
 
-  const handlePurchase = (plan: string) => {
+  const handlePurchase = async (plan: "monthly" | "yearly") => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    setShowComingSoon(true);
+    setPurchasing(true);
+    try {
+      const success = await purchaseSubscription(plan);
+      if (success) {
+        await apiRequest("POST", "/api/premium/activate", { months: plan === "yearly" ? 12 : 1 });
+        queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/exams/today-count"] });
+        Alert.alert("Welcome to Premium", "You now have full access to all question banks and unlimited exams.", [
+          { text: "Let's Go", onPress: () => router.back() },
+        ]);
+      }
+    } finally {
+      setPurchasing(false);
+    }
   };
 
   return (
@@ -267,12 +284,7 @@ export default function PremiumScreen() {
         </Text>
       </ScrollView>
 
-      <Modal
-        visible={showComingSoon}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowComingSoon(false)}
-      >
+      {purchasing && (
         <View style={styles.modalOverlay}>
           <View
             style={[
@@ -283,41 +295,18 @@ export default function PremiumScreen() {
               },
             ]}
           >
-            <View style={[styles.modalIconWrap, { backgroundColor: "#D4A84318" }]}>
-              <Ionicons name="time-outline" size={28} color="#D4A843" />
-            </View>
+            <ActivityIndicator size="large" color="#D4A843" />
             <Text
               style={[
                 styles.modalTitle,
-                { color: colors.text, fontFamily: "Outfit_700Bold" },
+                { color: colors.text, fontFamily: "Outfit_700Bold", marginTop: 16 },
               ]}
             >
-              Coming Soon
+              Processing...
             </Text>
-            <Text
-              style={[
-                styles.modalDesc,
-                { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
-              ]}
-            >
-              In-app purchases will be available once the app is published to the App Store and Google Play.
-            </Text>
-            <TouchableOpacity
-              style={styles.modalBtn}
-              onPress={() => setShowComingSoon(false)}
-              activeOpacity={0.8}
-            >
-              <LinearGradient
-                colors={["#D4A843", "#C49A3A"]}
-                style={[StyleSheet.absoluteFill, { borderRadius: 12 }]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-              />
-              <Text style={styles.modalBtnText}>Got It</Text>
-            </TouchableOpacity>
           </View>
         </View>
-      </Modal>
+      )}
     </View>
   );
 }

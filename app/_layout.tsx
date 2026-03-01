@@ -18,6 +18,7 @@ import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { AccessibilityProvider } from "@/context/AccessibilityContext";
 import { areRemindersEnabled, scheduleReminders } from "@/lib/notifications";
 import { initInterstitialAd } from "@/lib/interstitial-ad";
+import { initPurchases } from "@/lib/purchases";
 import { Platform } from "react-native";
 
 SplashScreen.preventAutoHideAsync();
@@ -87,6 +88,7 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
+    initPurchases();
     initInterstitialAd();
   }, []);
 
