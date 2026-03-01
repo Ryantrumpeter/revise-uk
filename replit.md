@@ -108,6 +108,7 @@ context/
 - Level 2 Manual Handling (80 questions, 4 banks of 20, AC-grouped)
 - Level 2 COSHH (80 questions, 4 banks of 20, AC-grouped)
 - Level 2 Risk Assessment (40 questions, 2 banks of 20, AC-grouped)
+- Level 2 Retrofit (200 questions, 4 banks of 50, AC-grouped)
 
 ### First Aid (green #2CB67D)
 - Level 3 Emergency First Aid at Work - EFAW (80 questions, 4 banks of 20, AC-grouped)
@@ -142,6 +143,14 @@ context/
 - Auth back buttons use router.replace("/(auth)/welcome")
 - Session cookies: secure: false for Replit proxy compatibility
 - Ad banner placeholder at bottom of every screen
+
+## Google Play Store
+
+- **eas.json**: EAS Build config with development, preview (APK), and production (AAB) profiles
+- **app.json**: Android versionCode, permissions (NOTIFICATIONS, INTERNET, ACCESS_NETWORK_STATE), package com.reviseuk.app
+- **Privacy policy**: Served at /privacy-policy on the backend
+- To build: `eas build --platform android` (run locally after downloading project)
+- To submit: `eas submit --platform android` (requires Google service account key)
 
 ## Workflows
 

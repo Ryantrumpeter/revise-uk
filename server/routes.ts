@@ -409,6 +409,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/privacy-policy", (_req: Request, res: Response) => {
+    res.sendFile("privacy-policy.html", { root: "./server/templates" });
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
