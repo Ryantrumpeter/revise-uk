@@ -84,6 +84,7 @@ context/
 ## IMPORTANT REMINDERS
 
 - **When adding a new question bank, subject, or qualification**: You MUST update the non-consumable IAP pricing in App Store Connect and RevenueCat. Each new bank 3+ needs a corresponding product ID (`reviseuk_{topicId}_bank{N}` at £1.99) created in both App Store Connect and RevenueCat. Also update any related offerings/entitlements in the RevenueCat dashboard.
+- **After ANY code changes to the app**: Remind the user to create a new build and submit it to the stores. Bump `version` in app.json, `buildNumber` (iOS), and `versionCode` (Android) before building. Current version: 1.0.1, buildNumber: 2, versionCode: 2.
 
 ## Exam Rules (apply to all topics)
 

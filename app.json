@@ -2,7 +2,7 @@
   "expo": {
     "name": "Revise UK",
     "slug": "revise-uk",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "reviseuk",
@@ -16,7 +16,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "app.replit.reviseuk",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
         "NSCameraUsageDescription": "Revise UK needs access to your camera to set a profile photo.",
         "NSPhotoLibraryUsageDescription": "Revise UK needs access to your photo library to set a profile photo."
@@ -24,7 +24,7 @@
     },
     "android": {
       "package": "app.replit.reviseuk",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#0A1628",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
