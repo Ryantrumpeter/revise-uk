@@ -6,7 +6,6 @@ channel = "stable-24_05"
 
 [deployment]
 deploymentTarget = "autoscale"
-build = ["bash", "-c", "npm run server:build"]
 run = ["bash", "-c", "NODE_ENV=production node server_dist/index.js"]
 
 [[ports]]
@@ -20,6 +19,10 @@ externalPort = 80
 [[ports]]
 localPort = 8082
 externalPort = 3002
+
+[[ports]]
+localPort = 9999
+externalPort = 3000
 
 [env]
 PORT = "5000"

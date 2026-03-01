@@ -1,18 +1,42 @@
+"use strict";
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+
 // server/index.ts
-import express from "express";
-import session from "express-session";
-import connectPgSimple from "connect-pg-simple";
+var import_express = __toESM(require("express"));
+var import_express_session = __toESM(require("express-session"));
+var import_connect_pg_simple = __toESM(require("connect-pg-simple"));
 
 // server/routes.ts
-import { createServer } from "node:http";
-import { Resend } from "resend";
+var import_node_http = require("node:http");
+var import_resend = require("resend");
 
 // server/storage.ts
-import { Pool } from "pg";
-import bcrypt from "bcryptjs";
-var pool = new Pool({ connectionString: process.env.DATABASE_URL });
+var import_pg = require("pg");
+var import_bcryptjs = __toESM(require("bcryptjs"));
+var pool = new import_pg.Pool({ connectionString: process.env.DATABASE_URL });
 async function createUser(input) {
-  const passwordHash = await bcrypt.hash(input.password, 12);
+  const passwordHash = await import_bcryptjs.default.hash(input.password, 12);
   const result = await pool.query(
     `INSERT INTO users (name, email, password_hash)
      VALUES ($1, $2, $3)
@@ -97,7 +121,7 @@ async function getProfileData(userId) {
   };
 }
 async function verifyPassword(plaintext, hash) {
-  return bcrypt.compare(plaintext, hash);
+  return import_bcryptjs.default.compare(plaintext, hash);
 }
 async function initPremiumColumns() {
   await pool.query(`
@@ -261,7 +285,7 @@ async function saveSubjectSuggestion(userId, name, email, suggestion) {
 }
 
 // server/routes.ts
-var resend = new Resend(process.env.RESEND_API_KEY);
+var resend = new import_resend.Resend(process.env.RESEND_API_KEY);
 var TESTER_EMAILS = ["ryantrumpeter@icloud.com"];
 async function registerRoutes(app2) {
   app2.post("/api/auth/register", async (req, res) => {
@@ -613,16 +637,16 @@ async function registerRoutes(app2) {
   app2.get("/terms", (_req, res) => {
     res.sendFile("terms.html", { root: "./server/templates" });
   });
-  const httpServer = createServer(app2);
+  const httpServer = (0, import_node_http.createServer)(app2);
   return httpServer;
 }
 
 // server/index.ts
-import * as fs from "fs";
-import * as path from "path";
-var app = express();
+var fs = __toESM(require("fs"));
+var path = __toESM(require("path"));
+var app = (0, import_express.default)();
 var log = console.log;
-var PgSession = connectPgSimple(session);
+var PgSession = (0, import_connect_pg_simple.default)(import_express_session.default);
 function setupCors(app2) {
   app2.use((req, res, next) => {
     const origins = /* @__PURE__ */ new Set();
@@ -653,14 +677,14 @@ function setupCors(app2) {
 }
 function setupBodyParsing(app2) {
   app2.use(
-    express.json({
+    import_express.default.json({
       limit: "5mb",
       verify: (req, _res, buf) => {
         req.rawBody = buf;
       }
     })
   );
-  app2.use(express.urlencoded({ extended: false }));
+  app2.use(import_express.default.urlencoded({ extended: false }));
 }
 function setupSession(app2) {
   const isProduction = process.env.NODE_ENV === "production";
@@ -668,7 +692,7 @@ function setupSession(app2) {
     app2.set("trust proxy", 1);
   }
   app2.use(
-    session({
+    (0, import_express_session.default)({
       store: new PgSession({
         pool,
         tableName: "session",
@@ -774,8 +798,8 @@ function configureExpoAndLanding(app2) {
     }
     next();
   });
-  app2.use("/assets", express.static(path.resolve(process.cwd(), "assets")));
-  app2.use(express.static(path.resolve(process.cwd(), "static-build")));
+  app2.use("/assets", import_express.default.static(path.resolve(process.cwd(), "assets")));
+  app2.use(import_express.default.static(path.resolve(process.cwd(), "static-build")));
 }
 function setupErrorHandler(app2) {
   app2.use((err, _req, res, next) => {
