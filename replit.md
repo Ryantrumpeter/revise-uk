@@ -81,6 +81,10 @@ context/
 - Exam Predictor card (premium only) on bank selection: average score, predicted grade (Distinction/Merit/Pass/Fail), and trend arrow
 - API: `GET /api/predictions` returns per-topic predictions (premium/tester only)
 
+## IMPORTANT REMINDERS
+
+- **When adding a new question bank, subject, or qualification**: You MUST update the non-consumable IAP pricing in App Store Connect and RevenueCat. Each new bank 3+ needs a corresponding product ID (`reviseuk_{topicId}_bank{N}` at £1.99) created in both App Store Connect and RevenueCat. Also update any related offerings/entitlements in the RevenueCat dashboard.
+
 ## Exam Rules (apply to all topics)
 
 - 20 questions per topic, multiple choice format
