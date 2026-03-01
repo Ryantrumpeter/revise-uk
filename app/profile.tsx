@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
 import { SUBJECTS } from "@/constants/subjects";
+import AdBanner from "@/components/AdBanner";
 import { LinearGradient } from "expo-linear-gradient";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { getQueryFn, apiRequest, queryClient } from "@/lib/query-client";
@@ -884,42 +885,7 @@ export default function ProfileScreen() {
         </ScrollView>
       )}
 
-      {!isPremium && (
-        <View
-          style={[
-            styles.adWrapper,
-            {
-              paddingBottom: bottomPad + 8,
-              backgroundColor: `${colors.background}F8`,
-              borderTopColor: isDark ? colors.border : "#E8EDF5",
-            },
-          ]}
-        >
-          <View
-            style={[
-              styles.adBanner,
-              {
-                backgroundColor: isDark ? colors.card : "#F0F4FA",
-                borderColor: isDark ? colors.border : "#E0E8F0",
-              },
-            ]}
-          >
-            <Ionicons
-              name="megaphone-outline"
-              size={16}
-              color={colors.textSecondary}
-            />
-            <Text
-              style={[
-                styles.adText,
-                { color: colors.textSecondary, fontFamily: "Outfit_400Regular" },
-              ]}
-            >
-              Advertisement
-            </Text>
-          </View>
-        </View>
-      )}
+      {!isPremium && <AdBanner />}
     </View>
   );
 }
@@ -1189,24 +1155,4 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   logoutText: { fontSize: 15, color: "#E54D4D" },
-  adWrapper: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    borderTopWidth: 1,
-  },
-  adBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    height: 60,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderStyle: "dashed",
-  },
-  adText: { fontSize: 13 },
 });

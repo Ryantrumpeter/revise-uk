@@ -57,6 +57,14 @@
           "photosPermission": "Revise UK needs access to your photo library to set a profile photo.",
           "cameraPermission": "Revise UK needs access to your camera to set a profile photo."
         }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-1393056558406900~8541178145",
+          "iosAppId": "ca-app-pub-1393056558406900~8541178145",
+          "userTrackingUsageDescription": "Revise UK uses this identifier to show you relevant ads for a better experience."
+        }
       ]
     ],
     "experiments": {

@@ -18,6 +18,7 @@ import Animated, {
   Easing,
 } from "react-native-reanimated";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import AdBanner from "@/components/AdBanner";
 import { Colors } from "@/constants/colors";
 import { SUBJECTS } from "@/constants/subjects";
 import { LinearGradient } from "expo-linear-gradient";
@@ -378,33 +379,7 @@ export default function SubjectScreen() {
         </View>
       </ScrollView>
 
-      <View
-        style={[
-          styles.adWrapper,
-          {
-            paddingBottom: bottomPad + 8,
-            backgroundColor: isDark
-              ? `${colors.background}F8`
-              : `${colors.background}F8`,
-            borderTopColor: isDark ? colors.border : "#E8EDF5",
-          },
-        ]}
-      >
-        <View
-          style={[
-            styles.adBanner,
-            {
-              backgroundColor: isDark ? colors.card : "#F0F4FA",
-              borderColor: isDark ? colors.border : "#E0E8F0",
-            },
-          ]}
-        >
-          <Ionicons name="megaphone-outline" size={16} color={colors.textSecondary} />
-          <Text style={[styles.adText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
-            Advertisement
-          </Text>
-        </View>
-      </View>
+      <AdBanner />
     </View>
   );
 }
@@ -480,24 +455,4 @@ const styles = StyleSheet.create({
   topicText: { flex: 1 },
   topicTitle: { fontSize: 15, marginBottom: 2 },
   topicCount: { fontSize: 12 },
-  adWrapper: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    borderTopWidth: 1,
-  },
-  adBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    height: 60,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderStyle: "dashed",
-  },
-  adText: { fontSize: 13 },
 });

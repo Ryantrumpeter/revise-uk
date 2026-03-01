@@ -60,8 +60,8 @@ context/
   - "Before You Begin" alert on exam start
   - Summary/review page showing all answers (correct in green, incorrect in red with corrections)
   - Try Again and Back to Qualifications buttons
-- Ad banner placeholder on every screen
-- Ad interstitial after exam submission (5s countdown) before results
+- Google AdMob banner ads on every screen (via react-native-google-mobile-ads)
+- AdMob interstitial ad after exam submission before results (falls back to countdown if ad not loaded)
 - Audio button (expo-speech) on exam questions — reads question and options aloud in British English
 - "Suggest a Subject" button on home screen → form page with pre-filled name/email, saves to `subject_suggestions` table via `POST /api/suggestions`
 - "Contact Us" button on home screen → contact form page, sends email via Resend to ryantrumpeter@icloud.com via `POST /api/contact`
@@ -142,7 +142,9 @@ context/
 - Terminology: "qualifications" not "topics" on subject screens
 - Auth back buttons use router.replace("/(auth)/welcome")
 - Session cookies: secure: false for Replit proxy compatibility
-- Ad banner placeholder at bottom of every screen
+- AdMob banner ads at bottom of every screen; placeholder shown on web
+- AdMob App ID: ca-app-pub-1393056558406900~8541178145
+- AdMob components: components/AdBanner.tsx (banner), lib/interstitial-ad.ts (interstitial)
 
 ## App Store Readiness
 

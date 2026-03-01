@@ -18,6 +18,7 @@ import { Colors } from "@/constants/colors";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 import { apiRequest, getQueryFn } from "@/lib/query-client";
+import AdBanner from "@/components/AdBanner";
 import { useQuery } from "@tanstack/react-query";
 
 interface UserData {
@@ -258,31 +259,7 @@ export default function SuggestScreen() {
         </ScrollView>
       </KeyboardAvoidingView>
 
-      <View
-        style={[
-          styles.adWrapper,
-          {
-            paddingBottom: bottomPad + 8,
-            backgroundColor: isDark ? `${colors.background}F8` : `${colors.background}F8`,
-            borderTopColor: isDark ? colors.border : "#E8EDF5",
-          },
-        ]}
-      >
-        <View
-          style={[
-            styles.adBanner,
-            {
-              backgroundColor: isDark ? colors.card : "#F0F4FA",
-              borderColor: isDark ? colors.border : "#E0E8F0",
-            },
-          ]}
-        >
-          <Ionicons name="megaphone-outline" size={16} color={colors.textSecondary} />
-          <Text style={[styles.adText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
-            Advertisement
-          </Text>
-        </View>
-      </View>
+      <AdBanner />
     </View>
   );
 }
@@ -361,20 +338,4 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   successBtnText: { fontSize: 15, color: "#FFFFFF" },
-  adWrapper: {
-    paddingHorizontal: 20,
-    paddingTop: 8,
-    borderTopWidth: 1,
-  },
-  adBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    height: 50,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderStyle: "dashed",
-  },
-  adText: { fontSize: 13 },
 });

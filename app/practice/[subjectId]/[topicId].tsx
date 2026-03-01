@@ -24,6 +24,8 @@ import * as Speech from "expo-speech";
 import { apiRequest, queryClient, getQueryFn } from "@/lib/query-client";
 import { useQuery } from "@tanstack/react-query";
 import { useAccessibility } from "@/context/AccessibilityContext";
+import AdBanner from "@/components/AdBanner";
+import { showInterstitialAd } from "@/lib/interstitial-ad";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const SCREEN_HEIGHT = Dimensions.get("window").height;
@@ -288,18 +290,23 @@ export default function PracticeScreen() {
 
   useEffect(() => {
     if (showInterstitial && !showSummary) {
-      setAdCountdown(5);
-      const timer = setInterval(() => {
-        setAdCountdown((prev) => {
-          if (prev <= 1) {
-            clearInterval(timer);
-            setShowSummary(true);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-      return () => clearInterval(timer);
+      const adShown = showInterstitialAd();
+      if (adShown) {
+        setShowSummary(true);
+      } else {
+        setAdCountdown(3);
+        const timer = setInterval(() => {
+          setAdCountdown((prev) => {
+            if (prev <= 1) {
+              clearInterval(timer);
+              setShowSummary(true);
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+        return () => clearInterval(timer);
+      }
     }
   }, [showInterstitial, showSummary]);
 
@@ -726,31 +733,7 @@ export default function PracticeScreen() {
           </View>
         </ScrollView>
 
-        <View
-          style={[
-            styles.adWrapper,
-            {
-              paddingBottom: bottomPad + 8,
-              backgroundColor: isDark ? `${colors.background}F8` : `${colors.background}F8`,
-              borderTopColor: isDark ? colors.border : "#E8EDF5",
-            },
-          ]}
-        >
-          <View
-            style={[
-              styles.adBanner,
-              {
-                backgroundColor: isDark ? colors.card : "#F0F4FA",
-                borderColor: isDark ? colors.border : "#E0E8F0",
-              },
-            ]}
-          >
-            <Ionicons name="megaphone-outline" size={16} color={colors.textSecondary} />
-            <Text style={[styles.adText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
-              Advertisement
-            </Text>
-          </View>
-        </View>
+        <AdBanner />
 
         <Modal visible={showPaywall} transparent animationType="fade">
           <View style={styles.modalOverlay}>
@@ -1211,31 +1194,7 @@ export default function PracticeScreen() {
           </View>
         </ScrollView>
 
-        <View
-          style={[
-            styles.adWrapper,
-            {
-              paddingBottom: bottomPad + 8,
-              backgroundColor: isDark ? `${colors.background}F8` : `${colors.background}F8`,
-              borderTopColor: isDark ? colors.border : "#E8EDF5",
-            },
-          ]}
-        >
-          <View
-            style={[
-              styles.adBanner,
-              {
-                backgroundColor: isDark ? colors.card : "#F0F4FA",
-                borderColor: isDark ? colors.border : "#E0E8F0",
-              },
-            ]}
-          >
-            <Ionicons name="megaphone-outline" size={16} color={colors.textSecondary} />
-            <Text style={[styles.adText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
-              Advertisement
-            </Text>
-          </View>
-        </View>
+        <AdBanner />
       </View>
     );
   }
@@ -1545,20 +1504,7 @@ export default function PracticeScreen() {
           </TouchableOpacity>
         </View>
 
-        <View
-          style={[
-            styles.adBanner,
-            {
-              backgroundColor: isDark ? colors.card : "#F0F4FA",
-              borderColor: isDark ? colors.border : "#E0E8F0",
-            },
-          ]}
-        >
-          <Ionicons name="megaphone-outline" size={16} color={colors.textSecondary} />
-          <Text style={[styles.adText, { color: colors.textSecondary, fontFamily: "Outfit_400Regular" }]}>
-            Advertisement
-          </Text>
-        </View>
+        <AdBanner noPadBottom />
       </View>
 
       <Modal visible={showDailyLimit} transparent animationType="fade">
@@ -1799,26 +1745,6 @@ const styles = StyleSheet.create({
   reviewLabel: { fontSize: 13 },
   reviewAnswerText: { fontSize: 14, lineHeight: 20, marginBottom: 10, paddingLeft: 16 },
   summaryActions: { gap: 12, marginTop: 8 },
-  adWrapper: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    borderTopWidth: 1,
-  },
-  adBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    height: 60,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderStyle: "dashed",
-  },
-  adText: { fontSize: 13 },
   interstitialContent: {
     flex: 1,
     paddingHorizontal: 20,
